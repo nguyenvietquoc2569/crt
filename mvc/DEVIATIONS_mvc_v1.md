@@ -141,7 +141,22 @@ An independent check followed. It recomputed every level and difference from the
   - The analysis uses the frozen `stats.py`, with the pairs, bootstrap and seed of T1. It stops unless the 66 estimates of mvc_v1 that it computes and their CIs repeat `TEST_RESULTS_mvc_v1.json`.
   - **Check of the analysis on real rows.** With X-mvc-1's rows in place of the second network's, `analyze_xmvc4.py` gives every level, guard, difference and NL of `EXPLORATORY_XMVC1_v1.json`. With mvc_v1's own rows in their place, every difference is exactly 0.
 
-## Errata of the frozen texts (15 Dec 2026; no rule affected)
+## Checks made during the review of the paper (16 Dec 2026, after T1; no decision changed)
+
+A statistical review of the paper draft, with its own recomputation, asked for numbers that T1 does not give. `mvc/analysis/review_checks.py` computes them from the rows that T1 and X-mvc-1 read (same sha256), with the frozen `stats.py` and the functions of `analyze_mvc.py`. It stops unless the 72 decisions with their p-values, the NL of every system, the unpaired NL, the shares and the agreement of WavLM-SV and ECAPA repeat `TEST_RESULTS_mvc_v1.json`. The checks are descriptive, they were decided with all results known, and they change no decision, flag or claim of §7.
+
+- **A descriptive measure of the plan was missing from the paper draft.** The plan asks for SECS and SECS_src, the similarities by a third speaker model, Resemblyzer (§3.1, §5.7). T1 gives their levels. The draft neither reported them nor said that it left them out; now it does report them, with the paired differences.
+  - By Resemblyzer, mvc_v1 is less similar to the target speaker than each of the four baselines on both sets. On LTC-2k this contradicts two differences in SIM that family S decided in favour of mvc_v1: against FreeVC −0.054 [−0.065, −0.043] and against FACodec −0.061 [−0.072, −0.050]. ECAPA agrees with SIM there.
+  - It also gives mvc_v1 the lower similarity to the source speaker against each baseline in every stratum.
+  - CRT-AL was trained with Resemblyzer embeddings, so for that comparison the model is no independent check.
+- **Bootstrap seed.** The 72 decisions of §5 were computed again with the seeds 1 to 400 instead of 20260928. 70 of them are the same with every seed. The other two:
+  - NI-seedvc-1 (WER against Seed-VC on VCTK-2k): p = 0.0046 with the plan's seed, below the threshold of 0.0050. With the other seeds p lies between 0.0029 and 0.0077, and 29.0 % of them reject. The 4 million replicates of all these seeds together give p = 0.0054, above the threshold. The decision of the plan's seed stays as it is; the paper reports this check and rests no claim on the decision.
+  - Q-6 (UTMOS of the 32-code against the continuous route on LTC-2k): not rejected with the plan's seed, rejected with 1.5 % of the others. Pooled p = 0.0132, above the threshold of 0.0100.
+- **Leakage with 3 s and 180 s of reference**, which the plan does not ask for. With 3 s the NL of mvc_v1 is +0.026 [−0.000, 0.054] (same gender) and +0.054 [0.020, 0.090] (cross gender); with 180 s it is +0.019 [−0.003, 0.040] and +0.024 [−0.006, 0.050].
+- **Also there:** the differences of the other descriptive metrics of §5.7 (mvc_v1 has the higher mel-cepstral distortion against each baseline), the NL without pairing of every system at each length (T1 gives it for mvc_v1 with 30 s only), the standard error of NL when sentences are drawn too, the agreement of the speaker models without FAISS, and the pairs on which the cap of the WER acts.
+- Files: `mvc/analysis/review_checks.py` (e9e2746c7bf6a6f6870a98dc73f250e993665a0cd7319a34c84e0738ba2ea393), `mvc/tests/test_review_checks.py` (0c6a44485dd47c5239a2de5b26963b5814f39f8640d11e174d5d8a7633d17a43), `mvc/REVIEW_CHECKS_mvc_v1.json` (6d3a41207bf07d61c3f9ea3df73c3d9ad378d7a53bd58e95b2a5f645bda20a38).
+
+## Errata of the frozen texts (15 and 16 Dec 2026; no rule affected)
 
 Found while the inputs of the paper were checked against the code and the job logs. The author agreed on 15 Dec 2026 at 12:14 to log items 1 and 2 here; items 3 and 4 are of the same kind. The frozen files are not edited. No rule, decision or number of R2, T1 or X-mvc-1 changes.
 
@@ -151,6 +166,9 @@ Found while the inputs of the paper were checked against the code and the job lo
 2. **Speakers of R1's training data (plan §2.1, PLAN.md §3.1).** No 20 speakers were held out. R1 trained on train-clean-100, train-clean-360 and train-other-500 without the utterances excluded by the A0 audit, and its validation loss is on dev-clean (`val_dirs` in its `args.json`). The log of job 5876 counts 2,292 training speakers; 2,274 of them have at least 2 utterances, and only those are sampled (`data.py:36`). §0.3 row 15 gives the second number. None of the 2,292 is an evaluation speaker.
 3. **Perturbation of the training content (PLAN.md §2.2).** The formant ratio is drawn from U(1.12, 1.4) and the ratio of the median F0 from U(1.25, 2), each inverted with probability 0.5 (`perturb.PRESET`). PLAN.md has U(1, 1.4) and U(1, 2) with near-identity draws skipped. The lower bounds were in the code before the first training shard was perturbed (25 Oct, 04:18), so they hold for all of R1's training data.
 4. **Gain of temp 0 (plan §0.3 row 2).** The "Dev-S100 UTMOS +1.14" is the change from temp 1 and CFG 0.7 to temp 0 and CFG 0. Temperature alone, at CFG 0.7, gives +1.04 (2.49 → 3.52).
+5. **SIM_src on the pairs with a parallel recording (plan §3.3).** Added on 16 Dec 2026, found in the review of the paper. On VCTK-2k the SIM_src of the earlier systems is 0.017 to 0.040 higher on these pairs, and not 0.021 to 0.040. The lower end is FreeVC's. The reason for the paired NL holds with the corrected range.
+
+Not an error but a rounding, noted on 16 Dec 2026: 32 instead of 16 steps changed UTMOS on Dev-S100 by +0.0252, which the plan gives as +0.02 (§0.3 row 3). The paper writes 0.03.
 
 ## Listening test (mvc/LISTENING_ADDENDUM_mvc_v1.md, §13 step 6)
 

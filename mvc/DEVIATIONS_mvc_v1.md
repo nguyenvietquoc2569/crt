@@ -4,7 +4,7 @@ Records required by `mvc/ANALYSIS_PLAN_mvc_v1.md` §8.4 step 7 and §10. Times a
 
 ## Freeze log
 
-- 27 Oct 2026 16:28: the analysis plan was frozen by the corresponding author, Quoc Nguyen. His decisions are in §11 of the plan.
+- 27 Oct 2026 16:28: the analysis plan was frozen by the corresponding author, Quoc Nguyen. The author's decisions are in §11 of the plan.
 - 27 Oct 2026 16:30:29: the plan was pushed to the public repository https://github.com/nguyenvietquoc2569/crt as commit 1cf96fc on branch `mvc-v1-freeze`, with the annotated tag `analysis-plan-mvc-v1`. The plan's sha256 is 46f2b586640fb5a7fee6654343a5403a4f93e96d5e7b1558219f701755bfcd86.
 - 28 Oct 2026 01:51:42: the first R2 job was submitted (R2.0, job 6625, TAG r2_0). This was after the push of the analysis-plan tag at 27 Oct 16:30:29.
 - 28 Oct 2026 06:21:09: the selection record was pushed to https://github.com/nguyenvietquoc2569/crt as commit 3a2b9b6 on branch `mvc-v1-freeze`, with the annotated tag `mvc-selection-record-v1`. `MVC_SELECTION_RECORD_v1.md` has sha256 9f939ae6fb138010b46d4a2060d4c1158fd6cb2f2df7e7c7f4522b188d746a42. mvc_v1 is cfg1_w1 (fallback F). The R1 run files were hashed by R1x (job 6658) at 06:19:29, before it wrote anything.
@@ -106,7 +106,7 @@ An independent check followed. It recomputed every level and difference from the
   - So the exclusion sentence of `mvc/mos/consent_template_v1.html` ("Who can take part", VI and EN) now also names the demo's users. Screening and analysis are unchanged.
   - The template's frozen sha256 in `LISTENING_FREEZE_mvc_v1.sha256` is superseded by this commit; the filled consent's sha256 is logged before the pilot, as §13 says.
 - **1 Nov 2026: §12 step 7, start of the pilot.**
-  - **Ethics (Decision 26).** The author reported that UIT has approved the study. He gave no reference number and decided that the website does not mention the approval. So the filled consent has no [ETHICS_NOTE] paragraph in either language; that is a deviation from §11.5.
+  - **Ethics (Decision 26).** The author reported that UIT has approved the study. The author gave no reference number and decided that the website does not mention the approval. So the filled consent has no [ETHICS_NOTE] paragraph in either language; that is a deviation from §11.5.
   - **03:52–03:55, tunnel (operational change, §14).** The MOS tunnel now runs under `mvc/tools/tunnel_supervise.sh`, which restarts cloudflared when the public URL answers 530 while the local server is up. `mvc/mos/README.md` says so. The reason: on 31 Oct a network event left another tunnel connected only on paper.
   - **03:54, fresh database (step 7.2).** The server and the tunnel were stopped. The sample-mode database (`mos.sqlite`, -wal, -shm), its daily backups and `old_sample_v1_20261029/` were moved out of `$D` to `~/mos_data_archive_sample_20261101/`.
   - **Restart on 127.0.0.1 without sample mode.** Open registration was turned off and the code cap set to 43; status showed 0 codes issued.
@@ -164,4 +164,16 @@ An independent check followed. It recomputed every level and difference from the
   - 26 Nov, 23:49:30: the server (`bun run start`, real mode) was restarted in a new Terminal tab; at start it copied the database to `$D/backup/mos-20261126.sqlite`. 23:49:43: the supervised tunnel (`mvc/tools/tunnel_supervise.sh ~/.cloudflared/mos.yml …`) was restarted in another tab; it connected at 23:49:44, and the public address answered 200 when checked at about 23:50. No code, package, consent or setting changed.
   - The database records no rater activity after 3 Nov 20:19 UTC (the latest `last_seen` of its 3 raters; no answer was read). Whether anyone tried to reach the site during the outage is not known.
   - The server and the tunnel still run in Terminal tabs of the app; moving them to services that survive the app's updates waits for the author's decision.
-- **Next: §12 step 7.** It waits for UIT's answer (Decision 26). Until then the live site stays in TEST DATA mode and the package is not imported.
+- **27 Nov–15 Dec 2026: operational, the site was down (§11, §14). No rule changed.**
+  - 27 Nov 15:58: the Mac was shut down and restarted (`last`). The server and the supervised tunnel ran in Terminal tabs of the Claude desktop app and did not come back. The Mac restarted twice more on 2 Dec, at 13:00 and 15:57, each time after a crash or a loss of power (`last`: "crash").
+  - The last daily copy of the database before the outage is `$D/backup/mos-20261127.sqlite` (27 Nov 07:49).
+  - The outage was noticed on 15 Dec at about 12:00, when the public address answered 530. The restart is logged below, with the change of hosting.
+  - The database records no rater activity after 3 Nov 20:19 UTC (the latest `last_seen` of its 3 raters; no answer was read). Whether anyone tried to reach the site during the outage is not known.
+- **15 Dec 2026, 12:14: deviation, collection closes on 31 Jan 2027 instead of 15 Dec 2026 (§7.1, §12 step 9, §16 item 17; §14). A rule is affected: the date of the close.**
+  - **Decision.** The author decided it on 15 Dec 2026 at 12:14, before the original close (15 Dec 2026 at 23:59).
+  - **Reason.** The main collection never started: no pilot session was finished, and the site was down for about 733 of the 1,064 hours since the pilot began, as the outage entries above show.
+  - **What existed.** The items were drawn and the package built on 30 Oct. Three pilot codes were issued on 1 Nov (R001–R003). At the last count, on 5 Nov (numbers of answers only), one pilot rater had given 12 answers and none had finished; no rater has been active since. No main code was issued, and open registration has been off since the consent was saved. No screening status was computed, and nobody has read a rating.
+  - **New rule.** Collection closes when both halves have at least 10 screened, complete raters, counted over both routes, or on 31 Jan 2027 at 23:59 +07:00, whichever comes first. The grace period stays 3 days. The paper is still not submitted before the close (Decision 34).
+  - **Unchanged.** The target and the minimum of raters (§7.1), the screening (§8), the analysis (§9) and the retention date (31 Dec 2027). The consent names no closing date, so its text and sha256 (c7feb0b1…) stay as they are. No file other than this log changes.
+- **15 Dec 2026: ethics (Decision 26).** The author reported that the approval logged on 1 Nov was given by a Vice President of UIT. No written decision with a number and a date is on file yet; one is needed before the paper is submitted. The filled consent is unchanged and still does not mention the approval (the deviation of 1 Nov).
+- **Next (15 Dec 2026): §12 step 7.6, the pilot,** with the restarted site. The screening and analysis script of §9.5 is written, reviewed and committed before any answer is read, the pilot's included.

@@ -300,4 +300,41 @@ Found while the inputs of the paper were checked against the code and the job lo
     - `mvc/mos/server/stimuli.test.ts`: ce8162388725c3f4cb0371ea5a454e8934f78a6c7c2abdc9576133e138f088a3
     - `mvc/mos/server/test_util.ts`: f872647f06f97846770bcee756522ba33267e125149abde462502ced572e456a
   - Later entries supersede the sha256 of the files that changed again.
-- **Next: collection (§12 step 8).** The author announces the test. The screening and analysis script of §9.5 is written, reviewed and committed before any answer is read.
+- **16 Dec 2026, 01:17: the screening and analysis script of §9.5 is written, reviewed and committed, before anybody has read an answer (§9.5, §13 item 6; §14).**
+  - **State.** The server has issued no access code and has no rater (organiser status at 01:15). No screening was run, no rating was read, and the real key and item list were not opened. Everything was tried on made-up raters. The complete run used a package made by the real builder and answers collected by the server program on the author's Mac. `get_export.sh` has not yet run on the real server.
+  - **Review.** A second Claude that had not written the script checked it against the frozen text on 15 and 16 Dec, with its own computation of the estimand, the bootstrap, Holm, the mixed model and every table. The numbers agreed, apart from p-values with replicates of exactly 0. It found faults in the rest, and more in two further looks at the corrections. All are corrected, each fault in the code with a test that fails without the correction. The last changes, which give the `.json` and the report the same number of decimals, came after the third look. They were checked with tests, with the reviewer's own attempt to recover ratings and with a complete run, but not by the reviewer. The main faults:
+    - the numbers of the two sensitivity analyses that leave raters out by their answers to the six questions (§9.4), set beside the published ratings, could show which raters had been left out;
+    - the report gave a checksum for each rater's results file: the list told who had stopped, and the file of somebody who left at once can be guessed from its checksum;
+    - the ratings file held the answers of raters who had stopped, which the information text says are not used;
+    - the `.json` gave every number with all its decimals. After a withdrawal, the results from before it and the published ratings of the others would have given back all 176 ratings of the rater who withdrew. It now has the decimals of the report: 2, and 4 for p-values;
+    - the 8-per-half rule was judged again inside each sensitivity analysis;
+    - the script did not ask for the time of the close. It analysed sessions begun after it, and accepted an export from before the end of the grace period and an early close without 10 kept raters in each half. Once it did ask, a time that was too early left raters out with only a line in the report;
+    - a replicate that is exactly 0 could come out as 4e-16 and then counted on one side of the p-value only;
+    - the command that fetches the answers left a copy on the server when a step failed.
+  - **Departures from §9.3 and §9.4, for the privacy of the raters (§11.5).**
+    - The two sensitivity analyses that leave raters out by their answers (hearing, English or device; earlier test) are reported as decisions only, without Δ, interval, p-value or number of raters.
+    - The answers about hearing are not counted in any report. The information text says that they are used only to check whether the results change without the raters who report a problem.
+    - The other background counts, the session length and the plays per trial are given over at least 10 kept raters, and by access route only if both routes have 10. They are written to a file beside the ratings and not into the report, and only the last version is published: two versions, from before and after a withdrawal, would show the answers of the rater who withdrew.
+  - **What can still be learnt about a rater.**
+    - From one version of the results: in the reviewer's simulations, one of the two variants left out one of 20 raters. Its two decisions, together with the published ratings, left only that rater possible in 4 of 600 data sets, and in none of the 300 with a true difference of 0.5 or more. In 13 others, two to four raters stayed possible.
+    - After a withdrawal, from the two versions that Decision 31 asks for and the published ratings of the others: the half and the route of the rater who withdrew, how far the rater got, and whether the rater was kept or by which rules not. For a kept rater also the mean rating of each condition per set and a few single ratings, at most 16 of 176 in the reviewer's simulations. These used the means of the conditions only. Whether the differences between conditions make a few more ratings certain was not checked.
+    - If the decision of a variant changed because of the rater who withdrew, the counts of the last version can also show that this rater answered Yes to the question about earlier tests (6 of 90 made-up data sets).
+  - **Where the addendum leaves room.**
+    - There is no pilot mode (§9.5 item 8), because there is no pilot (the entry of 15 Dec, 12:17, above).
+    - The 8-per-half rule is judged once, on the kept raters, and holds for the sensitivity analyses too.
+    - Screening rules 2–4 are applied to raters who completed both blocks. A rater who stopped is excluded by rule 5 alone, or with rule 1.
+    - The draws of a replicate come in this order: raters of half A, raters of half B, then the items of the strata VCTK-2k A, VCTK-2k B, LTC-2k A and LTC-2k B. All 10,000 replicates of one of these are drawn before the next. An analysis of one set or one gender stratum draws its own items.
+    - Estimates and replicates are rounded to 10 decimals, so that a replicate of 0 counts on both sides of the p-value.
+    - The mean over all ratings (§9.4) is reported twice: with the unstratified bootstrap and with the stratified one of §9.1.
+    - The mixed model has one difference per rater and item, so its rater × item variance and its residual are reported as one sum.
+    - A coverage replicate is left out only if the natural target and the source have exactly the same mean. How many are left out is printed.
+    - Raters whose code was disabled are kept, and the report gives their rater IDs.
+    - The final run asks for the time of the close, with the time of day. It refuses a close after 31 Jan 2027, 23:59, an earlier time after which somebody registered, an export made while registration was on or before the 3 days of grace were over, and an early close without 10 kept raters in each half. In the last rule deleted codes make up for missing raters, because a rater who has withdrawn may have been among the 10. The script cannot tell when a code was deleted. When the rule needs deleted codes, the report gives the number of missing raters and says that they may have withdrawn. Sessions that began after the close are left out, and their number is printed.
+  - **What is published (§11.5).** The ratings file holds the ratings of the raters who passed the sound check and answered every trial, with rater ID, route, half, whether the rater was kept and by which rules not, the position, the trial and its condition. It holds no number of plays and no response time. The report gives the sha256 of every input, and one for all results files together.
+  - **Where the answers are.** The script reads the export as a stream from the server, so no copy of it is written on the author's Mac. An export for a screening run is deleted from the server at once; the final one stays there until the paper is published (§11.5). The ratings and the file about the listeners are written outside the repository, which is public, until then, because a rater can withdraw until then.
+  - **Files.**
+    - `mvc/mos/analyse_listening.py`: a75482ef1dda5f4855d9a77fed9082a46f147ed27f544a918de3207a1c38ef1a
+    - `mvc/mos/get_export.sh`: 82a28048e68e8e5f220776229a1e6c70a9b31b180c031ddbe6fd9603e02c0a85
+    - `mvc/mos/tests/test_analyse_listening.py`: a88871e26da7f373e8151cee7b435b306f8016b9cc41fc9705d9e373d97de801
+    - `mvc/mos/README.md`: dfa597837e59493c201a54ece3e14c154dc37d123f1aa245c9b6c51c5d5279ea (replaces the sha256 logged on 15 Dec at 12:17)
+- **Next: collection (§12 step 8).** The author announces the test. During the collection only the script's screening mode is run, for the stopping rule of §7.1; it shows no rating.

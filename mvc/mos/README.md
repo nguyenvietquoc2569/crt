@@ -23,6 +23,7 @@ collects answers; it never reads the condition key.
 | `server/db.ts` | SQLite schema and migrations (WAL, secure_delete), the list of people, deletions from the database, its log and its copies |
 | `server/*.test.ts`, `server/test_util.ts`, `server/fake_page.ts` | `bun test`; `fake_page.ts` runs the rater page against the server in a minimal fake browser |
 | `public/` | rater page (`index.html`, `i18n.js`, `lt_core.js`, `lt_app.js`, `style.css`), organiser page (`organiser.html`, `organiser.js`), admin page (`admin.html`, `admin.js`), the journal's `sample_lt_data.js`, node tests |
+| `analyse_listening.py`, `get_export.sh` | the screening and the analysis of the answers (addendum §8-§9.5), in Python on the Mac, and the script that sends them the answers from the server (below) |
 | `consent_template_v1.html` | the consent text with the placeholders [CONTACT_NAME], [CONTACT_EMAIL], [ETHICS_NOTE], [RETENTION_DATE]; the filled copy lives only in the data directory |
 
 ## Run
@@ -35,7 +36,8 @@ bun run dev                   # as MOS_SAMPLE=1, with the cookie allowed over pl
 bun run test                  # bun test ./server && node --test public/lt_core.test.js public/i18n.test.js
 ```
 
-The builder's tests: `.venv-stats/bin/python -m pytest -q mvc/mos/tests` from the repository root.
+The tests of the builder and of the analysis script: `.venv-stats/bin/python -m pytest -q mvc/mos/tests` from the repository
+root.
 The server reads `public/` from disk at every request, so an edited page file is live at once; a change under `server/`
 (or of `lt_core.js`, which the server also loads) takes effect only after a restart. `index.html` loads `style.css`,
 `i18n.js`, `lt_core.js` and `lt_app.js` as `<file>?v=<first 10 hex digits of the file's sha256>`, so that browsers fetch a
@@ -139,16 +141,8 @@ less: the organiser page, below.
    page's results format, plus `answers.csv` (one row per answer, opaque ids only). Optionally only completed sessions;
    a session counts as completed only after the background questions and the end screen, so untick "completed
    sessions only" for the final export (addendum §12 step 9).
-   Only the screening and analysis script of addendum §9.5 opens an export (addendum §12): do not run
-   `benchmark/listening_analysis.py` or any other analysis on it, and do not open the key. Save the raters list and the
-   status in the export folder as `raters.json` and `status.json` (addendum §12 step 9); the admin page shows them but
-   has no download, so run on the CEAI server, with the folder the export reported (`/data` there is `/var/lib/ceai-mos`):
-   ```
-   sudo bash -c 'umask 077; D=/var/lib/ceai-mos; A=http://$(k3s kubectl -n ceai get svc mos -o jsonpath={.spec.clusterIP}):8790
-   for x in raters status; do curl -sf -H "Host: 127.0.0.1" -H "Authorization: Bearer $(cat $D/admin_token)" \
-     $A/listening-test/api/admin/$x > $D/export/<folder>/$x.json; done'
-   ```
-   A withdrawal does not change these two files, so remove the rater's entry from `raters.json` by hand.
+   Only the screening and analysis script of addendum §9.5 opens an export (addendum §12; below): do not run
+   `benchmark/listening_analysis.py` or any other analysis on it, and do not open the key.
 
 ## Organiser page
 
@@ -181,6 +175,65 @@ server's ssh login, see Hosting:
 ```
 ssh -t "$CEAI_VM" 'read -rsp "New password: " p && printf %s "$p" | sudo install -o 1000 -g 1000 -m 600 /dev/stdin /var/lib/ceai-mos/admin_password && sudo k3s kubectl -n ceai rollout restart deploy/mos'
 ```
+
+## Screening and analysis (addendum §7.1, §8-§9.5)
+
+`analyse_listening.py` runs on the Mac, where the key and `items.json` are. The answers stay on the server, as the
+information text says: `get_export.sh` makes an export of all sessions there, saves the raters list and the status in it
+(`raters.json`, `status.json`, addendum §12 step 9) and sends it as a stream, and the script writes no copy of it on the Mac.
+Then `get_export.sh` deletes the export from the server, also when a later step fails, unless it is called with `keep`. (If
+the site makes the export but its answer is lost, the folder stays: after an error, look in `/var/lib/ceai-mos/export/`.)
+Both run from the repository root, with `$CEAI_VM` exported (`export CEAI_VM=...`; Hosting, below).
+
+**During the collection**, for the stopping rule:
+```
+mvc/mos/get_export.sh | .venv-stats/bin/python mvc/mos/analyse_listening.py screen --export -
+```
+It prints "kept" or "excluded" with the reasons for every rater who has answered every trial, then the kept raters per half.
+It shows no rating, mean or difference, and before the close nobody computes or looks at one (addendum §12). If somebody
+registers between the export and the raters list, it refuses: run it again.
+
+**At the close** (addendum §7.1, §12 step 9), in this order:
+1. Close registration on the organiser page, as soon as the stopping rule is met and at the latest on 31 Jan 2027 at 23:59,
+   and log the time, rounded up to the minute. Who agreed before it may go on for three more days.
+2. Three days later, take the site off the public address. The admin page and the export still work through ssh.
+   ```
+   ssh -t "$CEAI_VM" sudo k3s kubectl -n ceai delete ingress mos
+   ```
+3. Run the analysis, once, with the logged time of the close in place of `<time>`: Vietnam time, as 2027-01-20T18:05. If
+   registration was switched off after 31 Jan, 23:59, give 2027-01-31T23:59, the last moment that counts. Without a time
+   the command does not run.
+   ```
+   mvc/mos/get_export.sh keep | .venv-stats/bin/python mvc/mos/analyse_listening.py final --export - --closed <time>
+   ```
+   The script refuses an export made while registration was on or before the three days were over, a time after which
+   somebody registered, and an earlier close without 10 kept raters in each half (codes deleted since are allowed for, and
+   the report says so). It leaves out sessions that began after the close. The export stays on the server until the
+   paper is published (addendum §11.1, §11.5). A run that was refused leaves its export too: delete that one
+   (`ssh -t "$CEAI_VM" sudo rm -r /var/lib/ceai-mos/export/<name>`).
+4. Delete the list of names within 30 days of the close (Admin steps, 7). Then stop the server:
+   ```
+   ssh -t "$CEAI_VM" sudo k3s kubectl -n ceai scale deploy/mos --replicas=0
+   ```
+
+The analysis writes four files and overwrites none:
+- `mvc/LISTENING_RESULTS_mvc_v1.md` and `.json`, with the sha256 of the inputs, for the repository. They hold counts and means
+  over raters, with 2 decimals (p: 4): more of them would give back the ratings of a rater who withdraws after the analysis,
+  next to the published ratings of the others. The two sensitivity analyses that use the six answers give decisions only: next to the published ratings, their
+  numbers would show who gave which answer. The results files have one checksum together
+  (`shasum -a 256 results/* | shasum -a 256` in the export).
+- `~/mos_data/LISTENING_RATINGS_mvc_v1.csv`, the ratings for the publication, by rater ID: only of raters who passed the sound
+  check and answered every trial, and nothing else about them.
+- `~/mos_data/LISTENING_RATINGS_mvc_v1_listeners.md`: session length, plays per trial and the answers to the questions about the
+  rater as counts over at least 10 kept raters, without the question about hearing.
+
+Keep the two files in `~/mos_data` out of the repository until the paper is published: a rater can withdraw until then, and a
+pushed file cannot be taken back. Two versions of the counts would also show the answers of the rater who withdrew.
+
+**A withdrawal after the analysis:** start the server again if it is stopped (`--replicas=1`; the public address stays off),
+delete the rater (Admin steps, 8), delete the two files in `~/mos_data` and every export on the server
+(`/var/lib/ceai-mos/export/`; a `raters.json` in it still lists the rater), and run step 3 again with
+`--out mvc/LISTENING_RESULTS_mvc_v1_r1`. The paper reports both versions of the results (addendum §11.5).
 
 ## Halves (addendum §6.2, §7.1)
 

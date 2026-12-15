@@ -134,6 +134,11 @@ An independent check followed. It recomputed every level and difference from the
 - **Change of the analysis before any output (16 Dec 2026, 05:14).** The first start of `analyze_xmvc3.py` (05:12:29) refused in its input check, before it read a score or wrote anything. The journal's metric files of parts t1 and t2 on ceai, which the job read for CRT-AL, the natural source and P, are not byte-identical to the Mac's copies that T1 analysed.
   - **Cause.** On 21 Oct `move_paths.py` rewrote the path prefix `/datastore/nvquoc/crt` to `/datastore/ceai/crt` in the rows on ceai (benchmark/DEVIATIONS_v1.md item 4). With this prefix changed, the Mac's four files have exactly the sha256 of the files the job read. The scores are the same.
   - **Change.** `check_inputs` accepts a metric file that differs in this prefix only, and the report lists both sha256. Any other difference is still refused. `analyze_xmvc3.py` 80406893… → a5cd847fe5009ec32b64f85dc5fb5c06d760c20a65f8630b0e38939b05d21585; `test_xmvc3.py` 8da5268d… (17 tests, one new). No estimate is computed differently. No score of X-mvc-3 had been read.
+- **Analysis.** `analyze_xmvc3.py` ran on 16 Dec at 05:14:31, after the change above had been pushed (commit dbb0ef7). It wrote `EXPLORATORY_XMVC3_v1.md` (sha256 322249ebe19575fb70ac0c5cb904953da202d3d4477e67bd4a1cbe16317654de) and `.json` (510d31d5f483bac202f47eef05a1dab10556bf2a56b2b1dd9e31db1e436c5ed3), committed unchanged. Its own-level differences, NL and L of mvc_v1 repeat `TEST_RESULTS_mvc_v1.json` exactly. A second program, written separately and with its own random numbers, gives the same differences; the ends of its intervals differ by at most 3.3 % of their width.
+- **What it shows (descriptive).** Equal loudness changes little, and no difference changes its side of zero on the test sets or on Dev.
+  - UTMOS on the test sets: the largest change is against knnvc on VCTK-2k, where the advantage of mvc_v1 falls from 0.165 to 0.116 (change −0.049 [−0.063, −0.036]). knnvc is the loudest system (−16 LUFS). Every other change is below 0.016.
+  - SIM: all changes are below 0.002. SIM_src, NL and L: below 0.003.
+  - Temperature 0 against 1, equally loud: 0.158 on VCTK-2k and 0.318 on LTC-2k in UTMOS (0.148 and 0.328 at their own level). On Dev-S100 the effect falls from 1.035 to 0.992.
 
 ## X-mvc-4 (16 Dec 2026, exploratory, §9)
 

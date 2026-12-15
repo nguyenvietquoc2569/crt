@@ -104,6 +104,13 @@ An independent check followed. It recomputed every level and difference from the
   - **Reconversion control.** mvc_v1 was converted on 28 Oct. So each job first converts the set's first 16 pairs again with mvc_v1.json. They must have T1's conv_cfg, and either T1's audio exactly or a difference at least 40 dB below the signal. Otherwise nothing is converted.
   - `$X/conv/<set>.<variant>.conv.done` applies §5.4 to each variant: no retry once every pair has been attempted.
   - **Check of the analysis on real rows.** With X-mvc-1's rows in place of `mvc_v1_temp1` and mvc_v1's T1 rows in place of `mvc_v1_norelax`, `analyze_xmvc2.py` gives every level, guard, difference and NL of `EXPLORATORY_XMVC1_v1.json`, and differences of exactly 0.
+- **Runs (16 Dec 2026).** On ceai: job 426154 (VCTK-2k, started 15 Dec 23:56, done 16 Dec 02:10:51) and job 427522 (LTC-2k, submitted 02:11:16, done 04:27:16).
+  - 7,600 conversions, 0 failed, 0 scoring errors, no step failed.
+  - The reconversion control gave T1's audio exactly on 16 of 16 pairs in both jobs. Every ECAPA and WavLM/UTMOS/Whisper drift check passed exactly.
+  - Snapshot sha256 f82d70cc…, stats.npz R1's (f6aae232…).
+- **Copy and DNSMOS.** The copy to the Mac matches both per-set sha256 lists (24 files). DNSMOS: 7,600 rows, 0 errors. The rows were copied back to ceai `$MVC/xmvc2/dnsmos/` (list `dnsmos.sha256` 8f15a530…, verified there).
+- **Analysis.** `analyze_xmvc2.py` ran on 16 Dec at 05:07:34 and wrote `EXPLORATORY_XMVC2_v1.md` (sha256 afc995448ddf53867dc81b68cf73553a7dbf281ad75bd63060b063155abccd76) and `.json` (0540f85fcd34fbb64fefcfc69d4f385fb5bbd1700e40be4c6b2d6d391bcf4d8f), committed unchanged. A second program, written separately and with its own random numbers, gives the same 20 paired differences and 8 values of NL from the rows; the ends of its intervals differ by at most 3.5 % of their width.
+- **What it shows (descriptive).** The gain from temperature 0 on Dev-S100 is there on both test sets, but it is smaller: temperature 1 changes UTMOS by −0.148 (VCTK-2k) and −0.328 (LTC-2k) and DNSMOS OVRL by −0.144 and −0.147, with no clear change of WER, SIM or NL; ECAPA SIM is 0.015 [0.003, 0.027] higher at temperature 1 on VCTK-2k. The gain from relax on Dev-S100 is not there: without relax UTMOS changes by −0.000 and −0.004, and DNSMOS OVRL (+0.008 and +0.005) and ECAPA SIM (+0.005 on both sets) are slightly higher. The outputs at temperature 0 are also about 11 dB quieter than at temperature 1; X-mvc-3 scores both at equal loudness. The paper reports this next to the Dev effects.
 
 ## X-mvc-3 (16 Dec 2026, exploratory, §9)
 

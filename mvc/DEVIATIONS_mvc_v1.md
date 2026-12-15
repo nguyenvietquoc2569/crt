@@ -105,6 +105,24 @@ An independent check followed. It recomputed every level and difference from the
   - `$X/conv/<set>.<variant>.conv.done` applies §5.4 to each variant: no retry once every pair has been attempted.
   - **Check of the analysis on real rows.** With X-mvc-1's rows in place of `mvc_v1_temp1` and mvc_v1's T1 rows in place of `mvc_v1_norelax`, `analyze_xmvc2.py` gives every level, guard, difference and NL of `EXPLORATORY_XMVC1_v1.json`, and differences of exactly 0.
 
+## X-mvc-3 (16 Dec 2026, exploratory, §9)
+
+- **Decision** (16 Dec 2026, 02:05, made by Claude while the paper was being written, under the author's mandate of 25 Oct 2026 to run this paper's experiments without asking; logged here before any output exists). X-mvc-3 scores speech that exists already once more with UTMOS and WavLM-SV: every clip as it is and at −26 LUFS. It converts nothing.
+  - **Why.** §3.1 scores every clip at its own level, neither model normalises its input, and the systems differ in level (§3.8). mvc_v1 is the quietest: 3.7 dB (CRT-AL) to 15.6 dB (knnvc) below the other systems on VCTK-2k and 7.5 dB (CRT-AL) to 13.3 dB (knnvc) below them on LTC-2k. On Dev-S100, scaling p6_V's output up by 3.3 dB to the level of its source (`r5pre/T0_w0_rms`) changed UTMOS by −0.013, so a quieter clip can score slightly higher. DNSMOS, which is computed at −26 LUFS (§3.7), does not follow UTMOS against knnvc on LTC-2k (§6.2). The runs compared on Dev differ in level too.
+  - **What is expected.** In both models the first convolution has no bias, and each of its channels is normalised over the clip (GroupNorm with one group per channel). A constant gain therefore acts only through the small constant of that normalisation. The effect should be small, and larger for quieter clips.
+  - **What was known when this was decided.** All T1 results, X-mvc-1, the levels above and the Dev result. X-mvc-2's rows for VCTK-2k had just been written on ceai and had not been read.
+  - **What §9 allows.** The analysis is exploratory. It changes no decision of §7 and is never promoted to the headline; the scores of §3.1 stand.
+  - **How it is reported.** Descriptively, with 95 % CIs only, in its own section and whatever its direction: for every comparison the difference at the clips' own level, the difference at −26 LUFS and the change between the two.
+- **What is scored** (`mvc/jobs/xmvc3_loudness.py`, `work()`): 37,980 clips.
+  - On VCTK-2k and LTC-2k at 30 s: mvc_v1, CRT-AL, the four baselines, the natural source, X-mvc-2's two variants and, on VCTK-2k, the natural recording P behind NL.
+  - On Dev: the ten runs behind the paper's statements on temperature, relax, source-negative guidance and the size of the network.
+  - Each clip is loaded as T1 loaded it. Its scores at its own level must repeat the stored ones within 0.001 on every row, or the job stops. The clip at −26 LUFS is the same clip times one constant gain (`normalize_lufs` of the frozen `dnsmos.py`).
+  - The reference recordings behind SIM and SIM_src keep their own level. WER and ECAPA are not scored again.
+- **Jobs and analysis** (`mvc/jobs/job_xmvc3.slurm`, `submit_xmvc3.sh`; `mvc/analysis/analyze_xmvc3.py`; tests `mvc/tests/test_xmvc3.py`).
+  - One job, after X-mvc-2. It writes only under `$MVC/xmvc3` and refuses unless the log on ceai has this section.
+  - The intervals come from the frozen `stats.compare`, with the pairs, bootstrap and seed of T1.
+  - **Check of the analysis on real rows.** With the stored scores as the scores at the clips' own level, `analyze_xmvc3.py` gives the UTMOS and SIM differences of families H1 and S, family L and NL1s/NL1c of `TEST_RESULTS_mvc_v1.json` with their CIs, and the Dev differences of the paper.
+
 ## Errata of the frozen texts (15 Dec 2026; no rule affected)
 
 Found while the inputs of the paper were checked against the code and the job logs. The author agreed on 15 Dec 2026 at 12:14 to log items 1 and 2 here; items 3 and 4 are of the same kind. The frozen files are not edited. No rule, decision or number of R2, T1 or X-mvc-1 changes.

@@ -541,6 +541,31 @@ def test_analysis_refusals(tmp_path, analysed):
         assert not (d / 'X.md').exists()
 
 
+def test_a_metric_file_whose_path_prefix_moved(tmp_path):
+    """The journal's rows were rewritten on ceai to name their new home; no other difference is accepted."""
+    argv, _ = write_world(tmp_path)
+    p = xl.work(*[r for r, _ in roots_of(argv)])[1][1] + '.jsonl'
+    here = Path(ax.local(p, roots_of(argv)))
+    here.write_text('{"wav": "/datastore/nvquoc/crt/a.wav", "src": "/datastore/nvquoc/crt/b.wav", "utmos": 3.1}\n')
+    own = sha(here)
+    (tmp_path / 'moved').write_text(here.read_text().replace('/nvquoc/', '/ceai/'))
+    there = sha(tmp_path / 'moved')
+    x3, md = Path(argv[1]), tmp_path / 'X.md'
+    (x3 / 'inputs.json').write_text(json.dumps({**json.loads((x3 / 'inputs.json').read_text()), p: there}))
+    relist(x3)
+    assert own != there and ax.main(argv) == 0
+    res = json.loads(md.with_suffix('.json').read_text())
+    assert [x for x in res['inputs'] if 'sha256_on_ceai' in x] == [
+        {'path': str(here), 'sha256': own, 'sha256_on_ceai': there}]
+    assert f'`{here}` sha256 {own}; on ceai {there}, only the path prefix differs' in md.read_text()
+    md.unlink()
+    md.with_suffix('.json').unlink()
+    here.write_text(here.read_text().replace('3.1', '3.2'))
+    with pytest.raises(SystemExit, match='is not the file the job read'):
+        ax.main(argv)
+    assert not md.exists()
+
+
 # ── analyze_xmvc3.py on the real rows of this Mac ────────────
 
 RES = REPO / 'paper' / 'mimi_vc' / 'results'

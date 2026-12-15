@@ -18,7 +18,8 @@ independent, LTC-2k and Dev linked):
 
 Inputs (a missing or changed one is a refusal before any output):
   --x3     inputs.json, scores/*.jsonl, files.sha256 and done, as the job wrote them. Every metric file the job read must
-           be the copy on this Mac (--mr, --v1, --xr, --dev; same sha256).
+           be the copy on this Mac (--mr, --v1, --xr, --dev): the same sha256, or the same once the path prefix that
+           move_paths.py rewrote on ceai (xmvc3_loudness.MOVED; benchmark/DEVIATIONS_v1.md item 4) is changed here too.
   --t1     TEST_RESULTS_mvc_v1.json: every own-level difference, NL and L of mvc_v1 must repeat the published estimate
            within TOL.
 Writes --out (.md) and <out stem>.json with the sha256 of every input; refuses to overwrite either.
@@ -27,6 +28,7 @@ Writes --out (.md) and <out stem>.json with the sha256 of every input; refuses t
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -82,9 +84,20 @@ def local(path, roots):
     raise SystemExit(f'ERROR: {path} is under none of {[r for r, _ in roots]}')
 
 
+def moved_sha256(path):
+    """The sha256 of a file after the rewrite of the path prefix that move_paths.py made on ceai."""
+    old, new = (x.encode() for x in xl.MOVED)
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for x in f:
+            h.update(x.replace(old, new))
+    return h.hexdigest()
+
+
 def check_inputs(x3, roots):
     """files.sha256 lists exactly inputs.json and one score file per work() entry, each with its sha256, and every metric
-    file in inputs.json has the sha256 of the Mac's copy. Returns the inputs for the report."""
+    file in inputs.json has the sha256 of the Mac's copy, as it is or with the path prefix moved. Returns the inputs for
+    the report."""
     names = [n for n, _, _ in xl.work(*[r for r, _ in roots])]
     want = {'inputs.json', *(f'scores/{n}.jsonl' for n in names)}
     for f in ('done', 'files.sha256', *sorted(want)):
@@ -109,9 +122,10 @@ def check_inputs(x3, roots):
         raise SystemExit(f'ERROR: inputs.json names {sorted(set(read) ^ files)} differently from work()')
     for p, h in read.items():
         here = local(p, roots)
-        if not os.path.exists(here) or at.sha256(here) != h:
+        got = at.sha256(here) if os.path.exists(here) else None
+        if got is None or (got != h and moved_sha256(here) != h):
             raise SystemExit(f'ERROR: {here} is not the file the job read ({p}, sha256 {h})')
-        out.append({'path': os.path.abspath(here), 'sha256': h})
+        out.append({'path': os.path.abspath(here), 'sha256': got, **({} if got == h else {'sha256_on_ceai': h})})
     return out
 
 
@@ -246,7 +260,9 @@ def render(res):
         L += [line(h, {'utmos': 'UTMOS', 'sim': 'SIM'}.get(k, k.replace('sim_src_', 'SIM_src, ')))
               for k, h in d['quantities'].items()] + ['']
     L += ['## Inputs', '', f'- job: `{res["done"]}`']
-    return '\n'.join(L + [f'- `{x["path"]}` sha256 {x["sha256"]}' for x in res['inputs']]) + '\n'
+    return '\n'.join(L + [f'- `{x["path"]}` sha256 {x["sha256"]}' + (
+        f'; on ceai {x["sha256_on_ceai"]}, only the path prefix differs' if 'sha256_on_ceai' in x else '')
+        for x in res['inputs']]) + '\n'
 
 
 # ── main ─────────────────────────────────────────────────────

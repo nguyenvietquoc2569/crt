@@ -130,6 +130,10 @@ An independent check followed. It recomputed every level and difference from the
   - One job, after X-mvc-2. It writes only under `$MVC/xmvc3` and refuses unless the log on ceai has this section.
   - The intervals come from the frozen `stats.compare`, with the pairs, bootstrap and seed of T1.
   - **Check of the analysis on real rows.** With the stored scores as the scores at the clips' own level, `analyze_xmvc3.py` gives the UTMOS and SIM differences of families H1 and S, family L and NL1s/NL1c of `TEST_RESULTS_mvc_v1.json` with their CIs, and the Dev differences of the paper.
+- **Run (16 Dec 2026).** On ceai: job 428936, submitted 04:31:41, done 05:10:47. 37,980 clips; the scores at the clips' own level are identical to the stored ones on every row (largest difference 0); no silent clip. The copy to the Mac matches `files.sha256` (19 files).
+- **Change of the analysis before any output (16 Dec 2026, 05:14).** The first start of `analyze_xmvc3.py` (05:12:29) refused in its input check, before it read a score or wrote anything. The journal's metric files of parts t1 and t2 on ceai, which the job read for CRT-AL, the natural source and P, are not byte-identical to the Mac's copies that T1 analysed.
+  - **Cause.** On 21 Oct `move_paths.py` rewrote the path prefix `/datastore/nvquoc/crt` to `/datastore/ceai/crt` in the rows on ceai (benchmark/DEVIATIONS_v1.md item 4). With this prefix changed, the Mac's four files have exactly the sha256 of the files the job read. The scores are the same.
+  - **Change.** `check_inputs` accepts a metric file that differs in this prefix only, and the report lists both sha256. Any other difference is still refused. `analyze_xmvc3.py` 80406893… → a5cd847fe5009ec32b64f85dc5fb5c06d760c20a65f8630b0e38939b05d21585; `test_xmvc3.py` 8da5268d… (17 tests, one new). No estimate is computed differently. No score of X-mvc-3 had been read.
 
 ## X-mvc-4 (16 Dec 2026, exploratory, §9)
 

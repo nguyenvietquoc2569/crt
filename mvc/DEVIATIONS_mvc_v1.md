@@ -105,6 +105,17 @@ An independent check followed. It recomputed every level and difference from the
   - `$X/conv/<set>.<variant>.conv.done` applies §5.4 to each variant: no retry once every pair has been attempted.
   - **Check of the analysis on real rows.** With X-mvc-1's rows in place of `mvc_v1_temp1` and mvc_v1's T1 rows in place of `mvc_v1_norelax`, `analyze_xmvc2.py` gives every level, guard, difference and NL of `EXPLORATORY_XMVC1_v1.json`, and differences of exactly 0.
 
+## Errata of the frozen texts (15 Dec 2026; no rule affected)
+
+Found while the inputs of the paper were checked against the code and the job logs. The author agreed on 15 Dec 2026 at 12:14 to log items 1 and 2 here; items 3 and 4 are of the same kind. The frozen files are not edited. No rule, decision or number of R2, T1 or X-mvc-1 changes.
+
+1. **Precision of the 32-code route (plan §2.1 and §2.2, PLAN.md §2.1).** `mvc_v1_q32` decodes its 32 codes in fp32, not in fp16. The adapter loads one Mimi, in fp32 (`encode_mimi.py:101`), and `decode_codes` (`mimi_io.py`) uses it as it is. The journal's Mimi copies do decode in fp16 (`benchmark/run_conversions.py:328`).
+   - Family Q therefore compares continuous and 32-code decoding at the same precision.
+   - The Q32 route does not measure the difference between fp32 and fp16, as §2.1 says it does. `mvc_copy_latent` against `mimi_copy_src` changes the precision and the quantisation together.
+2. **Speakers of R1's training data (plan §2.1, PLAN.md §3.1).** No 20 speakers were held out. R1 trained on train-clean-100, train-clean-360 and train-other-500 without the utterances excluded by the A0 audit, and its validation loss is on dev-clean (`val_dirs` in its `args.json`). The log of job 5876 counts 2,292 training speakers; 2,274 of them have at least 2 utterances, and only those are sampled (`data.py:36`). §0.3 row 15 gives the second number. None of the 2,292 is an evaluation speaker.
+3. **Perturbation of the training content (PLAN.md §2.2).** The formant ratio is drawn from U(1.12, 1.4) and the ratio of the median F0 from U(1.25, 2), each inverted with probability 0.5 (`perturb.PRESET`). PLAN.md has U(1, 1.4) and U(1, 2) with near-identity draws skipped. The lower bounds were in the code before the first training shard was perturbed (25 Oct, 04:18), so they hold for all of R1's training data.
+4. **Gain of temp 0 (plan §0.3 row 2).** The "Dev-S100 UTMOS +1.14" is the change from temp 1 and CFG 0.7 to temp 0 and CFG 0. Temperature alone, at CFG 0.7, gives +1.04 (2.49 → 3.52).
+
 ## Listening test (mvc/LISTENING_ADDENDUM_mvc_v1.md, §13 step 6)
 
 - **30 Oct 2026, 03:02:36: freeze.** The addendum was frozen and pushed to https://github.com/nguyenvietquoc2569/crt as commit 2b82187 on branch `mvc-v1-freeze`, with the annotated tag `listening-addendum-mvc-v1`. The tag on the remote peels to the same commit.
@@ -268,4 +279,25 @@ An independent check followed. It recomputed every level and difference from the
     - `mvc/mos/server/rater.test.ts`: eeab5cd8b2d3e3faaa94564297974ef0a73bdbb03246a39c9cf5eb91955c4e99
     - `mvc/mos/server/register.test.ts`: fbf4c95c7fc867c3c08a0dc1125f9cddc4df6cc05a56cb141a1af2bc171eaf48 (not on the freeze list)
     - `mvc/mos/server/test_util.ts`: ec6499562d891c95fdba9927b427d180f60bb7470ceaaf193934d6eaeea5949a
+- **15 Dec 2026: erratum to the entry of 1 Nov, about 04:40 (§14). No rule changed.**
+  - That entry compares two different rates. A random guess passes the 2-tone check with probability 10.9 % per attempt and 20.7 % within 2 attempts. Under the frozen 3-tone rule it was 1.8 % per attempt and 3.5 % within 2 attempts.
+  - It does not give the new sha256 of the files it changed (commit 86bad27), which §14 asks for. They were:
+    - `mvc/mos/README.md`: 25b26087f1f5e16cbb669c1e1300e200f680f008cbeae4b25f86ef891b5d64b1
+    - `mvc/mos/public/admin.html`: e176010b0baa1ef826886b8439dfd681b4b0874bbad034abc17a310316b982c9
+    - `mvc/mos/public/admin.js`: 7d323211ec84d14dc4cf13f31eae53a08525522fc068bb9fe069ca9c9833d310
+    - `mvc/mos/public/i18n.js`: f6ee295cb9024a892a6eced1a9e72d847d6a949a2cddf0e86d925b9978b2fdcf
+    - `mvc/mos/public/i18n.test.js`: 3b68d08e0c46ca4af1b7a3ced3faa80893fc99e95cce57dccc0f64f17e7cd784
+    - `mvc/mos/public/index.html`: d12637569859c5ef6a8ae1ab54bb149e44bebd2fc007f3a8c57f1255f863ea5f
+    - `mvc/mos/public/lt_app.js`: 9643e68e0b5d4fb266cf8814f1498c95738100b006d81b422cbee04b0dacaa53
+    - `mvc/mos/public/lt_core.js`: bd4e7e4865ead62fe6756edc0e5bd22edb495ff26403da30ba761c4431546578
+    - `mvc/mos/public/lt_core.test.js`: 2cf325eac0b6e65467eb6e20a501ed5292e28198005dbe8dfd3bdc928757d4dd
+    - `mvc/mos/server/admin.test.ts`: 27a7c29351c4ea1ed46402455194c51c8486cc32579a41e5d70ad52b0e7e2dcc
+    - `mvc/mos/server/app.ts`: c4a953af50c85ad28ca4d63afcf73628f9e027357451048024e6d3177689621e
+    - `mvc/mos/server/core.ts`: 14e7201219fc17de3c56bcdb3f5a8a1dcbd4b64cc4547b670bed4723f1385f7d
+    - `mvc/mos/server/fake_page.ts`: c66633f60d11d46232c3d898bbdad8e4e1f6020310642aa7b12eeb3f72176114
+    - `mvc/mos/server/page.test.ts`: 42926f599c460a3f43cdda2790269e896da4c57b5e469d4ed2717f45893e7ec1
+    - `mvc/mos/server/rater.test.ts`: a5af4b233cc70319fc869dfbf690330156da011959319dfffb5547427cf46dad
+    - `mvc/mos/server/stimuli.test.ts`: ce8162388725c3f4cb0371ea5a454e8934f78a6c7c2abdc9576133e138f088a3
+    - `mvc/mos/server/test_util.ts`: f872647f06f97846770bcee756522ba33267e125149abde462502ced572e456a
+  - Later entries supersede the sha256 of the files that changed again.
 - **Next: collection (§12 step 8).** The author announces the test. The screening and analysis script of §9.5 is written, reviewed and committed before any answer is read.

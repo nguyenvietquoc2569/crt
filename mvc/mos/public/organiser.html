@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Listening test: organiser</title>
+<link rel="stylesheet" href="style.css?v=bdf5ca0c72">
+</head>
+<body class="admin">
+<main id="app" class="admin">
+  <header class="top"><span class="title">Listening test: organiser</span><span class="tools"><button id="signout" class="link" hidden>Sign out</button></span></header>
+  <form class="card" id="signin" hidden>
+    <h2>Sign in</h2>
+    <input type="text" name="username" autocomplete="username" value="organiser" hidden>
+    <div class="row"><label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></div>
+    <p id="signin-msg" class="error" hidden></p>
+  </form>
+  <div id="main" hidden>
+    <p id="msg" role="status" hidden></p>
+    <section class="card">
+      <h2>Registration</h2>
+      <p id="registration"></p>
+      <div class="row"><button id="switch"></button></div>
+      <p class="hint">Closing it stops new registrations only: people who have a code can still sign in and finish.</p>
+    </section>
+    <section class="card">
+      <h2>Progress</h2>
+      <div class="table-wrap"><table id="halves"></table></div>
+      <p class="hint">Each rater is assigned to group A or B and hears half of the recordings. The test needs 10 raters in each group who finished and pass the plan's screening; screening is done by the analysis script, not here.</p>
+      <div class="row"><button id="refresh">Refresh</button><span id="updated" class="hint"></span></div>
+    </section>
+    <form class="card" id="find">
+      <h2>Lost code</h2>
+      <p class="hint">Only for someone who writes from the e-mail address they registered with: type the address their message came from.</p>
+      <div class="row"><label>E-mail address <input id="email" type="text" inputmode="email" size="32" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button>Find</button></div>
+      <p id="find-msg" class="error" hidden></p>
+      <div id="person" hidden>
+        <p id="found"></p>
+        <div id="give">
+          <p class="hint">A new code replaces the old one, which stops working. The answers given so far stay, and the new code opens them: send it to this address only.</p>
+          <div class="row"><button id="newcode" type="button">Give a new code</button></div>
+        </div>
+        <p id="code" class="code" hidden></p>
+        <p id="code-hint" class="hint" hidden></p>
+      </div>
+    </form>
+    <section class="card">
+      <h2>Raters</h2>
+      <p class="hint">By number, without names. Minutes: from registration to the last rating, pauses included.</p>
+      <div class="table-wrap"><table id="raters"></table></div>
+    </section>
+    <p class="hint">The full list of people, the answers, deletion and the information text are on the admin page of the server (through ssh, see the README).</p>
+  </div>
+</main>
+<script src="organiser.js?v=844e54b1b9"></script>
+</body>
+</html>

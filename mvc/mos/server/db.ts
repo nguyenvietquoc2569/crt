@@ -1,10 +1,12 @@
 // SQLite store of the listening-test server (bun:sqlite, WAL). Migrations run in order on start; PRAGMA user_version
 // holds how many have run. No IP address and no access code is stored: a rater is a rater ID (R001, ... in issue
 // order, never reused) with the HMAC of the code (addendum §11.2). A rating session exists only from the consent on
-// (§11.5). Deleted rows are overwritten (secure_delete), and a withdrawal also empties the write-ahead log.
+// (§11.5). What a rater registers with (name, student ID, e-mail) is in a table of its own, people, tied to the answers
+// by the rater ID only; no export and no raters list reads it. Deleted rows are overwritten (secure_delete), and a
+// withdrawal also rewrites the database and empties the write-ahead log.
 import { Database } from 'bun:sqlite';
-import type { AnswerRow, Block, Half, Headphone, LtData, Session, SessionRow } from './core';
-import { raterIdOf } from './core';
+import type { AnswerRow, Block, Details, Half, Headphone, LtData, Session, SessionRow } from './core';
+import { detailKeys, emailKey, raterIdOf } from './core';
 
 type Migration = string | ((db: Database) => void);
 
@@ -58,6 +60,9 @@ export const MIGRATIONS: Migration[] = [
                          created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
       CREATE INDEX auth_rater ON auth(rater_id);`);
   },
+  // Version 3: the details of open registration. The keys (detailKeys) find a second registration of the same person.
+  `CREATE TABLE people (rater_id TEXT PRIMARY KEY REFERENCES raters(rater_id) ON DELETE CASCADE, name TEXT NOT NULL,
+                        student_id TEXT, email TEXT NOT NULL, student_key TEXT UNIQUE, email_key TEXT NOT NULL UNIQUE);`,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
@@ -65,9 +70,11 @@ export const SCHEMA_VERSION = MIGRATIONS.length;
 export type SessionMeta = SessionRow & {half: Half};
 export type RaterRow = {rater_id: string; code_hmac: string; route: string; half: Half; note: string | null;
                         created_at: string; disabled: number; first_used: string | null; last_seen: string | null};
+export type PersonRow = Details & {rater_id: string; registered_at: string};
 
 export class Store {
   db: Database;
+  unclean = true;   // deleted data may still stand in the file or its log: purge() has work to do, also at every start
 
   constructor(path: string) {
     this.db = new Database(path, {create: true, strict: true});
@@ -104,11 +111,17 @@ export class Store {
     this.db.close();
   }
 
-  // Copies the write-ahead log into the database and truncates it to 0 bytes, so that deleted rows (overwritten in
-  // the database by secure_delete) leave no copy in the log. False when a reader kept part of the log.
-  checkpoint(): boolean {
-    const r = this.db.query('PRAGMA wal_checkpoint(TRUNCATE)').get() as {busy: number; log: number};
-    return r.busy === 0 && r.log === 0;
+  // After a deletion: rewrites the database (secure_delete overwrites a deleted row, but not a copy that stayed behind
+  // when its page was split) and truncates the write-ahead log to 0 bytes, also when the disk has no room for the first.
+  // False when either could not be done (a reader keeps part of the log): the server then tries again.
+  purge(): boolean {
+    this.unclean = false;
+    try { this.db.exec('VACUUM'); } catch { this.unclean = true; }
+    try {
+      const r = this.db.query('PRAGMA wal_checkpoint(TRUNCATE)').get() as {busy: number; log: number};
+      if (r.busy !== 0 || r.log !== 0) this.unclean = true;
+    } catch { this.unclean = true; }
+    return !this.unclean;
   }
 
   // A copy of the database (VACUUM INTO), for the daily backup.
@@ -175,11 +188,57 @@ export class Store {
     return n === 1;
   }
 
-  // Withdrawal: the rater, every session, answer and sign-in (cascade), overwritten in the database and gone from the
-  // write-ahead log. The rater ID is not given out again. walCleared: false when the log could not be truncated.
+  // A new code for a rater who lost theirs: the old one no longer works, and every sign-in ends. False when the HMAC is
+  // taken (the caller draws another code).
+  setCode(raterId: string, codeHmac: string): boolean {
+    if (this.raterByHmac(codeHmac)) return false;
+    this.db.query('UPDATE raters SET code_hmac = ? WHERE rater_id = ?').run(codeHmac, raterId);
+    this.dropAuthOf(raterId);
+    return true;
+  }
+
+  // Withdrawal: the rater, their details, every session, answer and sign-in (cascade), gone from the database and the
+  // write-ahead log. The rater ID is not given out again. walCleared: false when purge could not finish.
   deleteRater(raterId: string): {deleted: boolean; walCleared: boolean} {
     const deleted = this.db.query('DELETE FROM raters WHERE rater_id = ?').run(raterId).changes === 1;
-    return {deleted, walCleared: this.checkpoint()};
+    return {deleted, walCleared: this.purge()};
+  }
+
+  // ── the details of open registration ───────────────────────
+  addPerson(raterId: string, d: Details) {
+    const k = detailKeys(d);
+    this.db.query('INSERT INTO people (rater_id, name, student_id, email, student_key, email_key) VALUES (?, ?, ?, ?, ?, ?)')
+      .run(raterId, d.name, d.student_id, d.email, k.student, k.email);
+  }
+
+  // Whether someone (other than the rater given) has registered with this student ID or this e-mail address.
+  personTaken(d: Details, except: string | null = null): boolean {
+    const k = detailKeys(d);
+    return !!this.db.query('SELECT 1 FROM people WHERE (email_key = ? OR student_key = ?) AND rater_id IS NOT ?')
+      .get(k.email, k.student, except);
+  }
+
+  // The details and the session of a registration whose form has been sent again: both are stored anew.
+  dropRegistration(raterId: string) {
+    this.db.query('DELETE FROM people WHERE rater_id = ?').run(raterId);
+    this.db.query('DELETE FROM sessions WHERE rater_id = ?').run(raterId);
+  }
+
+  // The rater who registered with exactly this e-mail address, whatever its case.
+  raterByEmail(email: unknown): RaterRow | null {
+    return this.db.query('SELECT r.* FROM raters r JOIN people p ON p.rater_id = r.rater_id WHERE p.email_key = ?')
+      .get(emailKey(email)) as RaterRow | null;
+  }
+
+  people(): PersonRow[] {
+    return this.db.query(`SELECT p.rater_id, p.name, p.student_id, p.email, r.created_at AS registered_at FROM people p
+                          JOIN raters r ON r.rater_id = p.rater_id ORDER BY r.rowid`).all() as PersonRow[];
+  }
+
+  // The end of the collection: every name, student ID and e-mail goes; the raters, their codes and answers stay.
+  clearPeople(): {deleted: number; walCleared: boolean} {
+    const deleted = this.db.query('DELETE FROM people').run().changes;
+    return {deleted, walCleared: this.purge()};
   }
 
   // How many codes were ever issued, by both routes (withdrawn and disabled ones included).
@@ -308,18 +367,26 @@ export class Store {
   }
 }
 
-// Removes a withdrawn rater from a copy of the database (a daily backup): the rater, sessions, answers and sign-ins,
-// then VACUUM, so that the file keeps no trace of them. The rollback journal stays in memory. Returns whether the
-// rater was in the copy.
-export function scrubCopy(path: string, raterId: string): boolean {
+// Deletes rows from a copy of the database (a daily backup), then VACUUM, so that the file keeps no trace of them. The
+// rollback journal stays in memory. Returns whether the copy held any.
+function cleanCopy(path: string, run: (db: Database) => number): boolean {
   const db = new Database(path, {strict: true});
   try {
     db.exec('PRAGMA journal_mode = MEMORY; PRAGMA temp_store = MEMORY; PRAGMA foreign_keys = ON; ' +
             'PRAGMA secure_delete = ON;');
-    const n = db.query('DELETE FROM raters WHERE rater_id = ?').run(raterId).changes;
+    const n = run(db);
     if (n) db.exec('VACUUM');
     return n > 0;
   } finally {
     db.close();
   }
 }
+
+// A withdrawn rater: the rater, the details, sessions, answers and sign-ins.
+export const scrubCopy = (path: string, raterId: string) =>
+  cleanCopy(path, (db) => db.query('DELETE FROM raters WHERE rater_id = ?').run(raterId).changes);
+
+// Every rater's details (a copy made before version 3 of the database has none).
+export const clearPeopleCopy = (path: string) => cleanCopy(path, (db) =>
+  db.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'people'").get()
+    ? db.query('DELETE FROM people').run().changes : 0);

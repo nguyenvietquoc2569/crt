@@ -1,6 +1,7 @@
 /* Admin page of the listening-test server: status, package import, invite codes, the consent text, raters (by rater
-   ID; codes are never listed), withdrawal, export. Every request carries the admin token as a bearer token; the token
-   is kept in sessionStorage of this tab only. */
+   ID; codes are never listed), the people who registered, withdrawal, export. Every request carries the admin token as
+   a bearer token; the token is kept in sessionStorage of this tab only. Addresses are relative to the page, which may
+   be served under a path. */
 (() => {
   'use strict';
   const KEY = 'mos:admin-token';
@@ -25,7 +26,7 @@
       opt.headers['Content-Type'] = 'application/json';
       opt.body = JSON.stringify(body);
     }
-    const res = await fetch(path, opt);
+    const res = await fetch(path.slice(1), opt);
     if (!res.ok) {
       let msg = 'HTTP ' + res.status;
       try {
@@ -152,6 +153,62 @@
                                   per('headphone_failed') + '.';
   }
 
+  // Who registered, shown on request only and without the rater ID, so that nobody learns in passing whose answers are
+  // whose. A new code is shown once, here.
+  async function loadPeople() {
+    const {people} = await call('GET', '/api/admin/people');
+    const table = $('people');
+    table.replaceChildren();
+    const head = el('tr');
+    ['name', 'student ID', 'e-mail', 'registered', ''].forEach((h) => head.append(el('th', h)));
+    table.append(head);
+    for (const p of people) {
+      const row = el('tr');
+      [p.name, p.student_id || 'not a student', p.email, p.registered_at.slice(0, 10)].forEach((c) => row.append(el('td', c)));
+      const code = el('button', 'New code');
+      code.addEventListener('click', async () => {
+        if (!window.confirm('Give ' + p.name + ' a new code? The old one stops working.')) return;
+        try {
+          const r = await call('POST', '/api/admin/raters/newcode', {rater_id: p.rater_id});
+          $('people-code').textContent = 'New code of ' + p.name + ' (' + p.email + '), shown only now: ' +
+                                         r.code.replace(/(.{4})(?=.)/g, '$1 ');
+          $('people-code').hidden = false;
+        } catch (e) { fail(e); }
+      });
+      const del = el('button', 'Delete');
+      del.addEventListener('click', () => withdraw(p.rater_id, p.name));
+      const td = el('td');
+      td.append(code, ' ', del);
+      row.append(td);
+      table.append(row);
+    }
+    $('people-sum').textContent = people.length + ' registered.';
+  }
+
+  function hidePeople() {
+    $('people').replaceChildren();
+    $('people-sum').textContent = '';
+    $('people-code').textContent = '';
+    $('people-code').hidden = true;
+  }
+
+  // Deletes a rater with every answer, after a confirmation; who: as the question names them.
+  async function withdraw(raterId, who) {
+    if (!window.confirm('Delete ' + who + ' and every answer? This cannot be undone.')) return false;
+    try {
+      const r = await call('POST', '/api/admin/raters/delete', {rater_id: raterId});
+      message(who + ' deleted; ' + r.export_files + ' export files and ' + r.backup_files + ' backups changed' +
+              (r.wal_cleared ? '.' : '. The database file could not be cleaned completely (is the disk full?): the server tries again every hour and at every start.'),
+              r.wal_cleared ? 'ok' : 'error');
+      hidePeople();
+      await refreshAll();
+      return true;
+    } catch (e) {
+      fail(e);
+      return false;
+    }
+  }
+
   async function refreshAll() {
     try {
       await loadStatus();
@@ -161,6 +218,7 @@
 
   function signOut(why) {
     setToken('');
+    hidePeople();
     $('main').hidden = true;
     $('signout').hidden = true;
     $('signin').hidden = false;
@@ -265,17 +323,23 @@
   });
 
   $('wd-delete').addEventListener('click', async () => {
-    if (!found || !window.confirm('Delete ' + found + ' and every answer? This cannot be undone.')) return;
+    if (!found || !(await withdraw(found, found))) return;
+    found = null;
+    $('wd-code').value = '';
+    $('wd-out').textContent = '';
+    $('wd-delete').hidden = true;
+  });
+
+  $('people-show').addEventListener('click', () => loadPeople().catch(fail));
+
+  $('people-clear').addEventListener('click', async () => {
+    if (!window.confirm('Delete every name, student ID and e-mail address? The answers stay. This cannot be undone.')) return;
     try {
-      const r = await call('POST', '/api/admin/raters/delete', {rater_id: found});
-      message(r.rater_id + ' deleted; ' + r.export_files + ' export files and ' + r.backup_files + ' backups changed' +
-              (r.wal_cleared ? '.' : '. The write-ahead log could not be emptied yet: delete again or restart the server.'),
+      const r = await call('POST', '/api/admin/people/clear', {confirm: true});
+      hidePeople();
+      message('The details of ' + r.deleted + ' people were deleted; ' + r.backup_files + ' backups changed' +
+              (r.wal_cleared ? '.' : '. The database file could not be cleaned completely (is the disk full?): the server tries again every hour and at every start.'),
               r.wal_cleared ? 'ok' : 'error');
-      found = null;
-      $('wd-code').value = '';
-      $('wd-out').textContent = '';
-      $('wd-delete').hidden = true;
-      await refreshAll();
     } catch (e) { fail(e); }
   });
 

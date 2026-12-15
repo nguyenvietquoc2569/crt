@@ -1,18 +1,20 @@
 // HTTP layer of the listening-test server: the rater API, the admin API, the stimuli and the static pages.
-// Binds to 127.0.0.1 only; the public address is a tunnel in front of it. The server reads $MOS_DATA_DIR/package and
-// never $MOS_DATA_DIR/private (the key, items.json, the audio cache): no route can reach them, and the server does
-// not start while the package folder holds a key file (mvc/LISTENING_ADDENDUM_mvc_v1.md §11.4).
+// The public address is a proxy in front of it (ceai.uit.edu.vn/listening-test: k3s on the CEAI VM); the admin page and
+// its API answer only to a loopback host name, so they are reached on the machine itself or through ssh, never at the
+// public address. There /admin is the organiser page, with a password and only what running the collection needs. The server reads $MOS_DATA_DIR/package and never $MOS_DATA_DIR/private (the key, items.json, the audio
+// cache): no route can reach them, and the server does not start while the package folder holds a key file
+// (mvc/LISTENING_ADDENDUM_mvc_v1.md §11.4).
 import { chmodSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync,
          writeFileSync } from 'node:fs';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { join } from 'node:path';
 import type { Server } from 'bun';
-import { AUDIO_TYPES, BLOCKS, type Block, browserFamily, C, codeHmac, csvRows, CSV_COLUMNS, extOf, type Half,
-         type Headphone, hpFailed, intIn, ipKey, isTestData, LANGS, loadSampleData, type LtData, makeSession, nextTrial,
-         normalizeCode, parseLtFile, planFor, PLAY_ROLES, PREFIX_RE, PUBLIC_DIR, randomCode, RANGE, resultsFor,
+import { AUDIO_TYPES, BLOCKS, type Block, browserFamily, C, checkDetails, codeHmac, csvRows, CSV_COLUMNS, extOf,
+         type Half, type Headphone, hpFailed, intIn, ipKey, isTestData, LANGS, loadSampleData, type LtData, makeSession,
+         nextTrial, normalizeCode, parseLtFile, planFor, PLAY_ROLES, PREFIX_RE, PUBLIC_DIR, randomCode, RANGE, resultsFor,
          sampleConsentHtml, sampleWav, sanitizeLtData, type Session, type SessionRow, sessionStimuli, sha256, SID_RE,
          TID_RE } from './core';
-import { scrubCopy, type SessionMeta, Store } from './db';
+import { clearPeopleCopy, scrubCopy, type SessionMeta, Store } from './db';
 
 export type Options = {
   dataDir: string;
@@ -20,11 +22,13 @@ export type Options = {
   port?: number;
   sample?: boolean;          // no package imported: serve the journal's sample data (TEST DATA)
   loginLimit?: number;       // failed logins per IP and window (successful ones do not count; default 100)
-  loginTotalLimit?: number;  // all logins and registrations per IP and window (default 10 x loginLimit)
-  registerLimit?: number;    // open registrations per window from all clients together (default 30)
+  loginTotalLimit?: number;  // all logins per IP and window (default 10 x loginLimit)
+  registerLimit?: number;    // open registrations per window from all clients together (default 30); half of it per IP
   loginWindowMs?: number;
-  trustProxy?: boolean;      // take the client IP of the rate limit from CF-Connecting-IP (cloudflared)
-  hosts?: string[];          // host names served besides 127.0.0.1, localhost and [::1] (e.g. the tunnel's)
+  trustProxy?: boolean;      // take the client IP of the rate limit from the proxy's header
+  clientIpHeader?: string;   // that header (default CF-Connecting-IP, cloudflared's; Traefik's is X-Real-IP)
+  hosts?: string[];          // host names served besides 127.0.0.1, localhost and [::1] (the public one)
+  base?: string;             // the path the site is served under on a host name it shares, e.g. /listening-test
   cookieSecure?: boolean;
   backup?: boolean;          // the daily copy of the database in $MOS_DATA_DIR/backup (default on)
   log?: (msg: string) => void;
@@ -35,13 +39,19 @@ const MAX_MS = 864e5;   // rt_ms and t_ms are stored capped at 24 h
 const CONSENT_LIMIT = 256 * 1024;
 const COOKIE = 'mos_sid';
 const SESSION_HOURS = 24;   // server-side lifetime of a sign-in; the cookie itself ends with the browser session
+const ORGANISER_COOKIE = 'mos_org';
+const ORGANISER_HOURS = 12;
+const ORGANISER_PASSWORD = 'admin_password';   // the file of the data directory that holds the organiser page's password
 const CONSENT_FILE = 'consent_v1.html';   // the filled mvc/mos/consent_template_v1.html (both languages)
 // The placeholders of mvc/mos/consent_template_v1.html and the draft fields of benchmark/listening/consent_v1.html.
 export const CONSENT_PLACEHOLDERS = ['[CONTACT_NAME]', '[CONTACT_EMAIL]', '[ETHICS_NOTE]', '[RETENTION_DATE]',
                                      '[CONTACT]', '[COMPENSATION', '[ETHICS', '[THÙ LAO', '[ĐẠO ĐỨC'];
 const RATER_ID_RE = /^R\d{3,}$/;
+const TOKEN_RE = /^[\w-]{43}$/;        // a sign-in: 32 random bytes as base64url
+const FORM_KEY_RE = /^[\w-]{16,64}$/;  // what the page sends with a registration to have the form known again
 export const MAX_CODES = 40;   // the default cap on the codes issued by both routes (addendum §7.1)
 const LOOPBACK = ['127.0.0.1', 'localhost', '[::1]'];
+const BASE_RE = /^(\/[A-Za-z0-9_-]+)+$/;
 const STATIC: Record<string, [string, string]> = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
@@ -51,7 +61,9 @@ const STATIC: Record<string, [string, string]> = {
   '/lt_core.js': ['lt_core.js', 'text/javascript; charset=utf-8'],
   '/lt_app.js': ['lt_app.js', 'text/javascript; charset=utf-8'],
   '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'],
+  '/organiser.js': ['organiser.js', 'text/javascript; charset=utf-8'],
 };
+const ORGANISER_PAGE = ['organiser.html', 'text/html; charset=utf-8'];
 const SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
     "media-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; " +
@@ -112,6 +124,19 @@ function secretFile(path: string, log: (m: string) => void, what: string): strin
   const value = readFileSync(path, 'utf8').trim();
   if (value.length < 32) throw new Error(`${path} holds fewer than 32 characters; use a longer value`);
   return value;
+}
+
+// The password of the organiser page, written to its file by the organiser (README, Hosting): never in the repository,
+// never printed. No file, or fewer than 8 characters: no organiser page.
+function passwordDigest(path: string, log: (m: string) => void): Buffer | null {
+  if (!existsSync(path)) return null;
+  if ((statSync(path).mode & 0o077) !== 0) chmodSync(path, 0o600);
+  const value = readFileSync(path, 'utf8').trim();
+  if (value.length < 8) {
+    log(`no organiser page: ${path} holds fewer than 8 characters`);
+    return null;
+  }
+  return createHash('sha256').update(value).digest();
 }
 
 class HttpError extends Error {
@@ -207,10 +232,16 @@ export function createApp(opts: Options) {
   const log = opts.log ?? ((m: string) => console.log(m));
   const cookieSecure = opts.cookieSecure !== false;
   const trustProxy = opts.trustProxy !== false;
+  const ipHeader = opts.clientIpHeader || 'cf-connecting-ip';
+  const base = opts.base ?? '';
+  if (base && !BASE_RE.test(base)) throw new Error(`the base path ${base} is not a path like /listening-test`);
   const loginLimit = opts.loginLimit ?? 100, loginWindow = opts.loginWindowMs ?? 10 * 60 * 1000;
   const failedLogins = new RateLimiter(loginLimit, loginWindow);
   const allLogins = new RateLimiter(opts.loginTotalLimit ?? 10 * loginLimit, loginWindow);
-  const registrations = new RateLimiter(opts.registerLimit ?? 30, loginWindow);   // all clients together
+  const registerLimit = opts.registerLimit ?? 30;
+  const registrations = new RateLimiter(registerLimit, loginWindow);   // all clients together
+  const registrationsFrom = new RateLimiter(Math.ceil(registerLimit / 2), loginWindow);   // one address leaves room for others
+  const resends = new RateLimiter(5, SESSION_HOURS * 36e5);   // per rater: the form of the registration sent again
   const hosts = new Set([...LOOPBACK, ...(opts.hosts ?? [])].map((h) => h.trim().toLowerCase()).filter(Boolean));
   mkdirSync(dataDir, {recursive: true, mode: 0o700});
   chmodSync(dataDir, 0o700);   // also when the builder created it first
@@ -225,6 +256,11 @@ export function createApp(opts: Options) {
   const tokenPath = join(dataDir, 'admin_token');
   const adminDigest = createHash('sha256').update(secretFile(tokenPath, log, 'admin token')).digest();
   const secret = secretFile(join(dataDir, 'server_secret'), log, 'server secret');
+  const organiserDigest = passwordDigest(join(dataDir, ORGANISER_PASSWORD), log);
+  const organisers = new Map<string, number>();   // sign-ins of the organiser page: token hash -> its end; in memory only
+  const wrongPasswords = new RateLimiter(5, 15 * 60 * 1000);      // per client address
+  const allWrongPasswords = new RateLimiter(30, 60 * 60 * 1000);  // all clients together
+  const lookups = new RateLimiter(60, 24 * 60 * 60 * 1000);       // addresses looked up there: no trying out a list
   const hmacOf = (code: string) => codeHmac(secret, code);
   const store = new Store(join(dataDir, 'mos.sqlite'));
 
@@ -264,10 +300,15 @@ export function createApp(opts: Options) {
       log(`backup failed: ${(e as Error).message}`);
     }
   }
+  // At the start and once an hour; what a deletion could not clean (a full disk, a reader) is tried again here.
+  function upkeep() {
+    if (store.unclean && !store.purge()) log('the database could not be rewritten: deleted data may still stand in its file');
+    dailyBackup();
+  }
   let backupTimer: ReturnType<typeof setInterval> | null = null;
   if (opts.backup !== false) {
-    dailyBackup();
-    backupTimer = setInterval(dailyBackup, 36e5);
+    upkeep();
+    backupTimer = setInterval(upkeep, 36e5);
     backupTimer.unref?.();
   }
 
@@ -299,8 +340,8 @@ export function createApp(opts: Options) {
 
   // ── request helpers ──
   function clientIp(req: Request, server?: Server): string {
-    const cf = trustProxy ? req.headers.get('cf-connecting-ip') : null;
-    return ipKey(cf ? cf.slice(0, 100) : server?.requestIP(req)?.address ?? 'local');
+    const given = trustProxy ? req.headers.get(ipHeader) : null;
+    return ipKey(given ? given.slice(0, 100) : server?.requestIP(req)?.address ?? 'local');
   }
 
   // The body is read as a stream and dropped as soon as it passes the limit: Bun's maxRequestBodySize checks only
@@ -358,43 +399,45 @@ export function createApp(opts: Options) {
   // A browser-session cookie (no Max-Age), so that a closed browser on a shared computer does not stay signed in;
   // the code resumes the test on any device.
   function setCookie(token: string): string {
-    return `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict${cookieSecure ? '; Secure' : ''}`;
+    return `${COOKIE}=${token}; Path=${base}/; HttpOnly; SameSite=Strict${cookieSecure ? '; Secure' : ''}`;
   }
 
   function clearCookie(): string {
-    return `${COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${cookieSecure ? '; Secure' : ''}`;
+    return `${COOKIE}=; Path=${base}/; HttpOnly; SameSite=Strict; Max-Age=0${cookieSecure ? '; Secure' : ''}`;
   }
 
-  // 429 while the IP has too many failed logins, or too many logins and registrations in all; for a registration
-  // also while all clients together have registered too often.
-  function checkLoginLimit(ip: string, register = false) {
-    const wait = Math.max(failedLogins.wait(ip), allLogins.wait(ip), register ? registrations.wait('all') : 0);
+  // 429 while one of the limits is used up (wait: the seconds until it is not).
+  function refuseFor(wait: number) {
     if (!wait) return;
     const e = new HttpError(429, 'rate_limited', 'too many attempts; try again in a few minutes');
     e.retryAfter = wait;
     throw e;
   }
 
-  // extra: the new code of an open registration, the one time it is shown.
-  function login(raterId: string, extra: Record<string, unknown> = {}): Response {
+  const addAuth = (hash: string, raterId: string) =>
+    store.addAuth(hash, raterId, nowIso(), new Date(Date.now() + SESSION_HOURS * 36e5).toISOString());
+
+  function signIn(raterId: string): string {
     const token = randomBytes(32).toString('base64url');
-    const now = nowIso();
-    store.addAuth(sha256(token), raterId, now, new Date(Date.now() + SESSION_HOURS * 36e5).toISOString());
-    store.touch(raterId, now);
-    return json(200, {...stateFor(raterId), ...extra}, {'Set-Cookie': setCookie(token)});
+    addAuth(sha256(token), raterId);
+    store.touch(raterId, nowIso());
+    return token;
   }
 
-  function raterOf(req: Request): string | null {
+  // The rater whom the cookie signs in. other: the page shows another one (it names its rater in X-Rater), because
+  // someone else has signed in since, in another tab of the same browser.
+  function signedIn(req: Request): {id: string | null; other: boolean} {
     const token = cookieValue(req, COOKIE);
-    if (!token || token.length > 100) return null;
-    const id = store.authRater(sha256(token), nowIso());
-    if (id) store.touch(id, nowIso());
-    return id;
+    const id = token && TOKEN_RE.test(token) ? store.authRater(sha256(token), nowIso()) : null;
+    const other = id !== null && (req.headers.get('x-rater') ?? id) !== id;
+    if (id && !other) store.touch(id, nowIso());
+    return {id, other};
   }
 
   function requireRater(req: Request): string {
-    const id = raterOf(req);
+    const {id, other} = signedIn(req);
     if (!id) throw new HttpError(401, 'unauthorized', 'not signed in');
+    if (other) throw new HttpError(401, 'other_rater', 'another rater has signed in in this browser');
     return id;
   }
 
@@ -433,6 +476,65 @@ export function createApp(opts: Options) {
 
   const hpConfig = () => requirePackage().data.config.headphone_check;
 
+  // The rating session starts with the consent to the text on screen: before it only the use of a code is stored.
+  function checkConsent(b: Record<string, any>) {
+    if (!LANGS.includes(b.lang)) throw new HttpError(400, 'bad_request', 'lang must be vi or en');
+    const c = consentText();
+    if (!c) throw new HttpError(404, 'no_consent', 'no consent text is set');
+    if (b.sha256 !== c.sha256) throw new HttpError(409, 'consent_changed', 'the consent text has changed; reload');
+  }
+
+  function startSession(req: Request, id: string, b: Record<string, any>) {
+    const pkg = requirePackage();
+    store.addSession(id, pkg.id, makeSession(pkg.data, id, store.rater(id)!.half),
+                     browserFamily(req.headers.get('user-agent')), b.lang, b.sha256, nowIso());
+  }
+
+  // Open registration: the consent, then the rater's name, student ID (null: not a student) and e-mail address, and the
+  // answer holds the new code, the one time it is shown. One person registers once: a known e-mail address or student
+  // ID is refused without saying which, and counts for the limit of the address, so that nobody can try out a list of
+  // them. Nothing of a refused registration is stored. key: a random value that the page keeps with the form until it has
+  // the answer; the same form sent again (its hash is kept as long as a sign-in) belongs to the same rater and gets a new
+  // code and the details as they are now: only until the sound check begins, and a few times, since every answer tells
+  // whether the details are taken. After that the form is refused whatever it holds.
+  async function register(req: Request, server?: Server): Promise<Response> {
+    const b = await body(req);
+    onlyKeys(b, ['lang', 'sha256', 'name', 'student_id', 'email', 'key']);
+    if (b.key !== undefined && !(typeof b.key === 'string' && FORM_KEY_RE.test(b.key))) {
+      throw new HttpError(400, 'bad_request', 'key: 16-64 letters, digits, - or _');
+    }
+    const form = b.key === undefined ? null : sha256('form:' + b.key);
+    const sender = form && store.authRater(form, nowIso());   // the rater whom this form has registered already
+    const unused = !!(sender && current && store.session(sender, current.id)?.headphone.attempts.length === 0);
+    const again = unused && resends.wait(sender!) === 0 ? sender : null;
+    if (!openRegistration() && !again) throw new HttpError(403, 'closed', 'registration is closed');
+    const ip = clientIp(req, server);
+    refuseFor(Math.max(registrationsFrom.wait(ip), registrations.wait('all')));
+    if (!isOpen()) throw new HttpError(503, 'not_open', 'the listening test is not open');
+    if (!codesLeft() && !again) throw new HttpError(403, 'closed', 'registration is closed: every code has been issued');
+    checkConsent(b);
+    const {details, bad} = checkDetails(b);
+    if (bad.length) throw new HttpError(400, 'bad_details', `missing or not valid: ${bad.join(', ')}`, bad);
+    registrationsFrom.hit(ip);
+    if (again) resends.hit(again);
+    if ((sender && !again) || store.personTaken(details, again)) {
+      throw new HttpError(409, 'already_registered', 'someone has registered with this e-mail address or student ID');
+    }
+    registrations.hit('all');
+    const x = store.db.transaction(() => {
+      let id = again, code: string;
+      if (id) {
+        code = replaceCode(id);
+        store.dropRegistration(id);
+      } else [{rater_id: id, code}] = createRaters(1, '', 'open', null);
+      store.addPerson(id, details);
+      startSession(req, id, b);
+      if (form) addAuth(form, id);
+      return {id, code, token: signIn(id)};
+    })();
+    return json(200, {...stateFor(x.id), code: x.code}, {'Set-Cookie': setCookie(x.token)});
+  }
+
   // ── rater API ──
   async function raterApi(req: Request, path: string, server?: Server): Promise<Response> {
     const get = req.method === 'GET';
@@ -446,8 +548,8 @@ export function createApp(opts: Options) {
       return json(200, c);
     }
     if (get && path === '/api/state') {
-      const id = raterOf(req);
-      return json(200, id ? stateFor(id) : {auth: false});
+      const {id, other} = signedIn(req);
+      return json(200, id && !other ? stateFor(id) : {auth: false});
     }
     if (get && path === '/api/plan') {
       const id = requireRater(req);
@@ -460,7 +562,7 @@ export function createApp(opts: Options) {
     if (path === '/api/login') {
       const b = await body(req);
       const ip = clientIp(req, server);
-      checkLoginLimit(ip);
+      refuseFor(Math.max(failedLogins.wait(ip), allLogins.wait(ip)));
       onlyKeys(b, ['code']);
       allLogins.hit(ip);
       const code = normalizeCode(b.code);
@@ -469,22 +571,13 @@ export function createApp(opts: Options) {
         failedLogins.hit(ip);
         throw new HttpError(401, 'invalid_code', 'this code is not valid');
       }
-      return login(r.rater_id);
+      const token = signIn(r.rater_id);
+      return json(200, stateFor(r.rater_id), {'Set-Cookie': setCookie(token)});
     }
-    if (path === '/api/register') {
-      onlyKeys(await body(req), []);
-      if (!openRegistration()) throw new HttpError(403, 'closed', 'registration is closed');
-      const ip = clientIp(req, server);
-      checkLoginLimit(ip, true);
-      if (!isOpen()) throw new HttpError(503, 'not_open', 'the listening test is not open');
-      if (!codesLeft()) throw new HttpError(403, 'closed', 'registration is closed: every code has been issued');
-      allLogins.hit(ip);
-      registrations.hit('all');
-      const [x] = createRaters(1, '', 'open', null);
-      return login(x.rater_id, {code: x.code});
-    }
+    if (path === '/api/register') return register(req, server);
     if (path === '/api/logout') {
       onlyKeys(await body(req), []);
+      if (signedIn(req).other) return json(200, {ok: true});   // whoever has signed in since stays signed in
       const token = cookieValue(req, COOKIE);
       if (token) store.dropAuth(sha256(token));
       return json(200, {ok: true}, {'Set-Cookie': clearCookie()});
@@ -494,15 +587,8 @@ export function createApp(opts: Options) {
     const {pkg, meta} = sessionOf(id);
     if (path === '/api/consent') {
       onlyKeys(b, ['lang', 'sha256']);
-      if (!LANGS.includes(b.lang)) throw new HttpError(400, 'bad_request', 'lang must be vi or en');
-      const c = consentText();
-      if (!c) throw new HttpError(404, 'no_consent', 'no consent text is set');
-      if (b.sha256 !== c.sha256) throw new HttpError(409, 'consent_changed', 'the consent text has changed; reload');
-      // the rating session starts here: before it only the use of the code is stored
-      if (!meta) {
-        store.addSession(id, pkg.id, makeSession(pkg.data, id, store.rater(id)!.half),
-                         browserFamily(req.headers.get('user-agent')), b.lang, b.sha256, nowIso());
-      }
+      checkConsent(b);
+      if (!meta) startSession(req, id, b);
       return json(200, {ok: true, duplicate: !!meta});
     }
     if (!meta) throw new HttpError(409, 'consent_required', 'consent is not recorded');
@@ -637,6 +723,13 @@ export function createApp(opts: Options) {
     return out;
   }
 
+  // A new code for a rater: the old one stops working, and every sign-in ends.
+  function replaceCode(raterId: string): string {
+    let code = randomCode();
+    while (!store.setCode(raterId, hmacOf(code))) code = randomCode();
+    return code;
+  }
+
   // The rater of {rater_id} or {code} in an admin request; codes only ever travel in POST bodies.
   function raterFrom(b: Record<string, any>) {
     const byCode = b.code !== undefined;
@@ -651,13 +744,17 @@ export function createApp(opts: Options) {
     return r;
   }
 
-  // A withdrawn rater leaves the daily copies of the database too. A copy that cannot be cleaned is deleted.
-  function pruneBackups(raterId: string): number {
+  // A withdrawn rater and the deleted details leave the daily copies of the database too (clean: scrubCopy or
+  // clearPeopleCopy). A copy that cannot be cleaned is deleted, and so is one left unfinished (*.tmp: the server was
+  // stopped while it copied). Returns how many daily copies changed.
+  function cleanBackups(clean: (path: string) => boolean): number {
     if (!existsSync(backupDir)) return 0;
     let n = 0;
-    for (const f of readdirSync(backupDir).filter((x) => x.endsWith('.sqlite')).map((x) => join(backupDir, x))) {
+    for (const f of readdirSync(backupDir).map((x) => join(backupDir, x))) {
+      if (f.endsWith('.tmp')) rmSync(f, {force: true});
+      if (!f.endsWith('.sqlite')) continue;
       try {
-        if (scrubCopy(f, raterId)) n++;
+        if (clean(f)) n++;
       } catch (e) {
         rmSync(f, {force: true});
         log(`backup ${f} could not be cleaned and was deleted: ${(e as Error).message}`);
@@ -758,6 +855,111 @@ export function createApp(opts: Options) {
     return Object.fromEntries(BLOCKS.map((b) => [b, {answered: counts[b] ?? 0, total: s.session[b].length}]));
   }
 
+  // Every rater by rater ID with their state in a package, and the progress per half: codes issued (not disabled),
+  // consented, every rating given, completed, sound check failed.
+  function ratersOf(pkg: typeof current) {
+    const failedHp = (hp: Headphone) => hpFailed(hp, pkg!.data.config.headphone_check.attempts);
+    const sessions = new Map((pkg ? store.sessions(pkg.id) : []).map((s) => [s.rater_id, s]));
+    const raters = store.raters().map((r) => {
+      const s = sessions.get(r.rater_id) ?? null;
+      const hp = s?.headphone;
+      return {rater_id: r.rater_id, route: r.route, half: r.half, note: r.note, created_at: r.created_at,
+              disabled: !!r.disabled, first_used: r.first_used, last_seen: r.last_seen,
+              consent_at: s?.consent_at ?? null, consent_lang: s?.consent_lang ?? null, browser: s?.browser ?? null,
+              headphone: hp ? {attempts: hp.attempts.length, passed: hp.passed, failed: failedHp(hp)} : null,
+              progress: progress(s), finished: s?.finished ?? null, completed_at: s?.completed_at ?? null};
+    });
+    const halves = Object.fromEntries(['A', 'B'].map((h) => {
+      const mine = raters.filter((x) => x.half === h && !x.disabled);
+      return [h, {issued: mine.length, consented: mine.filter((x) => x.consent_at).length,
+                  finished: mine.filter((x) => x.finished).length,
+                  completed: mine.filter((x) => x.completed_at && x.finished).length,
+                  headphone_failed: mine.filter((x) => x.headphone?.failed).length}];
+    }));
+    return {halves, raters};
+  }
+
+  // ── the organiser page's API ──
+  // Reached at the public address with a password, so it holds only what running the collection needs: counts, progress
+  // by rater ID, the registration switch, and a new code for the rater with a given e-mail address. It tells nothing else
+  // about people. The list of them, the answers, deletion, the consent text and the package are in the admin API only.
+  const organiserCookie = (token: string) => `${ORGANISER_COOKIE}=${token}; Path=${base}/api/organiser/; HttpOnly; ` +
+    `SameSite=Strict${token ? '' : '; Max-Age=0'}${cookieSecure ? '; Secure' : ''}`;
+
+  function organiserLogin(b: Record<string, any>, ip: string): Response {
+    onlyKeys(b, ['password']);
+    refuseFor(Math.max(wrongPasswords.wait(ip), allWrongPasswords.wait('all')));
+    const given = createHash('sha256').update(typeof b.password === 'string' ? b.password.trim() : '').digest();
+    if (!timingSafeEqual(given, organiserDigest!)) {
+      wrongPasswords.hit(ip);
+      allWrongPasswords.hit('all');
+      log('organiser page: wrong password');
+      throw new HttpError(401, 'wrong_password', 'this password is not right');
+    }
+    const now = Date.now();
+    for (const [hash, end] of organisers) if (end <= now) organisers.delete(hash);
+    const token = randomBytes(32).toString('base64url');
+    organisers.set(sha256(token), now + ORGANISER_HOURS * 36e5);
+    log('organiser page: signed in');
+    return json(200, {ok: true}, {'Set-Cookie': organiserCookie(token)});
+  }
+
+  async function organiserApi(req: Request, path: string, server?: Server): Promise<Response> {
+    const get = req.method === 'GET', action = path.slice('/api/organiser/'.length);
+    if (!organiserDigest || !(get || req.method === 'POST')) throw new HttpError(404, 'not_found', 'no such endpoint');
+    if (!get) checkOrigin(req);
+    if (!get && action === 'login') return organiserLogin(await body(req), clientIp(req, server));
+    const me = sha256(cookieValue(req, ORGANISER_COOKIE) ?? '');
+    if (!((organisers.get(me) ?? 0) > Date.now())) throw new HttpError(401, 'unauthorized', 'not signed in');
+    if (get && action === 'overview') {
+      const {halves, raters} = ratersOf(current);
+      return json(200, {
+        registration: openRegistration(), accepting: isOpen() && registrationOpen(),
+        codes: {issued: store.codesIssued(), max: maxCodes(), left: codesLeft()}, halves,
+        raters: raters.map((r) => {
+          const blocks = Object.values(r.progress ?? {});
+          return {rater_id: r.rater_id, half: r.half, disabled: r.disabled, registered: r.created_at, last_seen: r.last_seen,
+                  sound_check: !r.headphone?.attempts ? 'not yet' : r.headphone.passed ? 'passed' : r.headphone.failed
+                    ? 'failed' : 'under way',
+                  answered: blocks.reduce((n, x) => n + x.answered, 0), total: blocks.reduce((n, x) => n + x.total, 0),
+                  finished: !!r.finished,
+                  minutes: r.finished && r.consent_at ? Math.round((Date.parse(r.finished) - Date.parse(r.consent_at)) / 6e4) : null};
+        }),
+      });
+    }
+    if (get) throw new HttpError(404, 'not_found', 'no such endpoint');
+    const b = await body(req);
+    if (action === 'logout') {
+      onlyKeys(b, []);
+      organisers.delete(me);
+      return json(200, {ok: true}, {'Set-Cookie': organiserCookie('')});
+    }
+    if (action === 'registration') {
+      onlyKeys(b, ['open']);
+      if (typeof b.open !== 'boolean') throw new HttpError(400, 'bad_request', 'open: boolean');
+      store.set('open_registration', b.open ? '1' : '0');
+      log(`organiser page: open registration ${b.open ? 'on' : 'off'}`);
+      return json(200, {ok: true, registration: openRegistration()});
+    }
+    if (action === 'find' || action === 'newcode') {
+      onlyKeys(b, ['email']);
+      refuseFor(lookups.wait('all'));
+      lookups.hit('all');
+      const r = store.raterByEmail(b.email);
+      log(`organiser page: ${r ? 'rater ' + r.rater_id : 'nobody'} found by an e-mail address`);
+      if (!r) throw new HttpError(404, 'not_found', 'nobody has registered with this e-mail address');
+      const s = current && store.session(r.rater_id, current.id);
+      const ended = !!(r.disabled || s?.completed_at || s?.background);   // the six answers given: only the last message is missing
+      if (action === 'find') return json(200, {ended});   // no name, and no rater ID: whose answers are whose is not shown here
+      // a code signs in, and so shows the answers: none for a test that is over
+      if (ended) throw new HttpError(409, 'ended', 'the test is over for this person');
+      const code = replaceCode(r.rater_id);
+      log(`organiser page: rater ${r.rater_id} got a new code`);
+      return json(200, {ok: true, code});
+    }
+    throw new HttpError(404, 'not_found', 'no such endpoint');
+  }
+
   async function adminApi(req: Request, path: string): Promise<Response> {
     requireAdmin(req);
     const get = req.method === 'GET';
@@ -782,27 +984,10 @@ export function createApp(opts: Options) {
     }
     if (get && path === '/api/admin/raters') {
       const pkg = new URL(req.url).searchParams.get('package') ? packageFor(req) : current;
-      const failedHp = (hp: Headphone) => hpFailed(hp, pkg!.data.config.headphone_check.attempts);
-      const sessions = new Map((pkg ? store.sessions(pkg.id) : []).map((s) => [s.rater_id, s]));
-      const out = store.raters().map((r) => {
-        const s = sessions.get(r.rater_id) ?? null;
-        const hp = s?.headphone;
-        return {rater_id: r.rater_id, route: r.route, half: r.half, note: r.note, created_at: r.created_at,
-                disabled: !!r.disabled, first_used: r.first_used, last_seen: r.last_seen,
-                consent_at: s?.consent_at ?? null, consent_lang: s?.consent_lang ?? null, browser: s?.browser ?? null,
-                headphone: hp ? {attempts: hp.attempts.length, passed: hp.passed, failed: failedHp(hp)} : null,
-                progress: progress(s), finished: s?.finished ?? null, completed_at: s?.completed_at ?? null};
-      });
-      // progress per half: codes issued (not disabled), consented, every rating given, completed
-      const halves = Object.fromEntries(['A', 'B'].map((h) => {
-        const mine = out.filter((x) => x.half === h && !x.disabled);
-        return [h, {issued: mine.length, consented: mine.filter((x) => x.consent_at).length,
-                    finished: mine.filter((x) => x.finished).length,
-                    completed: mine.filter((x) => x.completed_at && x.finished).length,
-                    headphone_failed: mine.filter((x) => x.headphone?.failed).length}];
-      }));
-      return json(200, {package_id: pkg?.id ?? null, halves, raters: out});
+      return json(200, {package_id: pkg?.id ?? null, ...ratersOf(pkg)});
     }
+    // who registered, apart from everything else: no other route and no export holds a name, a student ID or an e-mail
+    if (get && path === '/api/admin/people') return json(200, {people: store.people()});
     if (get && path === '/api/admin/consent') {
       const html = existsSync(consentPath) ? readFileSync(consentPath, 'utf8') : null;
       return json(200, {html, sha256: html === null ? null : sha256(html)});
@@ -855,10 +1040,27 @@ export function createApp(opts: Options) {
       const r = raterFrom(b);
       const {walCleared} = store.deleteRater(r.rater_id);
       const files = pruneExports(r.rater_id);
-      const backups = pruneBackups(r.rater_id);
+      const backups = cleanBackups((f) => scrubCopy(f, r.rater_id));
       log(`rater ${r.rater_id} deleted (${files} export files and ${backups} backups changed` +
           `${walCleared ? '' : '; the write-ahead log could not be emptied yet'})`);
       return json(200, {ok: true, rater_id: r.rater_id, export_files: files, backup_files: backups, wal_cleared: walCleared});
+    }
+    if (path === '/api/admin/raters/newcode') {   // a lost code: the new one is shown once
+      onlyKeys(b, ['rater_id']);
+      const r = raterFrom({rater_id: b.rater_id});
+      const code = replaceCode(r.rater_id);
+      log(`rater ${r.rater_id} got a new code`);
+      return json(200, {ok: true, rater_id: r.rater_id, code});
+    }
+    if (path === '/api/admin/people/clear') {
+      onlyKeys(b, ['confirm']);
+      if (b.confirm !== true) throw new HttpError(400, 'bad_request', 'confirm: true deletes every name, student ID and e-mail');
+      if (openRegistration()) throw new HttpError(409, 'registration_open', 'turn open registration off first');
+      const {deleted, walCleared} = store.clearPeople();
+      const backups = cleanBackups(clearPeopleCopy);
+      log(`the details of ${deleted} raters deleted (${backups} backups changed` +
+          `${walCleared ? '' : '; the write-ahead log could not be emptied yet'})`);
+      return json(200, {ok: true, deleted, backup_files: backups, wal_cleared: walCleared});
     }
     if (path === '/api/admin/package/import') {
       onlyKeys(b, ['force']);
@@ -933,15 +1135,26 @@ export function createApp(opts: Options) {
 
   // Only the configured host names and the loopback addresses are served: a page of another site whose name was
   // rebound to 127.0.0.1 (DNS rebinding) is refused, and the origin check can rely on the Host header.
-  function checkHost(req: Request) {
+  function hostOf(req: Request): string {
     const m = /^(\[[0-9a-f:.]+\]|[^:\[\]]+)(?::\d{1,5})?$/i.exec((req.headers.get('host') || '').trim());
-    if (!m || !hosts.has(m[1].toLowerCase())) throw new HttpError(421, 'bad_host', 'unknown host');
+    const name = m ? m[1].toLowerCase() : '';
+    if (!hosts.has(name)) throw new HttpError(421, 'bad_host', 'unknown host');
+    return name;
   }
 
   async function route(req: Request, server?: Server): Promise<Response> {
-    checkHost(req);
+    const host = hostOf(req);
     const url = new URL(req.url);
-    const path = url.pathname;
+    if (base && url.pathname === base) return new Response(null, {status: 302, headers: {Location: `${base}/${url.search}`}});
+    if (base && !url.pathname.startsWith(base + '/')) throw new HttpError(404, 'not_found', 'no such page');
+    const path = url.pathname.slice(base.length);
+    if (path.startsWith('/api/organiser/')) return organiserApi(req, path, server);
+    // the admin page and its API hold personal data: not at the public address, whatever the token; the organiser page,
+    // once its password is set, takes the place of the admin page there
+    const organiserPage = path === '/admin' && !LOOPBACK.includes(host) && !!organiserDigest;
+    if (/^\/(admin|api\/admin)\b/.test(path) && !LOOPBACK.includes(host) && !organiserPage) {
+      throw new HttpError(404, 'not_found', 'no such page');
+    }
     if (path.startsWith('/api/admin/')) return adminApi(req, path);
     if (path.startsWith('/api/')) return raterApi(req, path, server);
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'method_not_allowed', 'method not allowed');
@@ -950,7 +1163,7 @@ export function createApp(opts: Options) {
       if (!SID_RE.test(m[1]) || !AUDIO_TYPES[m[2]]) throw new HttpError(404, 'not_found', 'no such stimulus');
       return stimulus(req, m[1], m[2]);
     }
-    const st = STATIC[path];
+    const st = organiserPage ? ORGANISER_PAGE : STATIC[path];
     if (!st) return new Response('Not found\n', {status: 404, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
     const file = Bun.file(join(PUBLIC_DIR, st[0]));
     return new Response(req.method === 'HEAD' ? null : file, {headers: {'Content-Type': st[1], 'Cache-Control': 'no-cache'}});
@@ -967,7 +1180,7 @@ export function createApp(opts: Options) {
         res = errorResponse(new HttpError(500, 'internal', 'internal error'));
       }
     }
-    return withSecurityHeaders(res);
+    return withSecurityHeaders(res, !!base);
   }
 
   return {fetch, store, tokenPath, dataDir, close: () => {
@@ -976,14 +1189,16 @@ export function createApp(opts: Options) {
   }};
 }
 
-export function withSecurityHeaders(res: Response): Response {
+// sharedHost: the site is one path of a host name; whether browsers must use https there is not its decision (HSTS).
+export function withSecurityHeaders(res: Response, sharedHost = false): Response {
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  if (sharedHost) res.headers.delete('Strict-Transport-Security');
   return res;
 }
 
 // Bun's last resort when a request fails outside the app's own error handling: a bare 500 with the same headers.
-export const fallbackError = () =>
-  withSecurityHeaders(new Response('internal error\n', {status: 500, headers: {'Content-Type': 'text/plain; charset=utf-8'}}));
+export const fallbackError = (sharedHost = false) => withSecurityHeaders(
+  new Response('internal error\n', {status: 500, headers: {'Content-Type': 'text/plain; charset=utf-8'}}), sharedHost);
 
 export function startServer(opts: Options) {
   const app = createApp(opts);
@@ -992,7 +1207,7 @@ export function startServer(opts: Options) {
     port: opts.port ?? 8790,
     maxRequestBodySize: CONSENT_LIMIT + 1024,
     fetch: (req, srv) => app.fetch(req, srv),
-    error: fallbackError,
+    error: () => fallbackError(!!opts.base),
   });
   return {
     app, server,

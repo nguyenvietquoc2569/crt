@@ -1,7 +1,8 @@
 // Listening-test logic of the server: the stimulus package (LT_DATA of mvc/mos/build_stimuli.py), the per-rater
-// session and plan, the journal page's results file, access codes and their HMAC, the browser family, the answers CSV
-// and the synthetic sample audio. The seeded randomisation is public/lt_core.js (the journal page's, with the changes
-// of mvc/LISTENING_ADDENDUM_mvc_v1.md §6), so the server builds the sessions and headphone trials the page shows.
+// session and plan, the journal page's results file, access codes and their HMAC, the details of open registration,
+// the browser family, the answers CSV and the synthetic sample audio. The seeded randomisation is public/lt_core.js
+// (the journal page's, with the changes of mvc/LISTENING_ADDENDUM_mvc_v1.md §6), so the server builds the sessions and
+// headphone trials the page shows.
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -288,8 +289,8 @@ export function nextTrial(s: Session, counts: Record<string, number>): {block: B
 // ── access codes ─────────────────────────────────────────────
 
 // Crockford base32: 12 characters = 60 bits (addendum §11.2). On input, lower case, spaces, O (for 0) and I / L (for
-// 1) are accepted. Only 12-character bodies are codes: the 10-character (50-bit) codes of the first version of this
-// server never sign in.
+// 1) are accepted, and hyphens between the groups of a code without a prefix (7K3M-9QX2-TA4B). Only 12-character bodies
+// are codes: the 10-character (50-bit) codes of the first version of this server never sign in.
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const BODY_RE = /^[0-9A-HJKMNP-TV-Z]{12}$/;
 export const CODE_CHARS = 12;
@@ -303,7 +304,7 @@ export function randomCode(prefix = ''): string {
 
 export function normalizeCode(input: unknown): string | null {
   if (typeof input !== 'string' || input.length > 40) return null;
-  const s = input.trim().toUpperCase().replace(/\s+/g, '');
+  const s = input.trim().toUpperCase().replace(/\s+/g, '').replace(/^([^-]{4})-([^-]{4})-([^-]{4})$/, '$1$2$3');
   const i = s.lastIndexOf('-');
   const prefix = i >= 0 ? s.slice(0, i) : '';
   const body = (i >= 0 ? s.slice(i + 1) : s).replace(/O/g, '0').replace(/[IL]/g, '1');
@@ -317,6 +318,39 @@ export function codeHmac(secret: string, code: string): string {
 }
 
 export const raterIdOf = (n: number) => 'R' + String(n).padStart(3, '0');
+
+// ── the details of open registration ─────────────────────────
+
+// What a rater registers with. student_id is null for someone who is not a student (the page asks).
+export type Details = {name: string; student_id: string | null; email: string};
+
+const EMAIL_RE = /^[^\s@<>()",:;\\]+@[^\s@<>()",:;\\.]+(\.[^\s@<>()",:;\\.]+)+$/;
+
+// A typed detail as one line of text: compatibility forms composed, invisible characters dropped, runs of space as one.
+const detailText = (x: unknown) => (typeof x === 'string' && x.length <= 1000
+  ? x.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[\p{Cc}\s]+/gu, ' ').trim() : '');
+
+// The details as stored: control and format characters out, runs of spaces as one, the student ID without spaces and in
+// upper case. bad: the fields that cannot be right (the page marks them).
+export function checkDetails(b: Record<string, unknown>): {details: Details; bad: string[]} {
+  const text = detailText;
+  const details: Details = {name: text(b.name), email: text(b.email),
+                            student_id: b.student_id === null ? null : text(b.student_id).replace(/ /g, '').toUpperCase()};
+  const bad: string[] = [];
+  if (details.name.length > 100 || (details.name.match(/\p{L}/gu) ?? []).length < 2) bad.push('name');
+  if (details.student_id !== null &&
+      !(/^[\p{L}\p{N}][\p{L}\p{N}._/-]{2,19}$/u.test(details.student_id) && /\p{N}/u.test(details.student_id))) {
+    bad.push('student_id');
+  }
+  if (details.email.length > 254 || !EMAIL_RE.test(details.email)) bad.push('email');
+  return {details, bad};
+}
+
+// Two registrations with the same key are the same person: the e-mail whatever its case, the student ID whatever its
+// separators.
+export const emailKey = (email: unknown) => detailText(email).toLowerCase();
+export const detailKeys = (d: Details) => ({
+  email: emailKey(d.email), student: d.student_id === null ? null : d.student_id.replace(/[^\p{L}\p{N}]/gu, '')});
 
 // The key of the login and registration limits for a client address: an IPv4 address as it is, an IPv6 address by its
 // /64 prefix (one subscriber usually holds a whole /64), an IPv4-mapped IPv6 address as IPv4. Kept in memory only.

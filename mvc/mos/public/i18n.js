@@ -24,19 +24,49 @@
       consentTitle: 'Information and consent',
       agree: 'I agree',
       continue: 'Continue',
-      codeTitle: 'Your access code',
-      codeText: 'Please enter your access code. Your answers are saved on the server after every response, so you ' +
-                'can stop and continue later, on this or another device, with the same code.',
-      codePlaceholder: 'e.g. 7K3M9QX2TA4B',
-      codeHint: 'The code has 12 letters and digits, sometimes after a short prefix and "-".',
+      back: 'Back',
+      startTitle: 'Listening test: voice conversion',
+      startText: 'You listen to short English recordings over headphones and rate how natural they sound and how ' +
+                 'similar two voices are. The test takes about one hour, in one sitting or two.',
+      startWho: 'You can take part if you are 18 or older, have normal hearing, understand spoken English and have ' +
+                'headphones, and if you have not used our voice-conversion demo (Lab demo).',
+      registerText: 'To take part, read the information about the study, then enter your name, student ID and ' +
+                    'e-mail address. You get an access code. Write it down: you need it on your next visit.',
+      register: 'Register',
+      regClosed: 'New registrations are closed. If you have a code, please enter it on this page.',
+      codeTitle: 'Already have a code?',
+      codeLabel: 'Your access code',
+      codeText: 'Enter your code to continue where you stopped, on this or another device.',
+      codePlaceholder: 'e.g. 7K3M 9QX2 TA4B',
+      codeHint: 'The code has 12 letters and digits. Capital letters and spaces make no difference.',
       codeInvalid: 'This code is not valid. Please check it and try again.',
+      lostCode: 'Lost your code? Write to {contact} from the e-mail address you registered with.',
+      detailsTitle: 'Your details',
+      detailsText: 'Each person can register once. Your details are kept in a separate list, apart from your ' +
+                   'answers. They are used only to make sure of this, to give you a new code if you lose yours, and ' +
+                   'to find your answers if you ask to see or delete them.',
+      fullName: 'Full name',
+      studentId: 'Student ID',
+      notStudent: 'I am not a student',
+      email: 'E-mail address',
+      getCode: 'Get my code',
+      bad_name: 'Please enter your full name.',
+      bad_student_id: 'Please enter your student ID as on your student card, or tick "I am not a student".',
+      bad_email: 'Please enter a valid e-mail address.',
+      alreadyRegistered: 'Someone has already registered with this e-mail address or student ID. If it was you, ' +
+                         'please go back to the first page and enter your code. If you have lost the code, write to ' +
+                         '{contact} from the e-mail address you registered with.',
       tooMany: 'Too many attempts. Please wait a few minutes and try again.',
-      regClosed: 'New sessions cannot be started now. If you have a code, please enter it above.',
       expired: 'Your session has ended. Please enter your code again to continue.',
-      startNew: 'I have no code: start a new session',
-      newCodeTitle: 'Your code',
-      newCodeText: 'Please write down this code now: it is shown only this once. You need it to continue later, on ' +
-                   'this or another device, and to withdraw your answers.',
+      newCodeTitle: 'Your access code',
+      newCodeText: 'Write this code down or take a photo of it now, and remember where you keep it. You need it ' +
+                   'every time you come back, on this or another device. The website does not send it by e-mail.',
+      codeNotYours: 'Did somebody else register in this browser before you? Then this is their code: press "Use ' +
+                    'another code" at the top and register yourself.',
+      copyCode: 'Copy the code',
+      copied: 'Copied',
+      codeNoted: 'I have written down or saved my code',
+      yourCode: 'Your access code is {code}. You need it to continue later.',
       welcomeBack: 'Welcome back. Your saved answers were loaded ({n} of {total} answers). If this is not your ' +
                    'code, press "Use another code".',
       pending: 'Your last answers have not reached the server yet. They are kept in this browser and are sent ' +
@@ -47,12 +77,12 @@
                   'are kept. If this happens again, please contact {contact}.',
       hpTitle: 'Sound check',
       hpFailedOnce: 'The sound check was not passed. Please make sure that you are wearing headphones with both ' +
-                    'sides on your ears, and that the sound does not come from the computer\'s loudspeakers. ' +
+                    'sides on your ears, and that the sound does not come from loudspeakers. ' +
                     'Then try once more (attempt {n} of {max}).',
       hpIntro: 'This test must be done with headphones (wired or wireless), not loudspeakers, in a quiet place. ' +
                'It starts with a short check of your headphones.',
       hpStep1: 'Put on your headphones.',
-      hpStep2: 'Press "Play test sound" and set the volume of your computer to a comfortable level. You can play ' +
+      hpStep2: 'Press "Play test sound" and set the volume to a comfortable level. You can play ' +
                'it as often as you like.',
       // hpStep3_<k>, hpQuestion_<k>: the sound check with k tones per trial (config.headphone_check.options)
       hpStep3_3: 'In each of the {n} trials you will hear three tones. Choose the one that is quietest. Each ' +
@@ -157,19 +187,50 @@
       consentTitle: 'Thông tin và đồng ý tham gia',
       agree: 'Tôi đồng ý',
       continue: 'Tiếp tục',
-      codeTitle: 'Mã tham gia của bạn',
-      codeText: 'Vui lòng nhập mã tham gia của bạn. Câu trả lời của bạn được lưu trên máy chủ sau mỗi lần trả lời, ' +
-                'vì vậy bạn có thể dừng lại và làm tiếp sau, trên thiết bị này hoặc thiết bị khác, với cùng mã này.',
-      codePlaceholder: 'ví dụ 7K3M9QX2TA4B',
-      codeHint: 'Mã gồm 12 chữ cái và chữ số, đôi khi đứng sau một tiền tố ngắn và dấu "-".',
+      back: 'Quay lại',
+      startTitle: 'Bài kiểm tra nghe: chuyển đổi giọng nói',
+      startText: 'Bạn nghe các đoạn ghi âm tiếng Anh ngắn qua tai nghe và chấm điểm: giọng nói nghe tự nhiên đến mức ' +
+                 'nào, và hai giọng giống nhau đến mức nào. Bài kiểm tra mất khoảng một giờ; bạn có thể làm trong một ' +
+                 'lần hoặc chia làm hai lần.',
+      startWho: 'Bạn có thể tham gia nếu từ 18 tuổi trở lên, có thính lực bình thường, hiểu được tiếng Anh nói, có ' +
+                'tai nghe và chưa dùng bản thử nghiệm chuyển đổi giọng nói của nhóm (Lab demo).',
+      registerText: 'Để tham gia, bạn đọc thông tin về nghiên cứu, rồi nhập họ tên, mã số sinh viên và e-mail. Bạn ' +
+                    'sẽ nhận được một mã tham gia. Hãy ghi lại mã này: bạn cần nó trong lần truy cập sau.',
+      register: 'Đăng ký tham gia',
+      regClosed: 'Hiện không nhận đăng ký mới. Nếu bạn đã có mã, vui lòng nhập mã trên trang này.',
+      codeTitle: 'Bạn đã có mã tham gia?',
+      codeLabel: 'Mã tham gia của bạn',
+      codeText: 'Nhập mã để làm tiếp từ chỗ bạn đã dừng, trên thiết bị này hoặc thiết bị khác.',
+      codePlaceholder: 'ví dụ 7K3M 9QX2 TA4B',
+      codeHint: 'Mã gồm 12 chữ cái và chữ số. Chữ hoa, chữ thường và khoảng trắng đều không ảnh hưởng.',
       codeInvalid: 'Mã này không hợp lệ. Vui lòng kiểm tra và thử lại.',
-      tooMany: 'Bạn đã thử quá nhiều lần. Vui lòng đợi vài phút rồi thử lại.',
-      regClosed: 'Hiện không thể bắt đầu phiên mới. Nếu bạn đã có mã, vui lòng nhập mã ở trên.',
+      lostCode: 'Bạn làm mất mã? Hãy viết thư tới {contact} từ địa chỉ e-mail bạn đã đăng ký.',
+      detailsTitle: 'Thông tin của bạn',
+      detailsText: 'Mỗi người chỉ đăng ký một lần. Thông tin của bạn được lưu trong một danh sách riêng, tách khỏi ' +
+                   'câu trả lời, và chỉ được dùng để bảo đảm điều này, để cấp mã mới nếu bạn làm mất mã, và để tìm ' +
+                   'câu trả lời của bạn khi bạn yêu cầu xem hoặc xóa.',
+      fullName: 'Họ và tên',
+      studentId: 'Mã số sinh viên (MSSV)',
+      notStudent: 'Tôi không phải là sinh viên',
+      email: 'Địa chỉ e-mail',
+      getCode: 'Nhận mã tham gia',
+      bad_name: 'Vui lòng nhập đầy đủ họ và tên.',
+      bad_student_id: 'Vui lòng nhập mã số sinh viên như trên thẻ sinh viên, hoặc chọn "Tôi không phải là sinh viên".',
+      bad_email: 'Vui lòng nhập một địa chỉ e-mail hợp lệ.',
+      alreadyRegistered: 'Địa chỉ e-mail hoặc mã số sinh viên này đã được đăng ký. Nếu đó là bạn, vui lòng quay lại ' +
+                         'trang đầu và nhập mã tham gia. Nếu bạn làm mất mã, hãy viết thư tới {contact} từ địa chỉ ' +
+                         'e-mail bạn đã đăng ký.',
+      tooMany: 'Hiện có quá nhiều lượt thử. Vui lòng đợi vài phút rồi thử lại.',
       expired: 'Phiên làm bài đã kết thúc. Vui lòng nhập lại mã để làm tiếp.',
-      startNew: 'Tôi chưa có mã: bắt đầu phiên mới',
-      newCodeTitle: 'Mã của bạn',
-      newCodeText: 'Vui lòng ghi lại mã này ngay: mã chỉ được hiển thị một lần này. Bạn cần mã này để làm tiếp sau, ' +
-                   'trên thiết bị này hoặc thiết bị khác, và để rút lại câu trả lời của mình.',
+      newCodeTitle: 'Mã tham gia của bạn',
+      newCodeText: 'Hãy ghi lại hoặc chụp ảnh mã này ngay bây giờ và nhớ nơi bạn cất giữ. Bạn cần mã này mỗi khi quay ' +
+                   'lại làm tiếp, trên thiết bị này hoặc thiết bị khác. Trang web không gửi mã qua e-mail.',
+      codeNotYours: 'Nếu người khác đã đăng ký trên trình duyệt này trước bạn thì đây là mã của người đó: hãy nhấn ' +
+                    '"Dùng mã khác" ở phía trên rồi tự đăng ký.',
+      copyCode: 'Sao chép mã',
+      copied: 'Đã sao chép',
+      codeNoted: 'Tôi đã ghi lại hoặc lưu mã này',
+      yourCode: 'Mã tham gia của bạn là {code}. Bạn cần mã này để làm tiếp sau.',
       welcomeBack: 'Chào mừng bạn quay lại. Các câu trả lời đã lưu đã được tải ({n} trên {total} câu). Nếu đây ' +
                    'không phải mã của bạn, hãy bấm "Dùng mã khác".',
       pending: 'Các câu trả lời gần nhất chưa được gửi tới máy chủ. Chúng được giữ trong trình duyệt này và sẽ ' +
@@ -180,12 +241,12 @@
                   'giữ. Nếu lỗi này lặp lại, vui lòng liên hệ {contact}.',
       hpTitle: 'Kiểm tra âm thanh',
       hpFailedOnce: 'Bạn chưa vượt qua bước kiểm tra âm thanh. Vui lòng kiểm tra rằng bạn đang đeo tai nghe với ' +
-                    'cả hai bên áp vào tai, và âm thanh không phát ra từ loa của máy tính. Sau đó thử lại một lần ' +
+                    'cả hai bên áp vào tai, và âm thanh không phát ra từ loa ngoài. Sau đó thử lại một lần ' +
                     'nữa (lần {n} trên {max}).',
       hpIntro: 'Bài kiểm tra này phải được làm bằng tai nghe (có dây hoặc không dây), không dùng loa, ở nơi yên ' +
                'tĩnh. Bài bắt đầu bằng một bước kiểm tra ngắn tai nghe của bạn.',
       hpStep1: 'Đeo tai nghe vào.',
-      hpStep2: 'Nhấn "Phát âm thanh thử" và chỉnh âm lượng máy tính ở mức dễ chịu. Bạn có thể phát lại bao nhiêu ' +
+      hpStep2: 'Nhấn "Phát âm thanh thử" và chỉnh âm lượng ở mức dễ chịu. Bạn có thể phát lại bao nhiêu ' +
                'lần tùy ý.',
       hpStep3_3: 'Trong mỗi lượt (tổng cộng {n} lượt), bạn sẽ nghe ba âm. Hãy chọn âm nhỏ nhất. Mỗi lượt chỉ được ' +
                  'phát một lần.',

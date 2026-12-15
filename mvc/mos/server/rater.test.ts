@@ -1,14 +1,15 @@
 // Rater API: login and resume, nothing stored before the consent (and nothing built or kept in memory for a rater
 // who has not consented), the consent, the sound check, answers (validation, full plays, order, idempotence, long
 // trials, page language), background (6 questions) and finish (which signs out), the login rate limits (per IPv4
-// address or IPv6 /64), the limit on registrations from all clients, disabled codes, open registration (on by
-// default; the code shown once), the host, origin and body checks (chunked bodies included).
+// address or IPv6 /64), the limit on registrations from all clients, disabled codes, the host, origin and body checks
+// (chunked bodies included). Open registration has its own tests (register.test.ts).
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fallbackError, RateLimiter } from './app';
 import { C, ipKey, sha256 } from './core';
-import { answerBody, boot, chunkedPost, Client, CONSENT, hpAnswers, makePackage, ready, setup, tempDir } from './test_util';
+import { answerBody, boot, chunkedPost, Client, CONSENT, hpAnswers, makePackage, person, ready, register, setup,
+         tempDir } from './test_util';
 
 let t: Awaited<ReturnType<typeof boot>>;
 let codes: string[];
@@ -103,6 +104,26 @@ describe('login and resume', () => {
     const stale = new Client(t.base);
     stale.cookie = old;
     expect((await stale.get('/api/state')).data).toEqual({auth: false});
+  });
+
+  test('a page that shows another rater than the one signed in (another tab signed in since) gets nothing and changes nothing', async () => {
+    const a = await ready(t.base, codes[3], '10.1.0.7');
+    const plan = (await a.get('/api/plan')).data;
+    const as = (id: string) => ({'X-Rater': id});
+    const before = t.app.store.rater(a.raterId)!.last_seen;
+    expect((await a.get('/api/state', as('R999'))).data).toEqual({auth: false});
+    expect((await a.get('/api/plan', as('R999'))).status).toBe(401);
+    for (const [path, body] of [['answer', answerBody(plan, 'practice', 0)], ['headphone', {attempt: 0, trial: 0, choice: 0}],
+                                ['background', {}], ['finish', {}], ['consent', {}]] as [string, object][]) {
+      expect((await a.post('/api/' + path, body, as('R999'))).status, path).toBe(401);
+    }
+    const out = await a.post('/api/logout', {}, as('R999'));
+    expect([out.status, out.headers.get('set-cookie')]).toEqual([200, null]);
+    expect(t.app.store.answers(a.raterId, (await a.get('/api/state', as(a.raterId))).data.package_id)).toEqual([]);
+    expect(before).toBeTruthy();
+    expect((await a.post('/api/answer', answerBody(plan, 'practice', 0), as(a.raterId))).status).toBe(200);
+    await a.post('/api/logout', {}, as(a.raterId));
+    expect((await a.get('/api/state')).data).toEqual({auth: false});
   });
 });
 
@@ -488,11 +509,10 @@ describe('request checks', () => {
     expect(l.size).toBe(1);
   });
 
-  test('all logins and registrations of one IP are capped at 10 times the failure limit', async () => {
+  test('all logins of one IP are capped at 10 times the failure limit', async () => {
     const c = new Client(t.base, {'CF-Connecting-IP': '10.5.0.4'});
     for (let i = 0; i < 50; i++) expect((await c.post('/api/login', {code: codes[14]})).status).toBe(200);
     expect((await c.post('/api/login', {code: codes[14]})).status).toBe(429);
-    expect((await c.post('/api/register', {})).status).toBe(429);
   });
 
   test('the limits reset after the window, and Retry-After gives the time left', async () => {
@@ -520,7 +540,7 @@ describe('request checks', () => {
     try {
       await u.admin.post('/api/admin/package/import', {});
       await u.admin.post('/api/admin/consent', {html: CONSENT});
-      const reg = (ip: string) => new Client(u.base, {'CF-Connecting-IP': ip}).post('/api/register', {});
+      const reg = (ip: string) => register(u.base, ip);
       for (let i = 0; i < 3; i++) expect((await reg(`2001:db8:${i}::1`)).status).toBe(200);
       const r = await reg('2001:db8:99::1');   // a fresh address, over the limit of all clients
       expect([r.status, r.data.error.code, r.headers.get('retry-after')]).toEqual([429, 'rate_limited', '1']);
@@ -534,7 +554,7 @@ describe('request checks', () => {
     }
   });
 
-  test('the defaults: 100 failed logins per address, 30 registrations from all clients, per 10 minutes', async () => {
+  test('the defaults: 100 failed logins per address, 30 registrations from all clients and 15 from one, per 10 minutes', async () => {
     const dir = tempDir();
     makePackage(dir);
     const u = await boot({dataDir: dir});
@@ -545,10 +565,10 @@ describe('request checks', () => {
       const c = new Client(u.base, {'CF-Connecting-IP': '10.21.0.1'});
       for (let i = 0; i < 100; i++) expect((await c.post('/api/login', {code: 'ZZZZZZZZZZZZ'})).status).toBe(401);
       expect((await c.post('/api/login', {code: 'ZZZZZZZZZZZZ'})).status).toBe(429);
-      for (let i = 0; i < 30; i++) {
-        expect((await new Client(u.base, {'CF-Connecting-IP': `10.21.1.${i}`}).post('/api/register', {})).status).toBe(200);
-      }
-      const r = await new Client(u.base, {'CF-Connecting-IP': '10.21.2.1'}).post('/api/register', {});
+      for (let i = 0; i < 15; i++) expect((await register(u.base, '10.21.0.2')).status).toBe(200);
+      expect((await register(u.base, '10.21.0.2')).status).toBe(429);
+      for (let i = 0; i < 15; i++) expect((await register(u.base, `10.21.1.${i}`)).status).toBe(200);
+      const r = await register(u.base, '10.21.2.1');
       expect(r.status).toBe(429);
       expect(Number(r.headers.get('retry-after'))).toBeGreaterThan(590);
     } finally {
@@ -556,21 +576,20 @@ describe('request checks', () => {
     }
   });
 
-  test('nothing is built or kept for a rater before the consent: registrations cost a database row only', async () => {
+  test('nothing is built or kept for a rater before the consent: a login changes the times of use only', async () => {
     const dir = tempDir();
     makePackage(dir);
-    const u = await boot({dataDir: dir, registerLimit: 1000});
+    const u = await boot({dataDir: dir});
     const build = C.buildSession;
     let built = 0;
     C.buildSession = (...a: unknown[]) => { built++; return build(...a); };
     try {
       await u.admin.post('/api/admin/package/import', {});
-      await u.admin.post('/api/admin/consent', {html: CONSENT});
       await u.admin.post('/api/admin/settings', {max_codes: 1000});
       let last: Client | null = null;
-      for (let i = 0; i < 300; i++) {
+      for (const [i, code] of (await setup(u, 300)).entries()) {
         last = new Client(u.base, {'CF-Connecting-IP': `2001:db8:${i.toString(16)}::1`});
-        const r = await last.post('/api/register', {});
+        const r = await last.post('/api/login', {code});
         expect(r.status).toBe(200);
         expect(r.data.results.responses).toEqual({practice: [], mos: [], smos: [], cmos: []});
         expect((await last.get('/api/state')).data.consented).toBe(false);
@@ -622,7 +641,8 @@ describe('request checks', () => {
       expect([r.status, (await r.json()).error.code]).toEqual([421, 'bad_host']);
       expect(u.app.store.raters().length).toBe(0);
       // the tunnel's host name works end to end
-      const ok = await as('mos.betaschool.edu.vn', '/api/register', {method: 'POST', body: '{}', headers: {
+      const body = JSON.stringify({lang: 'vi', sha256: (await u.admin.get('/api/admin/consent')).data.sha256, ...person()});
+      const ok = await as('mos.betaschool.edu.vn', '/api/register', {method: 'POST', body, headers: {
         'Content-Type': 'application/json', Origin: 'https://mos.betaschool.edu.vn'}});
       expect(ok.status).toBe(200);
       // without configured names only the loopback addresses are served
@@ -651,28 +671,5 @@ describe('request checks', () => {
     expect((await c.post('/api/login', {code})).status).toBe(401);
     expect((await t.admin.post('/api/admin/raters/disable', {rater_id: id, disabled: false})).status).toBe(200);
     expect((await c.post('/api/login', {code})).status).toBe(200);
-  });
-
-  test('open registration: on by default; the new code is shown once and resumes like an invite', async () => {
-    const c = new Client(t.base, {'CF-Connecting-IP': '10.7.0.1'});
-    expect((await c.get('/api/info')).data.open_registration).toBe(true);
-    expect((await c.post('/api/register', {code: 'X'})).status).toBe(400);   // no fields
-    const r = await c.post('/api/register', {});
-    expect(r.status).toBe(200);
-    expect(r.data.code).toMatch(/^[0-9A-HJKMNP-TV-Z]{12}$/);
-    expect(r.data.consented).toBe(false);
-    const id = r.data.results.rater_id;
-    // after this answer the code is never sent again: not in the state, not in the admin list
-    expect((await c.get('/api/state')).text).not.toContain(r.data.code);
-    const list = await t.admin.get('/api/admin/raters');
-    expect(list.text).not.toContain(r.data.code);
-    expect(list.data.raters.find((x: any) => x.rater_id === id).route).toBe('open');
-    const again = await new Client(t.base, {'CF-Connecting-IP': '10.7.0.2'}).post('/api/login', {code: r.data.code});
-    expect([again.status, again.data.results.rater_id, again.data.code]).toEqual([200, id, undefined]);
-    expect((await t.admin.post('/api/admin/settings', {open_registration: false})).status).toBe(200);
-    expect((await c.get('/api/info')).data.open_registration).toBe(false);
-    expect((await c.post('/api/register', {})).status).toBe(403);
-    expect((await new Client(t.base, {'CF-Connecting-IP': '10.7.0.3'}).post('/api/login', {code: r.data.code})).status).toBe(200);
-    await t.admin.post('/api/admin/settings', {open_registration: true});
   });
 });

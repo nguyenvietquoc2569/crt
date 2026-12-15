@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Listening test admin</title>
-<link rel="stylesheet" href="style.css?v=37fc3d4162">
+<link rel="stylesheet" href="style.css?v=bdf5ca0c72">
 </head>
 <body class="admin">
 <main id="app" class="admin">
@@ -22,7 +22,7 @@
       <h2>Status</h2>
       <dl id="status"></dl>
       <div class="row">
-        <label><input id="openreg" type="checkbox"> open registration (a "start" button gives anyone a new code; the second access route besides invite codes)</label>
+        <label><input id="openreg" type="checkbox"> open registration (anyone can register on the website with name, student ID and e-mail, and gets a code)</label>
       </div>
       <div class="row">
         <label>Contact shown to raters <input id="contact" type="text" size="40"></label>
@@ -32,7 +32,7 @@
         <label>Most codes issued, both routes together <input id="maxcodes" type="number" min="0" max="10000"></label>
         <button id="maxcodes-save">Save cap</button>
       </div>
-      <p class="hint">Every code ever issued counts, by invite or registration, disabled and withdrawn ones included (addendum §7.1: 40, plus 3 pilot codes: 43 from before the pilot). When the cap is reached, no invite code is created and the page offers no registration.</p>
+      <p class="hint">Every code ever issued counts, by registration or invite, disabled and withdrawn ones included; a new code for a lost one does not. When the cap is reached, the page offers no registration and no invite code is created. Log every change of the cap (addendum §7.1, §14).</p>
     </section>
     <section class="card">
       <h2>Stimulus package</h2>
@@ -42,6 +42,7 @@
     </section>
     <section class="card">
       <h2>Invite codes</h2>
+      <p class="hint">Not used since 15 Dec 2026: raters register on the website, and the consent text in use describes that route only.</p>
       <div class="row">
         <label>Number <input id="n" type="number" min="1" max="500" value="10"></label>
         <label>Prefix <input id="prefix" type="text" size="8" maxlength="8" placeholder="optional"></label>
@@ -63,8 +64,15 @@
       <div class="table-wrap"><table id="raters"></table></div>
     </section>
     <section class="card">
+      <h2>Registered people</h2>
+      <p class="hint">Name, student ID and e-mail of everyone who registered: in no export and not in the raters list above. Use the list only for a lost code (check that the request comes from the registered e-mail address) and for a request to see or delete the answers. The consent text promises that the list is deleted within 30 days after collection closes: turn open registration off, then press "Delete every name".</p>
+      <div class="row"><button id="people-show">Show the list</button><button id="people-clear">Delete every name</button><span id="people-sum" class="hint"></span></div>
+      <p id="people-code" class="ok" hidden></p>
+      <div class="table-wrap"><table id="people"></table></div>
+    </section>
+    <section class="card">
       <h2>Withdrawal</h2>
-      <p class="hint">A rater who sends their access code is deleted with every answer, from the database (overwritten, and the write-ahead log emptied), the export folders and the daily copies in <code>backup/</code>. The code is sent in the request body only.</p>
+      <p class="hint">A rater who sends their access code, or writes from the registered e-mail address (the list above), is deleted with every answer, from the database (overwritten, and the write-ahead log emptied), the export folders and the daily copies in <code>backup/</code>. The code is sent in the request body only.</p>
       <div class="row"><label>Access code <input id="wd-code" type="text" size="24" autocomplete="off"></label><button id="wd-find">Find</button></div>
       <p id="wd-out" class="hint"></p>
       <div class="row"><button id="wd-delete" hidden>Delete this rater</button></div>
@@ -77,6 +85,6 @@
     </section>
   </div>
 </main>
-<script src="admin.js?v=7d323211ec"></script>
+<script src="admin.js?v=848483ef6f"></script>
 </body>
 </html>

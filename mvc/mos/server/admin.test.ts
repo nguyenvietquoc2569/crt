@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { createApp, MAX_CODES } from './app';
 import { C, codeHmac, CSV_COLUMNS, normalizeCode, PUBLIC_DIR, sanitizeLtData } from './core';
 import { MIGRATIONS, SCHEMA_VERSION } from './db';
-import { answerBody, boot, Client, CONSENT, hpAnswers, KEY_MARKER, leaks, makePackage, ready, setup,
+import { answerBody, boot, Client, CONSENT, hpAnswers, KEY_MARKER, leaks, makePackage, ready, register, setup,
          tempDir } from './test_util';
 
 const REPO = resolve(import.meta.dir, '..', '..', '..');
@@ -48,7 +48,8 @@ describe('admin token, server secret, start and backup', () => {
       ['POST', '/api/admin/codes'], ['POST', '/api/admin/package/import'], ['POST', '/api/admin/consent'],
       ['GET', '/api/admin/consent'], ['POST', '/api/admin/settings'], ['POST', '/api/admin/export'],
       ['GET', '/api/admin/export/answers.csv'], ['GET', '/api/admin/export/rater?rater=R001'],
-      ['POST', '/api/admin/raters/disable'], ['POST', '/api/admin/raters/find'], ['POST', '/api/admin/raters/delete']];
+      ['POST', '/api/admin/raters/disable'], ['POST', '/api/admin/raters/find'], ['POST', '/api/admin/raters/delete'],
+      ['GET', '/api/admin/people'], ['POST', '/api/admin/people/clear'], ['POST', '/api/admin/raters/newcode']];
     const bad = [{}, {Authorization: 'Bearer wrong'}, {Authorization: `Bearer ${t.token}x`},
                  {Authorization: `bearer ${t.token}`}, {Authorization: `Basic ${btoa('admin:' + t.token)}`},
                  {Authorization: `Bearer ${t.token.slice(0, -1)}`}, {Authorization: 'Bearer '}];
@@ -84,7 +85,7 @@ describe('admin token, server secret, start and backup', () => {
     expect(b.logs.join()).not.toContain('created');
     expect(b.app.store.raters().map((r) => r.rater_id)).toEqual(['R001', 'R002']);
     expect((b.app.store.db.query('PRAGMA user_version').get() as any).user_version).toBe(SCHEMA_VERSION);
-    expect(SCHEMA_VERSION).toBe(2);
+    expect(SCHEMA_VERSION).toBe(3);
     expect((b.app.store.db.query('PRAGMA journal_mode').get() as any).journal_mode).toBe('wal');
     makePackage(dir);
     await b.admin.post('/api/admin/package/import', {});
@@ -373,14 +374,16 @@ describe('halves at issue and registration', () => {
       let next = (await t.admin.post('/api/admin/codes', {n: 4})).data.codes;
       expect(next.map((c: any) => c.half).join('')).toBe('BBAB');
       // registration follows the same rule, one code at a time: still A 3, B 1
-      const reg = await new Client(t.base, {'CF-Connecting-IP': '10.13.1.1'}).post('/api/register', {});
+      const reg = await register(t.base, '10.13.1.1');
       expect(reg.data.results.half).toBe('B');
       expect(t.app.store.rater(reg.data.results.rater_id)!.half).toBe('B');
-      // two raters of half A disabled: A 1, B 1 consented; the tie goes to the half with fewer active codes
-      await t.admin.post('/api/admin/raters/disable', {rater_id: first[0].rater_id, disabled: true});
-      await t.admin.post('/api/admin/raters/disable', {rater_id: first[2].rater_id, disabled: true});
+      // that rater has consented: A 3, B 2. Two raters of half A disabled, one of half B: A 1, B 1 consented; the tie
+      // goes to the half with fewer active codes
+      for (const c of [first[0], first[2], first[1]]) {
+        await t.admin.post('/api/admin/raters/disable', {rater_id: c.rater_id, disabled: true});
+      }
       const issued = (await t.admin.get('/api/admin/raters')).data.halves;
-      expect([issued.A.issued, issued.B.issued, issued.A.consented, issued.B.consented]).toEqual([2, 7, 1, 1]);
+      expect([issued.A.issued, issued.B.issued, issued.A.consented, issued.B.consented]).toEqual([2, 6, 1, 1]);
       next = (await t.admin.post('/api/admin/codes', {n: 1})).data.codes;
       expect(next[0].half).toBe('A');
       // the stored half is the rater's half in every package, whatever the rater ID's digits say
@@ -432,7 +435,7 @@ describe('the cap on the codes of both routes (addendum §7.1)', () => {
       // the default: 40 codes in all
       expect((await t.admin.post('/api/admin/codes', {n: 41})).status).toBe(409);
       expect((await t.admin.post('/api/admin/codes', {n: 38})).status).toBe(200);
-      const reg = (ip: string) => new Client(t.base, {'CF-Connecting-IP': ip}).post('/api/register', {});
+      const reg = (ip: string) => register(t.base, ip);
       expect((await reg('10.16.0.1')).data.results.route).toBe('open');
       let r = await t.admin.post('/api/admin/codes', {n: 2});
       expect([r.status, r.data.error.code]).toEqual([409, 'code_cap']);
@@ -855,7 +858,7 @@ describe('a database of the first version', () => {
     try {
       const store = t.app.store;
       expect((store.db.query('PRAGMA user_version').get() as any).user_version).toBe(SCHEMA_VERSION);
-      expect(SCHEMA_VERSION).toBe(2);
+      expect(SCHEMA_VERSION).toBe(3);
       expect(store.get('current_package')).toBe('pkg1');
       expect(store.getPackage('pkg1')).not.toBeNull();
       expect((await t.admin.get('/api/admin/status')).data).toMatchObject({contact: 'lab@example.org', package: {id: 'pkg1'}});
@@ -866,6 +869,13 @@ describe('a database of the first version', () => {
       expect(normalizeCode('VC-7K3M9QX2TA')).toBeNull();
       expect(normalizeCode('r2d2c3p0xy')).toBeNull();
       expect(normalizeCode(code.code + '0')).toBeNull();
+      // hyphens only between the three groups of four, as a code is written down
+      expect(normalizeCode('7k3m-9qx2-ta4b')).toBe('7K3M9QX2TA4B');
+      expect(normalizeCode(' 7K3M 9QX2 TA4B ')).toBe('7K3M9QX2TA4B');
+      expect(normalizeCode('PILOT-7K3M9QX2TA4B')).toBe('PILOT-7K3M9QX2TA4B');
+      for (const bad of ['7K3M9-QX2TA-4B', '7K-3M9QX2TA4', '7K3M-9QX2-TA4B-', '-7K3M9QX2TA4B', 'P-7K3M-9QX2-TA4B']) {
+        expect(normalizeCode(bad), bad).toBeNull();
+      }
       const c = new Client(t.base, {'CF-Connecting-IP': '10.17.0.1'});
       for (const bad of ['VC-7K3M9QX2TA', 'R2D2C3P0XY']) {
         expect((await c.post('/api/login', {code: bad})).data).toEqual({error: {code: 'invalid_code', message: 'this code is not valid'}});

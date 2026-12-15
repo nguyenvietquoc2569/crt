@@ -1,16 +1,19 @@
 /* MOS/SMOS listening test UI for the server in mvc/mos/server, in the order of mvc/LISTENING_ADDENDUM_mvc_v1.md §6.1:
-   access code (or a new code from open registration), consent, headphone check, practice, the MOS block, a break, the
-   SMOS block, each block with a break screen in its middle, background questions, thanks. Adapted from
-   benchmark/listening/page/lt_app.js: the trials come from the server (GET /api/plan, only after the consent), every
-   response is sent to the server at once with the page language (an ordered outbox, kept in localStorage until the
-   server has it), and a rater who returns with the same code on any device resumes at the first unanswered trial.
-   Every screen has the language switch. Needs window.LTCore (lt_core.js) and window.MOSI18n (i18n.js). */
+   access code and consent (or, registering: consent, the rater's details, then a new access code to note), headphone
+   check, practice, the MOS block, a break, the SMOS block, each block with a break screen in its middle, background
+   questions, thanks. Adapted from benchmark/listening/page/lt_app.js: the trials come from the server (GET /api/plan,
+   only after the consent), every response is sent to the server at once with the page language (an ordered outbox, kept
+   in localStorage until the server has it), and a rater who returns with the same code on any device resumes at the
+   first unanswered trial. Every screen has the language switch. The site may be served under a path (/listening-test/),
+   so every address is sent relative to the page. Needs window.LTCore (lt_core.js) and window.MOSI18n (i18n.js). */
 (() => {
   'use strict';
   const C = window.LTCore, I = window.MOSI18n;
   const ORDER = ['practice', 'mos', 'smos', 'cmos'];
   const PLAY = '▶︎', STOP = '■︎', CHECK = '✓';
   const RETRY_MS = 5000;
+  const CODE_KEY = 'mos:code', CODE_COOKIE = 'mos_code', FORM_KEY = 'mos:form';
+  const noDetails = () => ({sha256: null, name: '', student_id: '', email: '', notStudent: false});
 
   let lang = I ? I.initialLang() : 'vi';
   let app;
@@ -25,6 +28,10 @@
   let cur = null;          // the rating trial on screen
   let hpCur = null;        // the headphone trial on screen: {attempt, i, started, choice}
   let codeDraft = '';      // the code being typed, kept across a language change
+  let reg = noDetails();   // a registration under way: the consent text agreed to (sha256) and the details being typed
+  let registering = false; // its details are on their way to the server
+  let formKey = null;      // a random value sent with them, kept until the answer has arrived
+  let myCode = null;       // {rater, code, noted}: the new code of a rater who has registered in this tab
   let bgDraft = {};        // the background answers being given, kept across a language change
   const introSeen = new Set();  // blocks whose introduction was dismissed in this page load
   const breakSeen = new Set();  // blocks whose middle break was dismissed in this page load
@@ -77,7 +84,7 @@
       el('header', {class: 'top'},
         el('span', {class: 'title'}, T('title')),
         el('span', {class: 'tools'},
-          state ? el('button', {class: 'link', onclick: logout}, T('logout')) : null,
+          state && (!codeToNote() || myCode.earlier) ? el('button', {class: 'link', onclick: logout}, T('logout')) : null,
           langToggle())),
       sample ? el('p', {class: 'testdata'}, T('testData')) : null,
       pendingEl,
@@ -118,28 +125,30 @@
   }
 
   // ── server and local copy ─────────────────────────────────
+  // X-Rater: the rater on this page. If someone else has signed in since, in another tab of this browser, the server
+  // answers as if nobody were signed in, and the page asks for the code.
   async function api(path, body) {
     const opt = body === undefined
       ? {method: 'GET', credentials: 'same-origin', headers: {Accept: 'application/json'}}
       : {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
          body: JSON.stringify(body)};
+    if (state) opt.headers['X-Rater'] = state.raterId;
     let res;
     try {
-      res = await fetch(path, opt);
+      res = await fetch(path.slice(1), opt);
     } catch (e) {
       const err = new Error('network');
       err.network = true;
       throw err;
     }
     let data = null;
-    try { data = await res.json(); } catch (e) { /* not JSON */ }
-    if (!res.ok) {
-      const err = new Error((data && data.error && data.error.message) || 'HTTP ' + res.status);
-      err.status = res.status;
-      err.code = data && data.error && data.error.code;
-      throw err;
-    }
-    return data;
+    try { data = await res.json(); } catch (e) { /* not JSON, or cut off on the way */ }
+    if (res.ok && data) return data;
+    const error = data && data.error;
+    const err = new Error(error ? error.message : 'HTTP ' + res.status);
+    if (error) Object.assign(err, {status: res.status, code: error.code, details: error.details});
+    else err.network = true;   // not an answer of this server: the page of a proxy that does not reach it
+    throw err;
   }
 
   const localKey = () => 'mos:' + state.raterId + ':' + state.packageId;
@@ -171,6 +180,51 @@
     } catch (e) { /* nothing was stored */ }
   }
 
+  function keepInTab(key, text) {
+    try {
+      if (text) sessionStorage.setItem(key, text);
+      else sessionStorage.removeItem(key);
+    } catch (e) { /* kept until the page is closed */ }
+  }
+
+  function fromTab(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  // The new code of a rater who has registered is kept in this tab (sessionStorage) until the end of the test, "Use
+  // another code" or a sign-in with a code: it is shown again if the page is reloaded before the rater has noted it, and
+  // on the break screens. Until it is noted, a cookie that ends with the browser session, as the sign-in does, keeps it
+  // too: after the tab was closed the link signs the rater in again, and shows the code. The server has only its HMAC.
+  // earlier: the cookie holds it from an earlier visit, perhaps of somebody else at this computer.
+  function keepCode(x) {
+    myCode = x;
+    keepInTab(CODE_KEY, x && JSON.stringify(x));
+    const open = x && !x.noted;
+    document.cookie = CODE_COOKIE + '=' + (open ? x.rater + ':' + x.code : '') + '; Path=' +
+      location.pathname.replace(/[^/]*$/, '') + '; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '') +
+      (open ? '' : '; Max-Age=0');
+  }
+
+  function loadCode() {
+    const m = new RegExp('(?:^|; )' + CODE_COOKIE + '=(R\\d+):(\\w+)').exec(document.cookie);
+    if (m) myCode = {rater: m[1], code: m[2], noted: false, earlier: true};
+    else try { myCode = JSON.parse(fromTab(CODE_KEY)); } catch (e) { /* none is kept */ }
+  }
+
+  // The same form keeps its key, also across a reload, until the answer to the registration has arrived: if it was lost,
+  // the server knows the form when it is sent again, and gives a new code instead of "already registered".
+  function keepFormKey(x) {
+    formKey = x;
+    keepInTab(FORM_KEY, x);
+  }
+
+  const randomKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+  const codeOf = () => (myCode && state && myCode.rater === state.raterId ? myCode : null);
+  const codeToNote = () => !!codeOf() && !myCode.noted;
+  const grouped = (code) => code.replace(/(.{4})(?=.)/g, '$1 ');   // 7K3M 9QX2 TA4B
+  const codeLine = () => (codeOf() ? el('p', {}, T('yourCode', {code: grouped(myCode.code)})) : null);
+
   function setPending(on) {
     sendFailed = on;
     if (pendingEl) pendingEl.hidden = !on;
@@ -201,7 +255,7 @@
             return;
           }
           // 401 on a repeated finish: the first one reached the server, which then ended the sign-in
-          if (!(e.status === 401 && item.path === '/api/finish')) {
+          if (!(e.code === 'unauthorized' && item.path === '/api/finish')) {
             if (e.status === 401) {
               setPending(true);
               expired();
@@ -218,6 +272,7 @@
         if (item.path === '/api/finish') {
           state.completed = true;   // the server has also ended the sign-in cookie
           clearLocal();
+          keepCode(null);
         }
         saveLocal();
       }
@@ -240,18 +295,19 @@
     REQUIRE_FULL = CFG.require_full_play !== false;
   }
 
-  // Takes the server's state: the consent first, then the plan; a local copy with responses the server has not
-  // confirmed is kept and sent.
+  // Takes the server's state: the consent first, then a new code to note, then the plan; a local copy with responses
+  // the server has not confirmed is kept and sent.
   async function enter(st, welcome) {
     if (!st.package_id) return renderNotOpen();
     state = {raterId: st.results.rater_id, packageId: st.package_id, session: null, results: st.results,
              consented: st.consented, completed: st.completed};
     if (!state.consented) return renderConsent();
+    if (codeToNote()) return renderNewCode(st);
     let plan;
     try {
       plan = await api('/api/plan');
     } catch (e) {
-      return fatal('serverError', {msg: e.message});
+      return e.status === 401 ? renderStart('expired') : fatal('serverError', {msg: e.message});
     }
     setPlan(plan);
     state.session = plan.session;
@@ -283,7 +339,7 @@
     }
     try {
       const st = await api('/api/state');
-      if (!st.auth) return renderCode('expired');
+      if (!st.auth) return renderStart('expired');
       notice = message;
       noticeCls = 'warn';
       outbox = [];
@@ -296,7 +352,7 @@
   // The responses not yet sent stay in localStorage and are sent after the code is entered again.
   function expired() {
     cur = null;
-    renderCode('expired');
+    renderStart('expired');
   }
 
   // "Use another code": the local copy of the rater's answers goes too, unless some are still waiting to be sent
@@ -304,10 +360,11 @@
   async function logout() {
     try { await api('/api/logout', {}); } catch (e) { /* the cookie expires anyway */ }
     if (state && !outbox.length) clearLocal();
+    keepCode(null);
     state = null;
     D = null;
     outbox = [];
-    renderCode();
+    renderStart();
   }
 
   // ── flow ──────────────────────────────────────────────────
@@ -352,9 +409,11 @@
     show([card(el('h1', {}, T('title')), el('p', {}, T('notOpen', {contact: contact()})))]);
   }
 
-  // The consent comes after the code: until the rater agrees, the server stores only that the code was used.
+  // With a code, the consent comes after it: until the rater agrees, the server stores only that the code was used.
+  // Registering (nobody is signed in), the consent comes first, then the details, and the server gets both together.
   async function renderConsent() {
     redraw = renderConsent;
+    const isNew = !state;
     let c;
     try {
       c = await api('/api/consent');
@@ -362,19 +421,19 @@
       return e.network ? fatal('serverDown') : renderNotOpen();
     }
     if (redraw !== renderConsent) return;   // another screen was shown meanwhile
-    const box = el('input', {type: 'checkbox'});
+    const box = el('input', {type: 'checkbox', checked: isNew && reg.sha256 === c.sha256});
     const err = el('p', {class: 'error', hidden: true});
-    const next = el('button', {class: 'primary', disabled: true, onclick: async () => {
+    const next = el('button', {class: 'primary', disabled: !box.checked, onclick: async () => {
+      if (isNew) {
+        reg.sha256 = c.sha256;
+        return renderDetails();
+      }
       next.disabled = true;
       try {
         await api('/api/consent', {lang, sha256: c.sha256});
       } catch (e) {
-        if (e.code === 'consent_changed') {
-          notice = T('consentChanged');
-          noticeCls = 'warn';
-          return renderConsent();
-        }
-        if (e.status === 401) return renderCode('expired');
+        if (e.code === 'consent_changed') return consentChanged();
+        if (e.status === 401) return renderStart('expired');
         err.hidden = false;
         err.textContent = e.network ? T('serverDown') : T('serverError', {msg: e.message});
         next.disabled = !box.checked;
@@ -382,7 +441,7 @@
       }
       try {
         const st = await api('/api/state');
-        return st.auth ? enter(st) : renderCode('expired');
+        return st.auth ? enter(st) : renderStart('expired');
       } catch (e) {
         return fatal(e.network ? 'serverDown' : 'serverError', {msg: e.message});
       }
@@ -393,78 +452,177 @@
       el('div', {class: 'consent', html: c.html}),
       el('label', {class: 'check'}, box, T('agree')),
       err,
-      actions(next))]);
+      actions(isNew ? el('button', {class: 'secondary', onclick: () => renderStart()}, T('back')) : null, next))]);
   }
 
-  function renderCode(messageKey) {
-    redraw = () => renderCode(messageKey);
+  function consentChanged() {
+    reg.sha256 = null;
+    notice = T('consentChanged');
+    noticeCls = 'warn';
+    return renderConsent();
+  }
+
+  // The first screen: register, or enter the code of an earlier visit (which comes first when a message asks for it).
+  // Nothing of the rater before is left for the next one, who gets every introduction and break.
+  function renderStart(messageKey) {
+    redraw = () => renderStart(messageKey);
     state = null;
     D = null;
     cur = null;
     hpCur = null;
+    reg = noDetails();
+    bgDraft = {};
+    introSeen.clear();
+    breakSeen.clear();
     finishShown = false;
+    preload([]);   // a clip loaded ahead after the sign-in had ended was refused, and would not play later
+    const tooShort = () => input.value.replace(/\s/g, '').length < 12;   // a code has 12 characters (and maybe a prefix)
     const input = el('input', {type: 'text', maxlength: 24, autocomplete: 'off', autocapitalize: 'characters',
-                               spellcheck: 'false', placeholder: T('codePlaceholder'), 'aria-label': T('codeTitle'),
+                               spellcheck: 'false', placeholder: T('codePlaceholder'), 'aria-label': T('codeLabel'),
                                value: codeDraft || null});
-    const note = el('p', {class: 'hint'}, T('codeHint'));
     const err = el('p', {class: 'error', hidden: true});
-    const go = el('button', {class: 'primary', disabled: codeDraft.trim().length < 12}, T('continue'));
+    const go = el('button', {class: 'primary', disabled: tooShort()}, T('continue'));
     input.addEventListener('input', () => {
       codeDraft = input.value;
-      go.disabled = input.value.trim().length < 12;   // a code has 12 characters (and maybe a prefix)
+      go.disabled = tooShort();
     });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !go.disabled) go.click(); });
-    const fail = (e) => {
-      err.hidden = false;
-      err.textContent = e.status === 429 ? T('tooMany') : e.status === 401 || e.status === 400 ? T('codeInvalid')
-        : e.code === 'closed' ? T('regClosed') : e.network ? T('serverDown') : T('serverError', {msg: e.message});
-    };
     go.addEventListener('click', async () => {
       go.disabled = true;
       try {
         const st = await api('/api/login', {code: input.value});
         codeDraft = '';
+        keepFormKey(null);
+        keepCode(null);   // a code of this tab belongs to someone else, or is an old one
         await enter(st, true);
       } catch (e) {
-        fail(e);
+        err.hidden = false;
+        err.textContent = e.status === 429 ? T('tooMany') : e.status === 401 || e.status === 400 ? T('codeInvalid')
+          : e.network ? T('serverDown') : T('serverError', {msg: e.message});
         go.disabled = false;
       }
     });
-    const buttons = [go];
-    if (INFO.open_registration) {
-      const fresh = el('button', {class: 'secondary', onclick: async () => {
-        fresh.disabled = true;
-        try {
-          renderNewCode(await api('/api/register', {}));
-        } catch (e) {
-          fail(e);
-          if (e.code === 'closed') {
-            INFO.open_registration = false;   // registration was switched off, or every code has been issued
-            fresh.hidden = true;
-          } else fresh.disabled = false;
-        }
-      }}, T('startNew'));
-      buttons.unshift(fresh);
-    }
-    show([card(
-      el('h1', {}, T('codeTitle')),
+    const newRater = card(
+      el('h1', {}, T('startTitle')),
+      el('p', {}, T('startText')),
+      el('p', {}, T('startWho')),
+      INFO.open_registration
+        ? [el('p', {}, T('registerText')),
+           actions(el('button', {class: 'primary', onclick: () => renderConsent()}, T('register')))]
+        : el('p', {class: 'warn'}, T('regClosed')));
+    const hasCode = card(
+      el('h2', {}, T('codeTitle')),
       messageKey ? el('p', {class: 'warn'}, T(messageKey)) : null,
       el('p', {}, T('codeText')),
-      input, note, err, actions(...buttons))]);
-    input.focus();
+      input, el('p', {class: 'hint'}, T('codeHint')), err, actions(go),
+      el('p', {class: 'hint'}, T('lostCode', {contact: contact()})));
+    show(messageKey ? [hasCode, newRater] : [newRater, hasCode]);
+    if (messageKey) input.focus();
+  }
+
+  // The details of a new rater. error: gives the message (in the other language after a switch); bad: the fields the
+  // server refused.
+  function renderDetails(error, bad = []) {
+    redraw = () => renderDetails(error, bad);
+    const inputs = {};
+    const go = el('button', {class: 'primary', onclick: () => {
+      go.disabled = true;
+      register();
+    }}, T('getCode'));
+    const check = () => {
+      inputs.student_id.disabled = reg.notStudent;
+      go.disabled = registering || !reg.name.trim() || !reg.email.trim() || !(reg.notStudent || reg.student_id.trim());
+    };
+    const field = (key, label, attrs) => {
+      const wrong = bad.includes(key);
+      const input = el('input', Object.assign({value: reg[key] || null, 'aria-invalid': wrong ? 'true' : null}, attrs));
+      inputs[key] = input;
+      input.addEventListener('input', () => {
+        reg[key] = input.value;
+        check();
+      });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !go.disabled) go.click(); });
+      return el('label', {class: 'field'}, el('span', {}, label), input,
+                wrong ? el('span', {class: 'bad'}, T('bad_' + key)) : null);
+    };
+    const box = el('input', {type: 'checkbox', checked: reg.notStudent});
+    box.addEventListener('change', () => {
+      reg.notStudent = box.checked;
+      check();
+    });
+    show([card(
+      el('h1', {}, T('detailsTitle')),
+      el('p', {}, T('detailsText')),
+      field('name', T('fullName'), {type: 'text', maxlength: 100, autocomplete: 'name'}),
+      field('student_id', T('studentId'), {type: 'text', maxlength: 20, autocomplete: 'off',
+                                           autocapitalize: 'characters', spellcheck: 'false'}),
+      el('label', {class: 'check'}, box, T('notStudent')),
+      field('email', T('email'), {type: 'email', maxlength: 254, autocomplete: 'email', spellcheck: 'false'}),
+      error ? el('p', {class: 'error'}, error()) : null,
+      actions(el('button', {class: 'secondary', onclick: () => renderConsent()}, T('back')), go))]);
+    check();
+    if (bad.length) inputs[bad[0]].focus();
+  }
+
+  // Sends the consent and the details once; the answer signs in and holds the new code.
+  async function register() {
+    if (registering) return;
+    registering = true;
+    if (!formKey) keepFormKey(randomKey());
+    let st;
+    try {
+      st = await api('/api/register', {lang, sha256: reg.sha256, name: reg.name, email: reg.email, key: formKey,
+                                       student_id: reg.notStudent ? null : reg.student_id});
+    } catch (e) {
+      registering = false;
+      if (e.code === 'consent_changed') return consentChanged();
+      if (e.code === 'not_open') return renderNotOpen();
+      if (e.code === 'closed') {   // registration was switched off, or every code has been issued
+        INFO.open_registration = false;
+        return renderStart();
+      }
+      if (e.code === 'bad_details') return renderDetails(null, e.details);
+      return renderDetails(() => (e.code === 'already_registered' ? T('alreadyRegistered', {contact: contact()})
+        : e.status === 429 ? T('tooMany') : e.network ? T('serverDown') : T('serverError', {msg: e.message})));
+    }
+    registering = false;
+    reg = noDetails();
+    keepFormKey(null);
+    keepCode({rater: st.results.rater_id, code: st.code, noted: false});
+    return enter(st);
+  }
+
+  // The new code; the test goes on once the rater has noted it.
+  function renderNewCode(st) {
+    redraw = () => renderNewCode(st);
+    const code = grouped(myCode.code);
+    const shown = el('p', {class: 'code'}, code);
+    const copy = el('button', {class: 'secondary', onclick: async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent = CHECK + ' ' + T('copied');
+      } catch (e) {
+        getSelection().selectAllChildren(shown);   // the browser does not let the page copy: the code is selected
+      }
+    }}, T('copyCode'));
+    const go = el('button', {class: 'primary', disabled: true, onclick: () => {
+      keepCode({rater: myCode.rater, code: myCode.code, noted: true});
+      enter(st);
+    }}, T('continue'));
+    const box = el('input', {type: 'checkbox'});
+    box.addEventListener('change', () => { go.disabled = !box.checked; });
+    show([card(
+      el('h1', {}, T('newCodeTitle')),
+      shown,
+      el('div', {class: 'actions left'}, copy),
+      myCode.earlier ? el('p', {class: 'warn'}, T('codeNotYours')) : null,
+      el('p', {}, T('newCodeText')),
+      el('p', {}, T('lostCode', {contact: contact()})),
+      el('label', {class: 'check'}, box, T('codeNoted')),
+      actions(go))]);
   }
 
   const answered = (r) => ORDER.reduce((s, b) => s + r.responses[b].length, 0);
-
-  // The only time a code from open registration is shown; the server keeps only its HMAC.
-  function renderNewCode(st) {
-    redraw = () => renderNewCode(st);
-    show([card(
-      el('h1', {}, T('newCodeTitle')),
-      el('p', {class: 'code'}, st.code),
-      el('p', {}, T('newCodeText')),
-      actions(el('button', {class: 'primary', onclick: () => enter(st, false)}, T('continue'))))]);
-  }
 
   // ── headphone check (Woods et al., 2017) ──────────────────
   function stopAudio() {
@@ -478,6 +636,8 @@
 
   function playTones(order, onEnd) {
     try {
+      // iPhone: the tones are heard in silent mode too, as the clips are
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
       stopAudio();
@@ -597,7 +757,7 @@
         ? [el('p', {}, T('mosAfterPractice', {n})), scaleList('mos')]
         : [mosText, el('p', {}, T('mosCount', {n}))];
     } else if (block === 'smos') {
-      body = [breakText, el('p', {}, T('smosIntro')), el('p', {}, T('playBoth') + ' ' + fullBoth), scaleList('smos'),
+      body = [breakText, breakText && codeLine(), el('p', {}, T('smosIntro')), el('p', {}, T('playBoth') + ' ' + fullBoth), scaleList('smos'),
               el('p', {}, T('trialsCount', {n}))];
     } else {
       body = [breakText, el('p', {}, T('cmosIntro')), el('p', {}, T('playBoth') + ' ' + fullBoth), scaleList('cmos'),
@@ -620,7 +780,7 @@
       render();
     }}, T('continue'));
     show([card(el('h1', {}, T('midBreakTitle')), el('p', {}, partLabel(block)), el('p', {class: 'ok'}, T('midBreakText')),
-               actions(go))]);
+               codeLine(), actions(go))]);
     preload([[block, state.results.responses[block].length]]);
     go.focus();
   }
@@ -640,7 +800,7 @@
     if (!a) {
       a = new Audio();
       a.preload = 'auto';
-      a.src = D.stimuli[sid].src;
+      a.src = D.stimuli[sid].src.slice(1);
       pool.set(key, a);
     }
     return a;
@@ -935,8 +1095,16 @@
       app.textContent = (C ? 'i18n.js' : 'lt_core.js') + ' is missing.';
       return;
     }
+    const asked = new URLSearchParams(location.search).get('lang');   // ?lang=en: a link from an English page
+    if (I.LANGS.includes(asked)) {
+      lang = asked;
+      I.saveLang(lang);
+      history.replaceState(null, '', location.pathname);
+    }
     document.documentElement.lang = lang;
     document.title = T('title');
+    loadCode();
+    formKey = fromTab(FORM_KEY);
     try {
       INFO = await api('/api/info');
     } catch (e) {
@@ -949,8 +1117,18 @@
     } catch (e) {
       return fatal(e.network ? 'serverDown' : 'serverError', {msg: e.message});
     }
-    if (st.auth) return enter(st, true);
-    renderCode();
+    // the sign-in ends after 24 hours: a code that has not been noted yet signs in again, and is shown
+    if (!st.auth && myCode && !myCode.noted) {
+      try {
+        st = await api('/api/login', {code: myCode.code});
+      } catch (e) {
+        if (e.status === 401) keepCode(null);   // it has been replaced
+      }
+    }
+    // signed in by a registration whose answer did not reach the page: the same form gives the code
+    const unseen = st.auth && formKey && !(myCode && myCode.rater === st.results.rater_id);
+    if (st.auth && !unseen) return enter(st, true);
+    renderStart();
   }
 
   init();

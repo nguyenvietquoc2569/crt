@@ -1,7 +1,8 @@
 // A small browser for the page tests: the rater page (public/i18n.js, lt_core.js, lt_app.js) runs in a vm context
-// with a minimal DOM, localStorage, a cookie jar and fetch against a running test server, and with Audio and
-// AudioContext that "play" at once. A Browser (storage and cookies) outlives a page, like a browser profile across
-// reloads. Timers of a second or more (the page's retry) run 100 times faster. No dependencies.
+// with a minimal DOM, localStorage, sessionStorage, a clipboard, a cookie jar and fetch against a running test server,
+// and with Audio and AudioContext that "play" at once. A Browser (storage, cookies and its one tab) outlives a page,
+// like a browser profile across reloads. Timers of a second or more (the page's retry) run 100 times faster. No
+// dependencies.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createContext, runInContext } from 'node:vm';
@@ -151,7 +152,7 @@ class FakeAudio {
   preload = '';
   paused = true;
   currentTime = 0;
-  error = null;
+  error: object | null = null;
   onended: (() => void) | null = null;
   onpause: (() => void) | null = null;
   onerror: (() => void) | null = null;
@@ -196,7 +197,11 @@ class FakeAudioContext {
 
 export class Browser {
   storage = new FakeStorage();
+  tab = new FakeStorage();          // sessionStorage: a reload keeps it, another tab has its own
   cookies = new Map<string, string>();
+  mayCopy = true;                   // whether pages may write to the clipboard
+  copied: string | null = null;     // the clipboard
+  audioSession?: {type: string};    // Safari: how an iPhone treats the sound of the page
 
   constructor(lang = 'en') {
     this.storage.setItem('mos:lang', lang);
@@ -205,30 +210,70 @@ export class Browser {
   cookieHeader() {
     return [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; ');
   }
+
+  // From a Set-Cookie header or document.cookie; Max-Age=0 or an empty value deletes the cookie.
+  setCookie(text: string) {
+    const pair = text.split(';')[0];
+    const i = pair.indexOf('=');
+    const [k, v] = [pair.slice(0, i).trim(), pair.slice(i + 1).trim()];
+    if (!v || /;\s*max-age=0\b/i.test(text)) this.cookies.delete(k);
+    else this.cookies.set(k, v);
+  }
 }
 
-// A fake answer, null (the server answers), or 'lose': the server gets the request, the page a network error.
-type Intercept = (method: string, path: string, body: unknown) => Response | 'lose' | null;
+// A fake answer, null (the server answers), or 'lose': the server gets the request, the page a network error ('lose the
+// body': the browser still takes the cookies of the answer).
+type Intercept = (method: string, path: string, body: unknown) => Response | 'lose' | 'lose the body' | null;
 
 export class Page {
   app = new FakeElement('MAIN');
   requests: string[] = [];
+  bodies: string[] = [];   // the bodies of the POST requests
+  played: string[] = [];   // the addresses of the clips played
+  clips: FakeAudio[] = []; // every clip the page has loaded
+  address = '';            // the path and query in the address bar
+  selected = '';           // the text the page has selected
   clock = 0;               // ms added to performance.now()
   intercept: Intercept | null = null;
   maxRequests = 500;       // a looping page fails the test instead of hanging it
 
   constructor(public base: string, public browser: Browser) {}
 
-  open() {
+  open(query = '') {
+    const page = this;
+    const url = new URL(`${this.base}/${query}`);
+    this.address = url.pathname + url.search;
     const body = new FakeElement('BODY');
     body.append(this.app);
     const document = {
       createElement: (tag: string) => new FakeElement(tag.toUpperCase()),
       getElementById: (id: string) => (id === 'app' ? this.app : null),
       body, documentElement: {lang: ''}, title: '', addEventListener() {},
+      // the cookies a script sees and sets: not the sign-in, which is HttpOnly
+      get cookie() { return [...page.browser.cookies].filter(([k]) => k !== 'mos_sid').map((c) => c.join('=')).join('; '); },
+      set cookie(text: string) { page.browser.setCookie(text); },
     };
     const ctx: any = {
-      document, localStorage: this.browser.storage, Node: FakeNode, Audio: FakeAudio, AudioContext: FakeAudioContext,
+      document, localStorage: this.browser.storage, sessionStorage: this.browser.tab, Node: FakeNode,
+      Audio: class extends FakeAudio {
+        constructor() {
+          super();
+          page.clips.push(this);
+        }
+
+        play() {
+          page.played.push(this.src);
+          return super.play();
+        }
+      },
+      AudioContext: FakeAudioContext, crypto, URLSearchParams,
+      location: {protocol: url.protocol, pathname: url.pathname, search: url.search},
+      history: {replaceState: (_: unknown, __: string, to: string) => { this.address = to; }},
+      navigator: {audioSession: this.browser.audioSession, clipboard: {writeText: async (text: string) => {
+        if (!this.browser.mayCopy) throw new Error('not allowed');
+        this.browser.copied = text;
+      }}},
+      getSelection: () => ({selectAllChildren: (e: FakeNode) => { this.selected = e.textContent; }}),
       performance: {now: () => performance.now() + this.clock}, fetch: (p: string, o: any) => this.fetch(p, o),
       setTimeout: (fn: () => void, ms = 0) => setTimeout(fn, ms >= 1000 ? ms / 100 : ms), clearTimeout,
       scrollTo() {}, URL, Blob, TextEncoder, TextDecoder, console,
@@ -241,25 +286,23 @@ export class Page {
     return this;
   }
 
-  private async fetch(path: string, opt: any = {}) {
+  // The page must give addresses relative to itself, since the site may be served under a path.
+  private async fetch(address: string, opt: any = {}) {
+    if (!/^[a-z]/.test(address) || address.includes(':')) throw new Error(`not a relative address: ${address}`);
+    const path = '/' + address;
     const method = opt.method || 'GET';
     this.requests.push(`${method} ${path}`);
+    if (method === 'POST') this.bodies.push(opt.body);
     if (this.requests.length > this.maxRequests) throw new TypeError('the page sent too many requests');
     const fake = this.intercept?.(method, path, opt.body);
     if (fake instanceof Response) return fake;
     const headers: Record<string, string> = {...(opt.headers || {})};
     if (this.browser.cookies.size) headers.Cookie = this.browser.cookieHeader();
-    if (method === 'POST') headers.Origin = this.base;
+    if (method === 'POST') headers.Origin = new URL(this.base).origin;
     const res = await fetch(this.base + path, {method, headers, body: opt.body});
-    if (fake === 'lose') throw new TypeError('the answer was lost');
     const set = res.headers.get('set-cookie');
-    if (set) {
-      const pair = set.split(';')[0];
-      const i = pair.indexOf('=');
-      const [k, v] = [pair.slice(0, i).trim(), pair.slice(i + 1).trim()];
-      if (!v || /;\s*max-age=0\b/i.test(set)) this.browser.cookies.delete(k);
-      else this.browser.cookies.set(k, v);
-    }
+    if (set && fake !== 'lose') this.browser.setCookie(set);
+    if (fake) throw new TypeError('the answer was lost');
     return res;
   }
 
@@ -304,8 +347,9 @@ export class Page {
 
 // ── the steps of a rater ─────────────────────────────────────
 
+// Ticks the box of the screen ("I agree", or "I have written down or saved my code") and goes on.
 export async function agree(page: Page) {
-  const box = await page.waitFor(() => page.all('INPUT').find((e) => e.type === 'checkbox'), 'the consent checkbox');
+  const box = await page.waitFor(() => page.all('INPUT').find((e) => e.type === 'checkbox'), 'the checkbox');
   box.click();
   await page.click(EN.continue);
 }
@@ -315,6 +359,36 @@ export async function enterCode(page: Page, code: string) {
   input.value = code;
   input.dispatch('input');
   await page.click(EN.continue);
+}
+
+export type Typed = {name?: string; student_id?: string | null; email?: string};
+
+// Types into the registration form; null ticks "I am not a student", a field left out keeps what it holds.
+export async function fillDetails(page: Page, d: Typed) {
+  const email = await page.waitFor(() => page.all('INPUT').find((e) => e.type === 'email'), 'the details');
+  const [name, student] = page.all('INPUT').filter((e) => e.type === 'text');
+  for (const [input, text] of [[name, d.name], [student, d.student_id], [email, d.email]] as const) {
+    if (text == null) continue;
+    input.value = text;
+    input.dispatch('input');
+  }
+  const box = page.all('INPUT').find((e) => e.type === 'checkbox')!;
+  if (d.student_id !== undefined && box.checked !== (d.student_id === null)) box.click();
+}
+
+// The new code on screen, without its spaces.
+export async function newCode(page: Page) {
+  const p = await page.waitFor(() => page.all('P').find((e) => e.classList.contains('code')), 'the new code');
+  return p.textContent.replace(/ /g, '');
+}
+
+// Registers from the start screen: the consent, the details, then the new code, which is returned.
+export async function signUp(page: Page, d: Typed) {
+  await page.click(EN.register);
+  await agree(page);
+  await fillDetails(page, d);
+  await page.click(EN.getCode);
+  return newCode(page);
 }
 
 // One attempt of the sound check (6 trials of `tones` tones); answers(i) is the option chosen in trial i; during(i)
@@ -340,14 +414,16 @@ export async function soundCheck(page: Page, answers: (i: number) => number, dur
 }
 
 // Rates n trials, in either language, through the block introductions and the break screens on the way; before(k)
-// runs before the rating of trial k, once its clips have played. Returns the trials k before which a break was shown.
-export async function rate(page: Page, n: number, value = 4, before?: (k: number) => void) {
+// runs before the rating of trial k, once its clips have played; between(text) gets the text of every screen between
+// the trials. Returns the trials k before which a break was shown.
+export async function rate(page: Page, n: number, value = 4, before?: (k: number) => void, between?: (text: string) => void) {
   const breaks: number[] = [];
   const clips = () => page.buttons().filter((b) => b.classList.contains('play'));
   for (let k = 0; k < n; k++) {
     for (;;) {
       await page.waitFor(() => clips().length || page.buttons().some((b) => b.classList.contains('primary')), `trial ${k}`);
       if (clips().length) break;
+      between?.(page.text());
       if (page.text().includes(EN.midBreakText) || page.text().includes(VI.midBreakText)) breaks.push(k);
       await page.clickPrimary();
     }

@@ -158,6 +158,21 @@ export async function setup(t: Awaited<ReturnType<typeof boot>>, n = 4) {
   return r.data.codes.map((c: any) => c.code) as string[];
 }
 
+// The details of a made-up person, different at every call.
+let people = 0;
+export function person() {
+  const n = ++people;
+  return {name: `Người Thử ${n}`, student_id: `TEST${n}`, email: `rater${n}@example.org`};
+}
+
+// The answer to a registration with the consent text on screen and the details of a made-up person, or with others;
+// c: the client, signed in when it was accepted.
+export async function register(base: string, ip: string, over: Record<string, unknown> = {}) {
+  const c = new Client(base, {'CF-Connecting-IP': ip});
+  const {sha256} = (await c.get('/api/consent')).data;
+  return {c, ...await c.post('/api/register', {lang: 'vi', sha256, ...person(), ...over})};
+}
+
 function expect200(r: {status: number; text: string}) {
   if (r.status !== 200) throw new Error(`expected 200, got ${r.status}: ${r.text}`);
 }

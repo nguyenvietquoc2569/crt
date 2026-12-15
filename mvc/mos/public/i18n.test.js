@@ -22,7 +22,8 @@ test('every key the page uses exists', () => {
   const used = new Set([...src.matchAll(/\bT\('(\w+)'[,)]/g)].map((m) => m[1]));
   for (const k of ['name_mos', 'name_smos', 'name_cmos', 'q_mos', 'q_smos', 'q_cmos', 'tone1', 'tone2', 'tone3',
                    'att_one', 'att_pair', 'hpFailTitle', 'hpFailText', 'finishTitle', 'finishText', 'expired',
-                   'hpStep3_2', 'hpStep3_3', 'hpQuestion_2', 'hpQuestion_3']) {
+                   'hpStep3_2', 'hpStep3_3', 'hpQuestion_2', 'hpQuestion_3', 'bad_name', 'bad_student_id',
+                   'bad_email']) {
     used.add(k);
   }
   for (const k of used) assert.ok(k in I.STRINGS.en && k in I.STRINGS.vi, k);

@@ -87,6 +87,24 @@ An independent check followed. It recomputed every level and difference from the
 - **Copy and DNSMOS.** The copy to the Mac (22 files) matches both per-set sha256 lists. DNSMOS: 3,800 rows, 0 errors. The rows were copied back to ceai `$MVC/xmvc1/dnsmos/` (list `dnsmos.sha256` 16e679d5…, verified there).
 - **Analysis.** `analyze_xmvc1.py` ran at 07:59:15 and wrote `EXPLORATORY_XMVC1_v1.md` (sha256 5d9beb4e74a82f56983ab1cf0fec9b96c6f77ba4171a3ba3761e171f254a5afb) and `.json` (21100ecaeff5613b3597c058d443038dd37d613564087d5814cd7184b14af6ad), committed unchanged. Its UTMOS, SIM and DNSMOS OVRL differences were recomputed independently from the rows and match.
 
+## X-mvc-2 (15 Dec 2026, exploratory, §9)
+
+- **Decision** (the author, 15 Dec 2026, 12:14, at Gate 1 of the paper; logged here before any output exists). X-mvc-2 runs two variants of mvc_v1 on VCTK-2k and LTC-2k at 30 s:
+  - `mvc_v1_temp1`: starting noise of the target frames at temperature 1 instead of 0 (`temp` 0.0 → 1.0);
+  - `mvc_v1_norelax`: without the Mimi relax steps (`relax` 0.15 → 0.0).
+
+  Each changes that one key of the record's mvc_v1.json. The snapshot, the code, the pairs, the seed of each pair and every other setting are mvc_v1's. The comparator is mvc_v1 as T1 converted and scored it.
+  - **Why.** The paper reports both settings as part of the method. Their effect has been measured only on Dev-S100, where they were chosen, and with the 29.7M-parameter pilot p6_V: UTMOS 2.49 → 3.52 from temp 1 to temp 0 (CFG 0.7), and 3.63 → 3.77 from relax (temp 0, CFG 0).
+  - **What §9 allows.** A later test-set run of another variant is exploratory. It is logged before any of its output exists, changes no decision of §7 and is never promoted to the headline. `temp` and `relax` were fixed before R2 (§0.3 row 2), so neither variant is a configuration that R2 tried and did not choose, and neither is one of PLAN.md's R3 ablations.
+  - **What is not run.** The author had also accepted a run without source-negative guidance (CFG 1, SNG 0). That is R2.1's `cfg1_w0`, and §2.4 and §9 keep every configuration that R2 did not choose off the test sets, as they do `mvc_r1_nosng`. §0.3 row 16 has the run without SNG on full Dev only. The proposal put to the author quoted the sentence of §9 on later runs but not the one before it. The effect of SNG is therefore reported from full Dev.
+  - **What was known when this was decided.** All T1 results of mvc_v1, and X-mvc-1.
+  - **How it is reported.** Descriptively, with 95 % CIs only and in its own section. It never replaces or relabels a mvc_v1 result.
+- **Jobs and analysis** (`mvc/jobs/job_xmvc2.slurm`, `xmvc2_check.py`, `submit_xmvc2.sh`; `mvc/analysis/dnsmos_xmvc2.py`, `analyze_xmvc2.py`; tests `mvc/tests/test_xmvc2.py`). They are X-mvc-1's (operational note 5) for two systems, with T1's scorer commands and the frozen scripts unchanged. What differs:
+  - One job per set converts and scores both variants and writes only under `$MVC/xmvc2`. It refuses unless the log on ceai has this section.
+  - **Reconversion control.** mvc_v1 was converted on 28 Oct. So each job first converts the set's first 16 pairs again with mvc_v1.json. They must have T1's conv_cfg, and either T1's audio exactly or a difference at least 40 dB below the signal. Otherwise nothing is converted.
+  - `$X/conv/<set>.<variant>.conv.done` applies §5.4 to each variant: no retry once every pair has been attempted.
+  - **Check of the analysis on real rows.** With X-mvc-1's rows in place of `mvc_v1_temp1` and mvc_v1's T1 rows in place of `mvc_v1_norelax`, `analyze_xmvc2.py` gives every level, guard, difference and NL of `EXPLORATORY_XMVC1_v1.json`, and differences of exactly 0.
+
 ## Listening test (mvc/LISTENING_ADDENDUM_mvc_v1.md, §13 step 6)
 
 - **30 Oct 2026, 03:02:36: freeze.** The addendum was frozen and pushed to https://github.com/nguyenvietquoc2569/crt as commit 2b82187 on branch `mvc-v1-freeze`, with the annotated tag `listening-addendum-mvc-v1`. The tag on the remote peels to the same commit.

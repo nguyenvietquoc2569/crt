@@ -16,12 +16,13 @@ step of X-mvc-4's network, which differs from full in the seed only; pilot, p6_V
 mvc_v1.json at temperature 1. RUNS lists the 15 runs, all on the 1,000 pairs of Dev at 30 s.
 
   code      the training and feature code has the sha256 of FREEZE_mvc_v1.sha256.
-  mirror    for the arm clean: folders with R1's shards as links, without anything computed from perturbed audio.
+  mirror    for the arm clean: folders with R1's shards as links, without anything computed from perturbed audio, on a
+            disk that has room for the features.
   features  fills them with the Whisper features of the recordings (whisper_feats.py with no perturbation), one part of
             the shards per process.
   features_check  every shard has its features, and they are aligned with those of the perturbed copy.
   args      prints train.py's command line: R1's settings with the arm's change.
-  train     runs train.py on it and ends when the snapshot of step STOP is written.
+  train     runs train.py on it and ends when the snapshot of step STOP is written; no earlier snapshot is kept.
   trained   the settings, the statistics, the logged steps and the batches of a finished arm against R1's; prints
             "snapshot sha256 <sha256>" last.
   setup     cfg/<run>.json, pairs_dev.jsonl, pairs_control.jsonl (the first 16 pairs of Dev-S100, for the reconversion
@@ -35,6 +36,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 
 import numpy as np
@@ -104,9 +106,10 @@ def shards(d):
     return sorted(os.path.join(d, f)[:-5] for f in os.listdir(d) if re.fullmatch(r'shard_\d+\.json', f))
 
 
-def mirror(r1, mimi):
-    """mimi/<subset>/ with links to the files of R1's shards that LINKS names."""
-    n = 0
+def mirror(r1, mimi, P, usage=shutil.disk_usage):
+    """mimi/<subset>/ with links to the files of R1's shards that LINKS names. Its disk must have room for the features that
+    are not there yet, which are as large as those of the perturbed copies."""
+    n = need = 0
     for d in (r1['train_dirs'] + ',' + r1['val_dirs']).split(','):
         out = os.path.join(mimi, os.path.basename(d))
         os.makedirs(out, exist_ok=True)
@@ -115,7 +118,12 @@ def mirror(r1, mimi):
                 link = os.path.join(out, os.path.basename(base) + s)
                 if not os.path.lexists(link):
                     os.symlink(base + s, link)
+            if not os.path.isfile(os.path.join(out, os.path.basename(base) + FEATURES)):
+                need += os.path.getsize(base + FEATURES)
             n += 1
+    free = usage(mimi).free
+    if free < 1.1 * need:
+        P(f'{mimi}: {free / 2**30:.1f} GiB free, the features need {need / 2**30:.1f}')
     print(f'mirror {mimi}: {n} shards', flush=True)
 
 
@@ -178,9 +186,10 @@ class Reached(Exception):
 
 
 def run_train(argv, r1_dir, stop=STOP):
-    """train.py's main with two additions that leave the training as it is. It ends when the snapshot of step `stop` is on
-    disk, while --steps stays R1's, since the learning rate follows from it. And a run from step 0 ends with an error at
-    the first logged step whose batch or learning rate is not R1's."""
+    """train.py's main with three additions that leave the training as it is. It ends when the snapshot of step `stop` is on
+    disk, while --steps stays R1's, since the learning rate follows from it. The snapshots before that step are not
+    written: nothing uses them, and the disk is nearly full. And a run from step 0 ends with an error at the first logged
+    step whose batch or learning rate is not R1's."""
     import train
     a = train.parse(argv)
     ref, _ = history(r1_dir)
@@ -194,9 +203,11 @@ def run_train(argv, r1_dir, stop=STOP):
                              f'({", ".join(SAME)})')
 
     def save_and_stop(obj, path):
-        save(obj, path)
         m = re.search(r'ema_(\d+)\.pt$', str(path))
-        if m and int(m[1]) >= stop:
+        if m and int(m[1]) < stop:
+            return
+        save(obj, path)
+        if m:
             raise Reached
 
     train.save_atomic = save_and_stop
@@ -301,7 +312,7 @@ def main(argv=None):
     if a.cmd == 'code':
         code(a.freeze, a.code_dir, P)
     elif a.cmd == 'mirror' and r1:
-        mirror(r1, a.mimi)
+        mirror(r1, a.mimi, P)
     elif a.cmd == 'features':
         features(a.mimi, a.raw, a.part, a.parts)
     elif a.cmd == 'features_check':

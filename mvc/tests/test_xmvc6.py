@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
@@ -118,7 +119,11 @@ def test_mirror_and_features(tmp_path, capsys):
         Path(b + '.audit.jsonl').write_text('{}\n')
     before = {p: sha(p) for p in (tmp_path / 'm').rglob('*') if p.is_file()}
     X = str(tmp_path / 'x')
-    x6.mirror(r1, X), x6.mirror(r1, X)                                              # a second call changes nothing
+    need = 2 * sum(os.path.getsize(b + x6.FEATURES) for b in bases)                 # train-x is named twice in r1
+    disk = lambda free: lambda path: types.SimpleNamespace(free=free if path == X else 0)     # noqa: E731
+    assert problems(x6.mirror, r1, X, usage=disk(1.2 * need)) == []
+    full = problems(x6.mirror, r1, X, usage=disk(1.05 * need))                      # a second call changes nothing
+    assert len(full) == 1 and f'{X}: ' in full[0] and 'GiB free, the features need' in full[0]
     assert sorted(p.name for p in (tmp_path / 'x' / 'train-x').iterdir()) \
         == sorted(os.path.basename(b) + s for b in bases for s in x6.LINKS)
     assert len(bases) >= 4 and [o for _, o in x6.mirrored(X)] == [os.path.realpath(b + '.json')[:-5] for b in bases]
@@ -134,6 +139,7 @@ def test_mirror_and_features(tmp_path, capsys):
         for r in rows:
             w = wf(audio[ep.wav_path(tmp_path / 'raw', r)])[:r['frames']]
             assert np.array_equal(F[r['offset']:r['offset'] + r['frames']], w.astype(np.float16))
+    assert problems(x6.mirror, r1, X, usage=disk(0)) == []                          # they are there: no room is needed
     assert problems(x6.features_check, X, n=20, shift=2) == []
     assert re.search(rf'features: {len(bases)} shards; distance .* at most 0\.\d\d', capsys.readouterr().out)
     assert {p: sha(p) for p in (tmp_path / 'm').rglob('*') if p.is_file()} == before
@@ -197,7 +203,7 @@ def tiny(tmp_path_factory):
     train.main([*argv, '--out', str(tmp / 'r1')])
     r1 = {k: v for k, v in json.loads((tmp / 'r1' / 'args.json').read_text()).items() if k not in xc.OFF}
     (tmp / 'r1' / 'args.json').write_text(json.dumps(r1))           # as R1's, from before train.py had those options
-    x6.mirror(r1, str(tmp / 'mimi'))
+    assert problems(x6.mirror, r1, str(tmp / 'mimi')) == []
     for b, o in x6.mirrored(str(tmp / 'mimi')):
         np.save(b + '.pwhisper0.npy', np.load(o + '.pwhisper0.npy') + np.float16(0.1))
     return tmp, r1, train, torch
@@ -222,7 +228,9 @@ def test_the_wrapper_only_ends_the_training(tiny, capsys):
     assert a['step'] == b['step'] == 20 and all(torch.equal(a['ema'][k], b['ema'][k]) for k in b['ema'])
     assert {k for k in a['args'] if a['args'][k] != b['args'][k]} == {'out'} and a['args']['steps'] == 40
     rows, resumed = x6.history(str(tmp / 'again'))
-    assert sorted(rows) == [5, 10, 15, 20] and resumed == 0 and not (tmp / 'again' / 'ema_last.pt').exists()
+    assert sorted(rows) == [5, 10, 15, 20] and resumed == 0
+    assert sorted(p.name for p in (tmp / 'again').glob('*.pt')) == ['ema_0000020.pt', 'last.pt']      # not that of step 10
+    assert (tmp / 'r1' / 'ema_0000010.pt').exists()
 
 
 def test_arms_see_r1s_batches(tiny, capsys, monkeypatch):
@@ -356,6 +364,13 @@ def feats_shard(wf, base, raw, K, seed, pool=None, reader=None, perturb_fn=None,
     np.save(out, old + np.float16(0.01))
     return True
 '''
+LAUNCH = '''import os, runpy, shutil, sys, types
+if os.environ.get('SIM_FREE'):
+    shutil.disk_usage = lambda path: types.SimpleNamespace(free=int(os.environ['SIM_FREE']))
+sys.argv = sys.argv[1:]
+sys.path[0] = os.path.dirname(sys.argv[0])
+runpy.run_path(sys.argv[0], run_name='__main__')
+'''                                                                                 # a python whose disk has SIM_FREE bytes
 SUBSETS = ('train-clean-100', 'train-clean-360', 'train-other-500', 'dev-clean')
 
 
@@ -367,6 +382,8 @@ class TrainWorld:
         self.tmp, self.n_job = tmp, 600
         self.C, self.M = tmp / 'w' / 'mvc', tmp / 'w' / 'data_storage' / 'mvc'
         self.X, self.R1 = self.M / 'xmvc6', self.M / 'runs' / 'r1'
+        self.disk = tmp / 'node' / 'mvc_xmvc6_clean'                                  # job_xmvc6_train.slurm's MIMI
+        self.disk.parent.mkdir(parents=True)
         (self.C / 'jobs').mkdir(parents=True)
         for f in ('xmvc6_run.py', 'xmvc5_run.py', 'xmvc4_check.py', 'xmvc2_check.py', 't1_check.py'):
             (self.C / 'jobs' / f).symlink_to(t1t.JOBS / f)
@@ -390,21 +407,23 @@ class TrainWorld:
             '# Section 1\n' + ''.join(f'{sha(self.C / f)}  mvc/{f}\n' for f in x6.CODE) + f'{sha(ref)}  {ref}\n')
         (self.C / 'DEVIATIONS_mvc_v1.md').write_text('# log\n' + log)
         self.calls_file = tmp / 'calls.txt'
+        (tmp / 'launch.py').write_text(LAUNCH)
         (tmp / 'env.sh').write_text(f'''WORK_DIR={tmp}/w
 MVC={self.M}
 RAW=/raw
 python() {{
   [ "$1" = -u ] && shift
   echo "$2 ${{OMP_NUM_THREADS:-}}" >> {self.calls_file}
-  {sys.executable} "$@"
+  {sys.executable} {tmp}/launch.py "$@"
 }}
 ''')
 
     def run(self, arm, **env):
         text = (t1t.JOBS / TRAIN_JOB).read_text()
-        assert text.count(t1t.ENV_LINE) == 1
+        assert text.count(t1t.ENV_LINE) == 1 and text.count('/tmp/') == text.count('\nMIMI=/tmp/mvc_xmvc6_clean\n') == 1
         script = self.tmp / 'run_train.sh'
-        script.write_text(text.replace(t1t.ENV_LINE, f'source {self.tmp}/env.sh'))
+        script.write_text(text.replace(t1t.ENV_LINE, f'source {self.tmp}/env.sh')
+                          .replace('MIMI=/tmp/mvc_xmvc6_clean', f'MIMI={self.disk}'))
         self.n_job += 1
         e = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'ARM', 'OMP_NUM_THREADS')}
         e.update(env, SLURM_JOB_ID=str(self.n_job), PYTHONDONTWRITEBYTECODE='1', **({'ARM': arm} if arm else {}))
@@ -423,8 +442,8 @@ python() {{
 def test_training_job_end_to_end(tmp_path):
     w = TrainWorld(tmp_path)
     before, r1 = w.tree(), json.loads((w.R1 / 'args.json').read_text())
-    want = {'clean': dict(content='cb0', train_dirs=','.join(f'{w.X}/mimi/{d}' for d in SUBSETS[:3]),
-                          val_dirs=f'{w.X}/mimi/dev-clean'), 'nospk': dict(spk=0), 'small': dict(d=512, layers=8, heads=8)}
+    want = {'clean': dict(content='cb0', train_dirs=','.join(f'{w.disk}/{d}' for d in SUBSETS[:3]),
+                          val_dirs=f'{w.disk}/dev-clean'), 'nospk': dict(spk=0), 'small': dict(d=512, layers=8, heads=8)}
     made = {'clean': '768 192 cb0', 'nospk': '768 0 pcb0', 'small': '512 192 pcb0'}
     for arm in ARMS:
         rc, out = w.run(arm)
@@ -434,12 +453,15 @@ def test_training_job_end_to_end(tmp_path):
         run = w.X / 'runs' / arm
         assert json.loads((run / 'args.json').read_text()) == {**xc.OFF, **r1, **want[arm], 'out': str(run)}
         snap = run / 'ema_0100000.pt'
-        assert snap.read_text() == f'weights of {made[arm]} at 100000' and not (run / 'ema_0110000.pt').exists()
+        assert snap.read_text() == f'weights of {made[arm]} at 100000'
+        assert sorted(p.name for p in run.iterdir()) == ['args.json', snap.name, 'last.pt', 'stats.npz', 'train.log']
+        assert not list(w.disk.parent.iterdir())                                    # the features are gone with the job
         assert (run / 'last.pt').read_text() == '100000' and len(rj(run / 'train.log')) == 1000
         assert "resumed 0 times, R1's batch and learning rate at 1000 of 1000 logged steps" in out
         assert re.fullmatch(rf'job {w.n_job} \d{{4}}-\d\d-\d\d \d\d:\d\d:\d\d snapshot sha256 {sha(snap)}\n',
                             (w.X / f'{arm}.done').read_text())
-    assert (w.X / 'features.done').exists() and w.tree() == before                 # nothing written outside $X
+    assert sorted(p.name for p in w.X.iterdir()) == ['clean.done', 'nospk.done', 'runs', 'small.done']
+    assert w.tree() == before                                                       # nothing written outside $X
     rc, out = w.run('clean')
     assert rc == 1 and 'clean.done exists: the arm is trained; nothing run' in out and not w.steps()
 
@@ -455,15 +477,34 @@ def test_training_job_refusals(tmp_path):
     rc, out = w.run('nospk', SIM_ORDER='1')                                         # other batches than R1's
     assert rc == 1 and 'ERROR: step 100: [42, 600, ' in out and w.steps() == ['code', 'args', 'train']
     assert 'find the cause, or resubmit' in out and not (w.X / 'nospk.done').exists()
+    rc, out = w.run('clean', SIM_FREE='1000')                                       # no room on the node's disk
+    assert rc == 1 and f'ERROR: {w.disk}: 0.0 GiB free, the features need 0.0' in out and w.steps() == ['code', 'mirror']
+    assert not w.disk.exists()
     rc, out = w.run('clean', SIM_STOP_FEATURES='1')
-    assert rc == 1 and 'the features are not complete: nothing trained' in out and not (w.X / 'features.done').exists()
+    assert rc == 1 and 'the features are not complete: nothing trained' in out and not w.disk.exists()
     assert w.steps() == ['code', 'mirror', *['features 2'] * 4] and not (w.X / 'runs' / 'clean').exists()
-    rc, out = w.run('clean')                                                        # goes on with the missing shard
-    assert rc == 0 and out.count('written') == 1 + out.count('the snapshot of step 100000 is written') == 2
-    assert out.count('were there') == 3
+    w.disk.symlink_to(w.M / 'mimi')                                                  # not a folder: left alone
+    rc, out = w.run('clean')
+    assert rc == 1 and f'{w.disk} is not a folder of this account: nothing trained' in out and w.steps() == ['code']
+    assert w.disk.is_symlink() and len(list((w.M / 'mimi').iterdir())) == 4
+    w.disk.unlink()
     (w.C / 'data.py').write_text('# changed\n')
     rc, out = w.run('small')
     assert rc == 1 and 'data.py: ' in out and 'nothing trained' in out and w.steps()[-1] == 'code'
+
+
+def test_training_job_goes_on_from_the_folder_of_a_killed_job(tmp_path):
+    w = TrainWorld(tmp_path)
+    assert problems(x6.mirror, json.loads((w.R1 / 'args.json').read_text()), str(w.disk)) == []
+    f = 'dev-clean/shard_0000.pwhisper0.npy'
+    np.save(w.disk / f, np.load(w.M / 'mimi' / f) + np.float16(0.01))
+    rc, out = w.run('clean')
+    assert rc == 0 and out.count('were there') == 1 and out.count('of the recordings written') == 3, out[-2000:]
+    assert not w.disk.exists()
+    (w.X / 'clean.done').unlink()                                                    # stopped before the checks ended
+    w.steps()
+    rc, out = w.run('clean')
+    assert rc == 0 and w.steps() == ['code', 'trained'] and (w.X / 'clean.done').exists() and not w.disk.exists()
 
 
 def test_training_job_resumes(tmp_path):

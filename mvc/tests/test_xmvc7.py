@@ -568,10 +568,10 @@ def make_rows(s, pairs):
     """{system: {kind: rows}} of every system at 30 s, each system with its own level of every measure."""
     out = {}
     for i, n in enumerate(ALL):
-        tx1.LEVEL_PARAMS[n] = dict(rate=0.02 + 0.004 * i, sim=0.80 + 0.01 * i, utmos=2.5 + 0.1 * i, src=0.6 + 0.005 * i,
-                                   e=0.4 + 0.01 * i, e_src=0.2 + 0.005 * i, ovrl=2.5 + 0.05 * i, seed=100 + i)
-        out[n] = tx1.system_rows(pairs, n)
-        del tx1.LEVEL_PARAMS[n]
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setitem(tx1.LEVEL_PARAMS, n, dict(rate=0.02 + 0.004 * i, sim=0.80 + 0.01 * i, utmos=2.5 + 0.1 * i, src=0.6 + 0.005 * i,
+                                                 e=0.4 + 0.01 * i, e_src=0.2 + 0.005 * i, ovrl=2.5 + 0.05 * i, seed=100 + i))
+            out[n] = tx1.system_rows(pairs, n)
         for r in out[n]['m']:
             r['wav'] = wav_of(s, n, r['pair_id'])
             if n in NEW and n != 'mvc_v1_q8':

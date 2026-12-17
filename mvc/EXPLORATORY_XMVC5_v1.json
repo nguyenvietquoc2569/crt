@@ -1,0 +1,7215 @@
+{
+ "note": "Dev only, exploratory, decided after the test results were known. Estimates with 95 % intervals; no test, no decision, no adjustment for the number of comparisons, and no setting is chosen from them.",
+ "computed": "18 Dec 2026, 06:03",
+ "job": "job 457371 2026-12-18 05:41:42 selection sha256 9f939ae6fb138010b46d4a2060d4c1158fd6cb2f2df7e7c7f4522b188d746a42",
+ "B": 10000,
+ "seed": 20260928,
+ "mode": "linked",
+ "pairs": {
+  "wer": 50,
+  "sim": 100,
+  "utmos": 100,
+  "dnsmos_ovrl": 100,
+  "dnsmos_p808": 100,
+  "ecapa_sim": 100,
+  "nl_same": 25,
+  "nl_cross": 25,
+  "hnr": 100,
+  "level_db": 100
+ },
+ "cfgs": {
+  "p60_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "p60_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "p60_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m20_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0020000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m20_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0020000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m20_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0020000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m60_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0060000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m60_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0060000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m60_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0060000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m100_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0100000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m100_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0100000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m100_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0100000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m150_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0150000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m150_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0150000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m150_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0150000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t0_norelax": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "p60_pl_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "p60_pl_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m60_pl_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0060000.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m60_pl_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0060000.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m200_pl_t0": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m200_pl_t1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t02": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.2,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t04": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.4,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t06": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.6,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_t08": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.8,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_n1": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 1,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_n2": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 2,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_n4": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 4,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_n8": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 8,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_n32": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 32,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_nospk": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 0.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "p60_pl_mean2": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "p60_pl_mean4": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "p60_pl_mean8": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/p6_V",
+   "ckpt": "ema_last.pt",
+   "steps": 16,
+   "cfg": 0.7,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.0,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 0.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_mean2": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_mean4": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  },
+  "m200_v1_mean8": {
+   "run_dir": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/runs/r1",
+   "ckpt": "ema_0200000.pt",
+   "steps": 16,
+   "cfg": 1.0,
+   "sway": -1.0,
+   "prompt_max": null,
+   "prompt_chunk": 750,
+   "perturb_src": false,
+   "decode": "latent",
+   "seed_from_pair": true,
+   "mode": "convert",
+   "whisper_src": "clean",
+   "solver": "euler",
+   "temp": 1.0,
+   "cfg_rescale": 0.0,
+   "sharpen": 0.0,
+   "gv": 0.0,
+   "stats_path": null,
+   "decoder_ckpt": null,
+   "init_t": 0.0,
+   "match_rms": false,
+   "relax": 0.15,
+   "relax_k": 2,
+   "cfg_branch": "std",
+   "neg_src": 1.0,
+   "neg_src_until": 1.0
+  }
+ },
+ "repeats": {
+  "m200_v1_t0": {
+   "earlier": "r2_1/r2_1_c1_w1",
+   "pairs": 100,
+   "identical_audio": 100,
+   "min_snr_db": null,
+   "max_diff_sim": 0.0,
+   "max_diff_utmos": 0.0,
+   "max_diff_sim_src": 0.0,
+   "pairs_other_wer": 0,
+   "utmos": 3.8870148634910584
+  },
+  "m100_v1_t0": {
+   "earlier": "e4/r1k100_w1_ns1.0",
+   "pairs": 100,
+   "identical_audio": 100,
+   "min_snr_db": null,
+   "max_diff_sim": 0.0,
+   "max_diff_utmos": 0.0,
+   "max_diff_sim_src": 0.0,
+   "pairs_other_wer": 0,
+   "utmos": 3.6379604887962342
+  },
+  "m150_v1_t0": {
+   "earlier": "e5/r1k150_w1_ns1.0",
+   "pairs": 100,
+   "identical_audio": 100,
+   "min_snr_db": null,
+   "max_diff_sim": 0.0,
+   "max_diff_utmos": 0.0,
+   "max_diff_sim_src": 0.0,
+   "pairs_other_wer": 0,
+   "utmos": 3.791986267566681
+  },
+  "p60_pl_t1": {
+   "earlier": "p6sweep/V_base",
+   "pairs": 100,
+   "identical_audio": 100,
+   "min_snr_db": null,
+   "max_diff_sim": 0.0,
+   "max_diff_utmos": 0.0,
+   "max_diff_sim_src": 0.0,
+   "pairs_other_wer": 0,
+   "utmos": 2.4853167188167573
+  },
+  "p60_pl_t0": {
+   "earlier": "p8/T0_w0.7",
+   "pairs": 100,
+   "identical_audio": 100,
+   "min_snr_db": null,
+   "max_diff_sim": 0.0,
+   "max_diff_utmos": 0.0,
+   "max_diff_sim_src": 0.0,
+   "pairs_other_wer": 0,
+   "utmos": 3.5207620239257813
+  }
+ },
+ "sample_audio": [
+  {
+   "new": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/samples/job457371_r0/conv/dev/30/p60_pl_mean1/manifest.jsonl",
+   "ref": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/conv/dev/30/p60_pl_t1/manifest.jsonl",
+   "pairs": 100,
+   "identical": 100,
+   "min_snr_db": null
+  },
+  {
+   "new": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/samples/job457371_r0/conv/dev/30/p60_pl_first_t0/manifest.jsonl",
+   "ref": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/conv/dev/30/p60_pl_t0/manifest.jsonl",
+   "pairs": 100,
+   "identical": 100,
+   "min_snr_db": null
+  },
+  {
+   "new": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/samples/job457371_r0/conv/dev/30/m200_v1_mean1/manifest.jsonl",
+   "ref": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/conv/dev/30/m200_v1_t1/manifest.jsonl",
+   "pairs": 100,
+   "identical": 100,
+   "min_snr_db": null
+  },
+  {
+   "new": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/samples/job457371_r0/conv/dev/30/m200_v1_first_t0/manifest.jsonl",
+   "ref": "/datastore/ceai/crt/mimi_vc/data_storage/mvc/xmvc5/conv/dev/30/m200_v1_t0/manifest.jsonl",
+   "pairs": 100,
+   "identical": 100,
+   "min_snr_db": null
+  }
+ ],
+ "levels": {
+  "p60_v1_t0": {
+   "wer": {
+    "est": 7.017543859649122,
+    "lo": 1.4015446521287644,
+    "hi": 14.794585935201228,
+    "se": 3.410010630024858,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8366660851240159,
+    "lo": 0.8031041191190343,
+    "hi": 0.8648605857197493,
+    "se": 0.015769835211394117,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.491458315849304,
+    "lo": 3.378070889643216,
+    "hi": 3.5888012417610087,
+    "se": 0.05224798621836938,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2129496231873844,
+    "lo": 3.1415605354671587,
+    "hi": 3.275798320273337,
+    "se": 0.03437920392700931,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.687862210273743,
+    "lo": 3.583378616852029,
+    "hi": 3.786613172547469,
+    "se": 0.051510243379671035,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4070561529695988,
+    "lo": 0.36567173642657136,
+    "hi": 0.4489182064285698,
+    "se": 0.021299813783904283,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.10160390138626099,
+    "lo": -0.17915562656521797,
+    "hi": -0.018632655072471426,
+    "se": 0.039955091822181744
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.11649109899997712,
+    "lo": -0.21555908683221786,
+    "hi": -0.002118822683890704,
+    "se": 0.05503684554794979
+   },
+   "hnr": {
+    "est": 10.884816556150806,
+    "lo": 9.511311935972977,
+    "hi": 12.091124260159242,
+    "se": 0.6634256916887227,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.121278232988818,
+    "lo": -2.525115963010599,
+    "hi": 0.05354280514772213,
+    "se": 0.6584455241957933,
+    "n": 100
+   }
+  },
+  "p60_v1_t1": {
+   "wer": {
+    "est": 5.847953216374269,
+    "lo": 1.3986013986013985,
+    "hi": 12.8618303529456,
+    "se": 2.9000095001500092,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8297435086965561,
+    "lo": 0.789135009627393,
+    "hi": 0.8637929720062167,
+    "se": 0.018795085261843928,
+    "n": 100
+   },
+   "utmos": {
+    "est": 2.4321419048309325,
+    "lo": 2.2982870649176865,
+    "hi": 2.554315308191451,
+    "se": 0.06580986740373775,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.598989148815312,
+    "lo": 2.5042363318020295,
+    "hi": 2.7018198286467423,
+    "se": 0.05062163316472609,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.353238754272461,
+    "lo": 3.2421873078443633,
+    "hi": 3.467962179237357,
+    "se": 0.056254797024051666,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.38365906924009324,
+    "lo": 0.3395517866112232,
+    "hi": 0.4275095736642612,
+    "se": 0.022451915994232633,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.07347355723381042,
+    "lo": -0.13152589265163203,
+    "hi": 0.0006057307043153115,
+    "se": 0.03397484793976795
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.08995316565036773,
+    "lo": -0.18111810435161546,
+    "hi": 0.01163318283855898,
+    "se": 0.04943678692119246
+   },
+   "hnr": {
+    "est": 5.551176640315922,
+    "lo": 4.621951444581852,
+    "hi": 6.371975775455037,
+    "se": 0.45009506155433293,
+    "n": 100
+   },
+   "level_db": {
+    "est": 4.269167785613878,
+    "lo": 3.155304824938571,
+    "hi": 5.195465344214182,
+    "se": 0.5205081692260758,
+    "n": 100
+   }
+  },
+  "p60_v1_t0_norelax": {
+   "wer": {
+    "est": 6.140350877192983,
+    "lo": 0.8107018308631213,
+    "hi": 13.707977903874337,
+    "se": 3.2540978871333905,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8383859986066818,
+    "lo": 0.8047751087224089,
+    "hi": 0.8661445199658996,
+    "se": 0.015859491382032454,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.306671862602234,
+    "lo": 3.1960381753751985,
+    "hi": 3.4042035516079228,
+    "se": 0.0518410572888586,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.129708289176887,
+    "lo": 3.039166491674711,
+    "hi": 3.203674181899991,
+    "se": 0.042126168777824755,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.6851812171936036,
+    "lo": 3.583855119729251,
+    "hi": 3.782926764159103,
+    "se": 0.05057572856256656,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.41697834596037864,
+    "lo": 0.37511349296316915,
+    "hi": 0.45831154523490397,
+    "se": 0.021180642302405808,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.09693275094032287,
+    "lo": -0.17590705269115037,
+    "hi": -0.0108883191689189,
+    "se": 0.04128116834944619
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.1156722640991211,
+    "lo": -0.21332648209081248,
+    "hi": -0.005673434697091587,
+    "se": 0.053646207559586635
+   },
+   "hnr": {
+    "est": 9.886374637454681,
+    "lo": 8.508500640730773,
+    "hi": 11.091120335942879,
+    "se": 0.6657188318603371,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.2300192204349165,
+    "lo": -2.624914833074214,
+    "hi": -0.05755248540084657,
+    "se": 0.6537765581426495,
+    "n": 100
+   }
+  },
+  "m20_v1_t0": {
+   "wer": {
+    "est": 3.508771929824561,
+    "lo": 0.25365004774589145,
+    "hi": 8.15802900107411,
+    "se": 2.051350312959082,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8912847316265107,
+    "lo": 0.8674148851704658,
+    "hi": 0.9138722261326641,
+    "se": 0.011822056011043124,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.5069649958610536,
+    "lo": 3.396800265844507,
+    "hi": 3.606783981482839,
+    "se": 0.05296763851533124,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.345143178483846,
+    "lo": 3.292092291595001,
+    "hi": 3.3857320122528516,
+    "se": 0.023958555671840805,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8711519861221313,
+    "lo": 3.808583032181598,
+    "hi": 3.9359509921998477,
+    "se": 0.032321930622196605,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.33226160377264025,
+    "lo": 0.3060263600766277,
+    "hi": 0.3626387932648261,
+    "se": 0.014249030400835831,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.017929553985595703,
+    "lo": -0.030224551266922063,
+    "hi": 0.08029683291912079,
+    "se": 0.027553219730883274
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.013247611522674561,
+    "lo": -0.07258584522420451,
+    "hi": 0.11384492617424412,
+    "se": 0.04660456551937453
+   },
+   "hnr": {
+    "est": 10.816979083505416,
+    "lo": 9.50306107012912,
+    "hi": 11.934330802408871,
+    "se": 0.6320551288710912,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.738232786238621,
+    "lo": -8.555866288370742,
+    "hi": -6.977108051793318,
+    "se": 0.4017817977272875,
+    "n": 100
+   }
+  },
+  "m20_v1_t1": {
+   "wer": {
+    "est": 23.391812865497077,
+    "lo": 10.799138755980863,
+    "hi": 36.842481203007516,
+    "se": 6.548361997648807,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.7895370039343834,
+    "lo": 0.7455229276799992,
+    "hi": 0.8254603810362764,
+    "se": 0.020144526701594806,
+    "n": 100
+   },
+   "utmos": {
+    "est": 1.530557255744934,
+    "lo": 1.4506085431341373,
+    "hi": 1.6167045608501953,
+    "se": 0.041996559733967286,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.1688037142265175,
+    "lo": 2.0878562896346122,
+    "hi": 2.2372324544340683,
+    "se": 0.03778463006811365,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.061112344264984,
+    "lo": 2.997049628646628,
+    "hi": 3.1208119889263246,
+    "se": 0.03148718943980725,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.20582960363477468,
+    "lo": 0.16551339792710199,
+    "hi": 0.24901051981577216,
+    "se": 0.021529006500869155,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.03620454430580139,
+    "lo": -0.09794373224959724,
+    "hi": 0.034933689378879244,
+    "se": 0.03412031034542502
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.005205776691436768,
+    "lo": -0.09610967889157208,
+    "hi": 0.12732170441746712,
+    "se": 0.0564586689374473
+   },
+   "hnr": {
+    "est": 3.679242534989575,
+    "lo": 2.9217796985040976,
+    "hi": 4.468002838018414,
+    "se": 0.39678421383493623,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.927472032931669,
+    "lo": -1.7490638932668519,
+    "hi": -0.09602572102642996,
+    "se": 0.41579729576621277,
+    "n": 100
+   }
+  },
+  "m20_v1_t0_norelax": {
+   "wer": {
+    "est": 4.678362573099415,
+    "lo": 0.572984269259341,
+    "hi": 10.762633811961162,
+    "se": 2.616553571130335,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8931753116846085,
+    "lo": 0.8691532781262008,
+    "hi": 0.9172501496220757,
+    "se": 0.012353483658813261,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.355858840942383,
+    "lo": 3.23914904573542,
+    "hi": 3.4598233361272737,
+    "se": 0.05577848199399159,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.3043613883005687,
+    "lo": 3.249657170313831,
+    "hi": 3.3514111346287008,
+    "se": 0.0256507364101061,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.842879536151886,
+    "lo": 3.7716255351307733,
+    "hi": 3.9112076202006567,
+    "se": 0.035813921813492466,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.3402180305123329,
+    "lo": 0.31226188491160767,
+    "hi": 0.37096451215440374,
+    "se": 0.014644871080354603,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.02124098539352417,
+    "lo": -0.02402254291410957,
+    "hi": 0.08452850891785184,
+    "se": 0.027060267701460756
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01776570439338684,
+    "lo": -0.06907969570530006,
+    "hi": 0.1167250746595008,
+    "se": 0.046068533995847864
+   },
+   "hnr": {
+    "est": 9.701683205561732,
+    "lo": 8.320266579085489,
+    "hi": 10.867218606812907,
+    "se": 0.6594598389922421,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.633098923727312,
+    "lo": -8.449309000767748,
+    "hi": -6.8695800867176295,
+    "se": 0.4015077109634408,
+    "n": 100
+   }
+  },
+  "m60_v1_t0": {
+   "wer": {
+    "est": 2.6315789473684212,
+    "lo": 0.0,
+    "hi": 5.777891156462584,
+    "se": 1.453703488385303,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9000821435451507,
+    "lo": 0.8697845697402954,
+    "hi": 0.9270147666345924,
+    "se": 0.014492793708429392,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6164292764663695,
+    "lo": 3.4938883597605614,
+    "hi": 3.7297494634723596,
+    "se": 0.05982274043212697,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2950542761047767,
+    "lo": 3.2339604875129404,
+    "hi": 3.345685211545559,
+    "se": 0.028180436616083823,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.797362158298492,
+    "lo": 3.6906233133803843,
+    "hi": 3.898142696027504,
+    "se": 0.05365215124039408,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4868705089390278,
+    "lo": 0.4530044379233701,
+    "hi": 0.522359869132498,
+    "se": 0.017496597877473045,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.029081350564956664,
+    "lo": -0.07368993759155273,
+    "hi": 0.022147043067846234,
+    "se": 0.023905128154341395
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.01703545093536377,
+    "lo": -0.10670755415477536,
+    "hi": 0.07874004227438355,
+    "se": 0.048315431922654986
+   },
+   "hnr": {
+    "est": 11.156694110532731,
+    "lo": 10.061028971511663,
+    "hi": 12.106300924297921,
+    "se": 0.5226149718981631,
+    "n": 100
+   },
+   "level_db": {
+    "est": -5.404554159758586,
+    "lo": -6.603010854100356,
+    "hi": -4.279514583957546,
+    "se": 0.5794883487308506,
+    "n": 100
+   }
+  },
+  "m60_v1_t1": {
+   "wer": {
+    "est": 4.385964912280702,
+    "lo": 0.6471969934231131,
+    "hi": 11.084428024083186,
+    "se": 2.7048995029949205,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9018260180950165,
+    "lo": 0.8716829897338735,
+    "hi": 0.9246707695407477,
+    "se": 0.013578118911620826,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.191633989810944,
+    "lo": 3.0675164440811913,
+    "hi": 3.304090644976644,
+    "se": 0.059303701150160676,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.0243581079842907,
+    "lo": 2.959848643747693,
+    "hi": 3.0870106255391403,
+    "se": 0.03251181476502545,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.679828372001648,
+    "lo": 3.5950341232286562,
+    "hi": 3.764188481458302,
+    "se": 0.04340969871438498,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4972009614109993,
+    "lo": 0.4577524040059834,
+    "hi": 0.5323089903303253,
+    "se": 0.018945548936158244,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.009024357795715332,
+    "lo": -0.04883543794645982,
+    "hi": 0.04405603397685985,
+    "se": 0.022968144346888885
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.0007313442230224609,
+    "lo": -0.08983826689196354,
+    "hi": 0.09767173035070299,
+    "se": 0.04844455045869316
+   },
+   "hnr": {
+    "est": 9.693721817239924,
+    "lo": 8.363547844888146,
+    "hi": 10.879449062225836,
+    "se": 0.650695952564336,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.5598920893310173,
+    "lo": 1.5862266223238564,
+    "hi": 3.4838794492999767,
+    "se": 0.4766556724503003,
+    "n": 100
+   }
+  },
+  "m60_v1_t0_norelax": {
+   "wer": {
+    "est": 3.216374269005848,
+    "lo": 0.0,
+    "hi": 8.41703553627401,
+    "se": 2.162832141224704,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9003547775745392,
+    "lo": 0.8698079610498328,
+    "hi": 0.9269311175940255,
+    "se": 0.014563417845357233,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.5509523153305054,
+    "lo": 3.4169106142293186,
+    "hi": 3.6698858914328807,
+    "se": 0.0645419919628732,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2770801273526313,
+    "lo": 3.2166927907471754,
+    "hi": 3.3291751559692506,
+    "se": 0.028483430852885183,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.80885379076004,
+    "lo": 3.704277112480073,
+    "hi": 3.9066253163236215,
+    "se": 0.05242549929862157,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.49508474066853525,
+    "lo": 0.46250382486955033,
+    "hi": 0.5292589614125423,
+    "se": 0.01678074995017739,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.030827641487121582,
+    "lo": -0.07888686647126963,
+    "hi": 0.02373048254421778,
+    "se": 0.0254766579144196
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.013584049940109253,
+    "lo": -0.10615594680938455,
+    "hi": 0.08307826790893284,
+    "se": 0.049336788736936206
+   },
+   "hnr": {
+    "est": 10.591832235558755,
+    "lo": 9.49576596395774,
+    "hi": 11.536959871439004,
+    "se": 0.5209178142995056,
+    "n": 100
+   },
+   "level_db": {
+    "est": -5.346531740480836,
+    "lo": -6.534000210301664,
+    "hi": -4.232308455517211,
+    "se": 0.5755018141451482,
+    "n": 100
+   }
+  },
+  "m100_v1_t0": {
+   "wer": {
+    "est": 2.6315789473684212,
+    "lo": 0.0,
+    "hi": 5.8962738378269,
+    "se": 1.5074108949391336,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9030576533079148,
+    "lo": 0.8734405475313014,
+    "hi": 0.9309011420936553,
+    "se": 0.014669828114885246,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6379604887962342,
+    "lo": 3.5030247426557017,
+    "hi": 3.751431004346031,
+    "se": 0.06287364281889309,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.294102427781547,
+    "lo": 3.241497302331258,
+    "hi": 3.3426565400725248,
+    "se": 0.025832958904269863,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.800885708332062,
+    "lo": 3.700667592010847,
+    "hi": 3.9038756426934436,
+    "se": 0.05218756004608344,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.48881493911147117,
+    "lo": 0.4530542869174801,
+    "hi": 0.5200425831514901,
+    "se": 0.01685519880178793,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.024404221773147584,
+    "lo": -0.06459356569685042,
+    "hi": 0.02627308245216097,
+    "se": 0.02290757086365387
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.006972469091415405,
+    "lo": -0.09674873322896335,
+    "hi": 0.09049552077018069,
+    "se": 0.04784707006432827
+   },
+   "hnr": {
+    "est": 11.338452289255398,
+    "lo": 10.355201326849285,
+    "hi": 12.166350519210777,
+    "se": 0.4645371667172348,
+    "n": 100
+   },
+   "level_db": {
+    "est": -6.468795576296451,
+    "lo": -7.61187975054261,
+    "hi": -5.354947859602494,
+    "se": 0.5633413075390548,
+    "n": 100
+   }
+  },
+  "m100_v1_t1": {
+   "wer": {
+    "est": 2.6315789473684212,
+    "lo": 0.0,
+    "hi": 7.570478087649391,
+    "se": 1.9430952179899195,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.90560118496418,
+    "lo": 0.873824577247103,
+    "hi": 0.9305990731389057,
+    "se": 0.014537211913125847,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.2936620259284974,
+    "lo": 3.185819872118659,
+    "hi": 3.3873127461689103,
+    "se": 0.05022701597467292,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.102890263163358,
+    "lo": 3.0533891309326124,
+    "hi": 3.152490940338776,
+    "se": 0.025159970320189844,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.711076819896698,
+    "lo": 3.617951123237293,
+    "hi": 3.800215862198451,
+    "se": 0.04651277196245076,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5035811534523964,
+    "lo": 0.463452283687309,
+    "hi": 0.5407072230738091,
+    "se": 0.01981739029931698,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.00838301181793213,
+    "lo": -0.05491230370326974,
+    "hi": 0.04202385587142963,
+    "se": 0.024111320246426336
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.008721966743469239,
+    "lo": -0.0671309755752898,
+    "hi": 0.09474960447303832,
+    "se": 0.04119335776929218
+   },
+   "hnr": {
+    "est": 10.32447145440352,
+    "lo": 9.145822378976304,
+    "hi": 11.403057225706952,
+    "se": 0.5842797468028861,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.972858957974219,
+    "lo": 2.0793979660582016,
+    "hi": 3.8704819715455994,
+    "se": 0.4521178343423223,
+    "n": 100
+   }
+  },
+  "m100_v1_t0_norelax": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 5.34661614309579,
+    "se": 1.4037569933221967,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9021950501203537,
+    "lo": 0.8721656130580787,
+    "hi": 0.9301083763207901,
+    "se": 0.014747034801359804,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6164375567436218,
+    "lo": 3.481496928831966,
+    "hi": 3.736921447344778,
+    "se": 0.06506162590408947,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.28999709027691,
+    "lo": 3.238960457329452,
+    "hi": 3.3348692491858354,
+    "se": 0.024494906434342573,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.810335171222687,
+    "lo": 3.707753209370656,
+    "hi": 3.911238349904032,
+    "se": 0.05213619784670799,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4967720413208008,
+    "lo": 0.46207120575121646,
+    "hi": 0.527693803597278,
+    "se": 0.01649485146313678,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.024348970651626587,
+    "lo": -0.06767795902987321,
+    "hi": 0.02816284008972022,
+    "se": 0.02410150251382514
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.007700594663619995,
+    "lo": -0.09804478031603289,
+    "hi": 0.08919548203570679,
+    "se": 0.04800816359315172
+   },
+   "hnr": {
+    "est": 10.855117425245519,
+    "lo": 9.899748977155348,
+    "hi": 11.664763156895054,
+    "se": 0.4526872350617635,
+    "n": 100
+   },
+   "level_db": {
+    "est": -6.3833810992893625,
+    "lo": -7.515472190028824,
+    "hi": -5.273942726789667,
+    "se": 0.5591980214880216,
+    "n": 100
+   }
+  },
+  "m150_v1_t0": {
+   "wer": {
+    "est": 2.3391812865497075,
+    "lo": 0.0,
+    "hi": 5.829596412556054,
+    "se": 1.5651569279051416,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9082290768623352,
+    "lo": 0.8772980084644335,
+    "hi": 0.9354966977191344,
+    "se": 0.01498746096904791,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.791986267566681,
+    "lo": 3.6579656300182433,
+    "hi": 3.903782958634394,
+    "se": 0.06334516062456495,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.322018764348662,
+    "lo": 3.2581135219165733,
+    "hi": 3.374664741953916,
+    "se": 0.029663897984359037,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.820253071784973,
+    "lo": 3.7060166862222235,
+    "hi": 3.9241510005201334,
+    "se": 0.0559043228622324,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4949507889151573,
+    "lo": 0.45874768067856125,
+    "hi": 0.5263803880405946,
+    "se": 0.016867219569666383,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.010298266410827636,
+    "lo": -0.061303402377499476,
+    "hi": 0.046241876925406995,
+    "se": 0.027020168914641225
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.001581287384033203,
+    "lo": -0.08263242151588202,
+    "hi": 0.10138260060548777,
+    "se": 0.0468671030046495
+   },
+   "hnr": {
+    "est": 11.98168869192262,
+    "lo": 11.091763642180698,
+    "hi": 12.73203271792717,
+    "se": 0.420269373176234,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.02326467030751,
+    "lo": -8.206755386310725,
+    "hi": -5.895915156750458,
+    "se": 0.5825947747652436,
+    "n": 100
+   }
+  },
+  "m150_v1_t1": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 4.8110425050995085,
+    "se": 1.217085919334191,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.90738236784935,
+    "lo": 0.8743891504943332,
+    "hi": 0.9325691401846427,
+    "se": 0.014887746826526554,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.4943660211563112,
+    "lo": 3.373627496910958,
+    "hi": 3.591631724716543,
+    "se": 0.05534444168866916,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.1517976729898023,
+    "lo": 3.0978760027377934,
+    "hi": 3.206187341145759,
+    "se": 0.02716910180305202,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.721349263191223,
+    "lo": 3.622995177866509,
+    "hi": 3.816353003918142,
+    "se": 0.04958944626761126,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5095559665560723,
+    "lo": 0.46817047075270307,
+    "hi": 0.5470497646284659,
+    "se": 0.01993277030446688,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.0020317888259887697,
+    "lo": -0.04013006827144912,
+    "hi": 0.04600197532110742,
+    "se": 0.021360151747338827
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.015947636365890503,
+    "lo": -0.05600603178143501,
+    "hi": 0.10037936670786658,
+    "se": 0.04020229023287103
+   },
+   "hnr": {
+    "est": 11.063362055619281,
+    "lo": 9.942876423068014,
+    "hi": 12.02621383554358,
+    "se": 0.5406716521174167,
+    "n": 100
+   },
+   "level_db": {
+    "est": 3.164697908917241,
+    "lo": 2.267050332059264,
+    "hi": 4.045014665029275,
+    "se": 0.4474933782119984,
+    "n": 100
+   }
+  },
+  "m150_v1_t0_norelax": {
+   "wer": {
+    "est": 1.4619883040935673,
+    "lo": 0.0,
+    "hi": 3.955017569243486,
+    "se": 1.081647344088651,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9089158719778061,
+    "lo": 0.8780150977596443,
+    "hi": 0.9359195428303946,
+    "se": 0.014852660088223339,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.79120197057724,
+    "lo": 3.6448523436283295,
+    "hi": 3.9137710604907294,
+    "se": 0.06854325181522943,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.323679991012566,
+    "lo": 3.2646563705715197,
+    "hi": 3.3730258344698445,
+    "se": 0.02750619160017659,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8364966988563536,
+    "lo": 3.7268520786719685,
+    "hi": 3.936730040784799,
+    "se": 0.05381058021029109,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.501428239941597,
+    "lo": 0.46411796978881475,
+    "hi": 0.5338480177472645,
+    "se": 0.017393715815253653,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.009569592475891113,
+    "lo": -0.06324487648628375,
+    "hi": 0.05071305022686875,
+    "se": 0.028481198494706397
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.0010403048992156981,
+    "lo": -0.08706136839836835,
+    "hi": 0.10144868127788809,
+    "se": 0.047984375075507554
+   },
+   "hnr": {
+    "est": 11.516190882256506,
+    "lo": 10.622227011433734,
+    "hi": 12.280450816321812,
+    "se": 0.4218073637007401,
+    "n": 100
+   },
+   "level_db": {
+    "est": -6.940371353308581,
+    "lo": -8.112659044788709,
+    "hi": -5.8199133886309244,
+    "se": 0.57868660207156,
+    "n": 100
+   }
+  },
+  "m200_v1_t0": {
+   "wer": {
+    "est": 1.4619883040935673,
+    "lo": 0.0,
+    "hi": 3.988603988603989,
+    "se": 1.077965831055252,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9094343733787537,
+    "lo": 0.87910004758879,
+    "hi": 0.9359384658613374,
+    "se": 0.014537555027932834,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.8870148634910584,
+    "lo": 3.7603010340180365,
+    "hi": 3.9971595462948404,
+    "se": 0.06078487238099683,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.3267173803729286,
+    "lo": 3.27367413371947,
+    "hi": 3.3755193966483175,
+    "se": 0.025685430167774408,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8299257588386535,
+    "lo": 3.727040665618443,
+    "hi": 3.926571828460899,
+    "se": 0.0510881588638271,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.48785077288746836,
+    "lo": 0.4526767680436583,
+    "hi": 0.5181156184051582,
+    "se": 0.01638365247835191,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.003332536220550537,
+    "lo": -0.04666322399254726,
+    "hi": 0.04943484660238026,
+    "se": 0.0240768277739904
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01942267894744873,
+    "lo": -0.06101622286005917,
+    "hi": 0.11801411271905121,
+    "se": 0.045096050774977615
+   },
+   "hnr": {
+    "est": 12.315859857069231,
+    "lo": 11.395969449291245,
+    "hi": 13.084941376665295,
+    "se": 0.4303465435084598,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.241089816819414,
+    "lo": -8.380547079255058,
+    "hi": -6.176740601269853,
+    "se": 0.5542006732809996,
+    "n": 100
+   }
+  },
+  "m200_v1_t1": {
+   "wer": {
+    "est": 1.7543859649122806,
+    "lo": 0.0,
+    "hi": 5.761316872427984,
+    "se": 1.5839917124726708,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9084237331151962,
+    "lo": 0.8741408378104406,
+    "hi": 0.9330328706385992,
+    "se": 0.014945126122886019,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6308405208587646,
+    "lo": 3.519388578907167,
+    "hi": 3.7304692726363444,
+    "se": 0.05401030101536602,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.171696563711515,
+    "lo": 3.1175551623183497,
+    "hi": 3.2292011386269697,
+    "se": 0.02817417942490314,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.745059449672699,
+    "lo": 3.6532781241660266,
+    "hi": 3.837572915416892,
+    "se": 0.04729644519650401,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5069421550631523,
+    "lo": 0.46474408421263197,
+    "hi": 0.5446126073778124,
+    "se": 0.020092469316677432,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.004341490268707275,
+    "lo": -0.03712090890810423,
+    "hi": 0.0513084887464841,
+    "se": 0.022249474953406168
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.019167156219482423,
+    "lo": -0.06276331046330078,
+    "hi": 0.10961847453422488,
+    "se": 0.04376955104335629
+   },
+   "hnr": {
+    "est": 11.581590632486146,
+    "lo": 10.530263195581531,
+    "hi": 12.498099252868315,
+    "se": 0.5064106410342867,
+    "n": 100
+   },
+   "level_db": {
+    "est": 3.4564947815013314,
+    "lo": 2.575929056274276,
+    "hi": 4.3070793771671445,
+    "se": 0.4342118738683014,
+    "n": 100
+   }
+  },
+  "m200_v1_t0_norelax": {
+   "wer": {
+    "est": 1.7543859649122806,
+    "lo": 0.0,
+    "hi": 5.128676470588229,
+    "se": 1.3971114941470835,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9093069905042648,
+    "lo": 0.8780909288103711,
+    "hi": 0.9364603793063889,
+    "se": 0.014900720534449645,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.888144836425781,
+    "lo": 3.748096354690691,
+    "hi": 4.004341710215867,
+    "se": 0.06576514111577346,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.334020469105409,
+    "lo": 3.279320925208012,
+    "hi": 3.3816352955428246,
+    "se": 0.02577653162117997,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8502698969841003,
+    "lo": 3.75396702536794,
+    "hi": 3.9410776148701823,
+    "se": 0.04770188631032694,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4953924998641014,
+    "lo": 0.4598825702623685,
+    "hi": 0.5255366770319074,
+    "se": 0.01631999432992579,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.0034431540966033936,
+    "lo": -0.04881158098880096,
+    "hi": 0.05037926579776562,
+    "se": 0.0250887836117438
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01782000422477722,
+    "lo": -0.06536985004513428,
+    "hi": 0.11774261609340707,
+    "se": 0.04616558596257823
+   },
+   "hnr": {
+    "est": 11.845138842988822,
+    "lo": 10.92703014500493,
+    "hi": 12.612360704086942,
+    "se": 0.4288113837661505,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.154033439406159,
+    "lo": -8.294583483672401,
+    "hi": -6.093121622823219,
+    "se": 0.5527858227159641,
+    "n": 100
+   }
+  },
+  "p60_pl_t0": {
+   "wer": {
+    "est": 5.2631578947368425,
+    "lo": 0.5361930294906166,
+    "hi": 13.068580076465585,
+    "se": 3.2836673496037716,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.852041836977005,
+    "lo": 0.8194842520730102,
+    "hi": 0.8791984596532713,
+    "se": 0.015255947879678362,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.5207620239257813,
+    "lo": 3.382867770421284,
+    "hi": 3.6160759190500897,
+    "se": 0.058908420182732804,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.193215293315327,
+    "lo": 3.114323143748955,
+    "hi": 3.2544092630666355,
+    "se": 0.03559019663942073,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.7297613835334777,
+    "lo": 3.630496709909755,
+    "hi": 3.8246344422726404,
+    "se": 0.04928588034948748,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.37978692173957823,
+    "lo": 0.34392951146306266,
+    "hi": 0.4190422731673433,
+    "se": 0.019261048485059305,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.021086812019348145,
+    "lo": -0.08021212055214814,
+    "hi": 0.05025678556412456,
+    "se": 0.03275681138493742
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.013880854845046997,
+    "lo": -0.09753858347733815,
+    "hi": 0.092459753593025,
+    "se": 0.048378065213166094
+   },
+   "hnr": {
+    "est": 9.917948637810865,
+    "lo": 8.627641785502757,
+    "hi": 11.128317668464867,
+    "se": 0.6400240780176583,
+    "n": 100
+   },
+   "level_db": {
+    "est": -2.464309539296869,
+    "lo": -3.5102484927367668,
+    "hi": -1.5314303675987717,
+    "se": 0.5067705935166076,
+    "n": 100
+   }
+  },
+  "p60_pl_t1": {
+   "wer": {
+    "est": 4.385964912280702,
+    "lo": 0.4132231404958678,
+    "hi": 10.198331689729464,
+    "se": 2.4744830269885996,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8367633688449859,
+    "lo": 0.8013022839835986,
+    "hi": 0.8672955828197301,
+    "se": 0.016801358162959308,
+    "n": 100
+   },
+   "utmos": {
+    "est": 2.4853167188167573,
+    "lo": 2.373209361102685,
+    "hi": 2.5977134718678485,
+    "se": 0.05703559538741323,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.55754309299461,
+    "lo": 2.4566802705534054,
+    "hi": 2.656595034928608,
+    "se": 0.050506197628572364,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.308763773441315,
+    "lo": 3.2291553418083887,
+    "hi": 3.3955191417918145,
+    "se": 0.042155280156686,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.35193151839077474,
+    "lo": 0.3064943341487783,
+    "hi": 0.3936659580695146,
+    "se": 0.022196820816212128,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.004738211631774902,
+    "lo": -0.053174302260272935,
+    "hi": 0.0749447920229486,
+    "se": 0.033088619657095156
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.014474128484725951,
+    "lo": -0.06285229015942903,
+    "hi": 0.11287541929846522,
+    "se": 0.04476712483010225
+   },
+   "hnr": {
+    "est": 4.983736371477929,
+    "lo": 4.165022265095517,
+    "hi": 5.768573846832695,
+    "se": 0.4092150596640991,
+    "n": 100
+   },
+   "level_db": {
+    "est": 3.232827173845247,
+    "lo": 2.30881130500852,
+    "hi": 4.063644761546431,
+    "se": 0.44184790940217367,
+    "n": 100
+   }
+  },
+  "m60_pl_t0": {
+   "wer": {
+    "est": 2.9239766081871346,
+    "lo": 0.0,
+    "hi": 7.589285714285714,
+    "se": 1.9763879447269639,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9055475276708603,
+    "lo": 0.868768844306469,
+    "hi": 0.9330158241476746,
+    "se": 0.01641862208514889,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.607257342338562,
+    "lo": 3.4830078824331947,
+    "hi": 3.737288021319915,
+    "se": 0.06490385964902355,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.309079949120374,
+    "lo": 3.251376137824704,
+    "hi": 3.357732763126406,
+    "se": 0.027019753885763637,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.814170827865601,
+    "lo": 3.7188578084741994,
+    "hi": 3.9112148057265452,
+    "se": 0.04898934140807047,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.46206396982073783,
+    "lo": 0.42747576513144,
+    "hi": 0.49657723954913224,
+    "se": 0.017566130148054204,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.0490093731880188,
+    "lo": 0.0052572892994439905,
+    "hi": 0.10112528671478403,
+    "se": 0.023703810573910515
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.060320649147033695,
+    "lo": -0.02320916864535083,
+    "hi": 0.15098139859143303,
+    "se": 0.04485502880132852
+   },
+   "hnr": {
+    "est": 10.460368101710207,
+    "lo": 9.408125573876282,
+    "hi": 11.433738645398977,
+    "se": 0.5201555030276985,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.445447624398492,
+    "lo": -8.312414555439668,
+    "hi": -6.587719654700488,
+    "se": 0.43187761815931225,
+    "n": 100
+   }
+  },
+  "m60_pl_t1": {
+   "wer": {
+    "est": 3.508771929824561,
+    "lo": 0.6368418930903814,
+    "hi": 7.657657657657658,
+    "se": 1.775279026978519,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9040122705698014,
+    "lo": 0.866974088873837,
+    "hi": 0.9304054673043975,
+    "se": 0.016319654414961998,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.250522139072418,
+    "lo": 3.1573613551372417,
+    "hi": 3.343249013542033,
+    "se": 0.046486344580723905,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.0714205200209057,
+    "lo": 3.009299222265311,
+    "hi": 3.1267880826191,
+    "se": 0.02972142598999247,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.6808322739601134,
+    "lo": 3.599096446201361,
+    "hi": 3.7666011762976463,
+    "se": 0.04273588819041647,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4619542898237705,
+    "lo": 0.415525071788167,
+    "hi": 0.5047513919160204,
+    "se": 0.02265847062870598,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.06418428659439086,
+    "lo": 0.025641738064587118,
+    "hi": 0.1168886770719084,
+    "se": 0.02264899410987654
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.08867690443992615,
+    "lo": 0.018510604556649924,
+    "hi": 0.16881302772779702,
+    "se": 0.03896930986145425
+   },
+   "hnr": {
+    "est": 9.648703312442956,
+    "lo": 8.382418395710012,
+    "hi": 10.834293005432443,
+    "se": 0.6380262837595806,
+    "n": 100
+   },
+   "level_db": {
+    "est": 1.7234220178517936,
+    "lo": 0.9214364404330561,
+    "hi": 2.495903299129613,
+    "se": 0.3933771310485088,
+    "n": 100
+   }
+  },
+  "m200_pl_t0": {
+   "wer": {
+    "est": 1.4619883040935673,
+    "lo": 0.0,
+    "hi": 5.460750853242321,
+    "se": 1.5776022008348312,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.900553092956543,
+    "lo": 0.8597529137408666,
+    "hi": 0.9294327067555636,
+    "se": 0.01774162959283286,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.782599911689758,
+    "lo": 3.6531141172950155,
+    "hi": 3.89541978688762,
+    "se": 0.06201265751051359,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.3389065651529046,
+    "lo": 3.2846404857744864,
+    "hi": 3.3803228704538726,
+    "se": 0.02419233795349387,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8548285794258117,
+    "lo": 3.7678296319295104,
+    "hi": 3.935985793733394,
+    "se": 0.043366699108526516,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4299180582165718,
+    "lo": 0.39238138101728903,
+    "hi": 0.46526076561217256,
+    "se": 0.018590863044344094,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.06097142219543457,
+    "lo": 0.01685433434115516,
+    "hi": 0.11868494633298653,
+    "se": 0.02528596438101787
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.08224261879920959,
+    "lo": 0.002794690907001496,
+    "hi": 0.17660746451226933,
+    "se": 0.04429425328821103
+   },
+   "hnr": {
+    "est": 11.253013552181981,
+    "lo": 10.434939239657865,
+    "hi": 12.026385879136749,
+    "se": 0.40931101168559664,
+    "n": 100
+   },
+   "level_db": {
+    "est": -9.481170388553828,
+    "lo": -10.290412298418493,
+    "hi": -8.67746177825347,
+    "se": 0.40463396685790026,
+    "n": 100
+   }
+  },
+  "m200_pl_t1": {
+   "wer": {
+    "est": 1.7543859649122806,
+    "lo": 0.0,
+    "hi": 4.15898708254568,
+    "se": 1.107760644793177,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8969121718406677,
+    "lo": 0.8551382807571816,
+    "hi": 0.9275201467020961,
+    "se": 0.01853098716683385,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6913811635971068,
+    "lo": 3.570802449397419,
+    "hi": 3.7945122114506113,
+    "se": 0.05619647856912024,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.206741897596328,
+    "lo": 3.157604767428215,
+    "hi": 3.2531757419807996,
+    "se": 0.02392357212818065,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.750305109024048,
+    "lo": 3.6555189454392853,
+    "hi": 3.84313040326039,
+    "se": 0.047632047171492706,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4557328499853611,
+    "lo": 0.40569301563526683,
+    "hi": 0.5030517308782413,
+    "se": 0.024565415455197092,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.07117388010025025,
+    "lo": 0.030505639373549363,
+    "hi": 0.12558611743648843,
+    "se": 0.02370792231582224
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.09340734243392944,
+    "lo": 0.02024111579575761,
+    "hi": 0.18129169841875897,
+    "se": 0.0409655015661363
+   },
+   "hnr": {
+    "est": 11.599004716616895,
+    "lo": 10.519686688195314,
+    "hi": 12.595636580307602,
+    "se": 0.536267471052264,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.4828042126868786,
+    "lo": 1.7592452913940582,
+    "hi": 3.2051383061612846,
+    "se": 0.36389451416593577,
+    "n": 100
+   }
+  },
+  "m200_v1_t02": {
+   "wer": {
+    "est": 3.801169590643275,
+    "lo": 0.0,
+    "hi": 10.759645085094784,
+    "se": 2.8369408909836684,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9076970213651657,
+    "lo": 0.8753118053644828,
+    "hi": 0.9348289225591626,
+    "se": 0.015211347226888753,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.978325524330139,
+    "lo": 3.864185287867593,
+    "hi": 4.069141811658598,
+    "se": 0.051834601135936645,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.307730126059234,
+    "lo": 3.256488771229546,
+    "hi": 3.3533060172796634,
+    "se": 0.024569638521811193,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.816571867465973,
+    "lo": 3.718435823223401,
+    "hi": 3.9081963315850676,
+    "se": 0.0486325195719534,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5014598104357719,
+    "lo": 0.4628091884821585,
+    "hi": 0.5328888626197974,
+    "se": 0.01752152022912595,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.007705216407775879,
+    "lo": -0.05167075499947018,
+    "hi": 0.04332402209626393,
+    "se": 0.023495388995969937
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01769950270652771,
+    "lo": -0.05973352419939589,
+    "hi": 0.11492870049923654,
+    "se": 0.044573767775675344
+   },
+   "hnr": {
+    "est": 12.937988595139295,
+    "lo": 11.974453886637527,
+    "hi": 13.763009972719841,
+    "se": 0.45612905790549846,
+    "n": 100
+   },
+   "level_db": {
+    "est": -5.579914072301105,
+    "lo": -6.671750442842609,
+    "hi": -4.5688818724772045,
+    "se": 0.524669833876852,
+    "n": 100
+   }
+  },
+  "m200_v1_t04": {
+   "wer": {
+    "est": 2.3391812865497075,
+    "lo": 0.0,
+    "hi": 5.7310707110628005,
+    "se": 1.5290023208396566,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9089378482103347,
+    "lo": 0.8773989618201936,
+    "hi": 0.9359175808232191,
+    "se": 0.014916188362047302,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.9746154737472534,
+    "lo": 3.8811961869284737,
+    "hi": 4.054852803579094,
+    "se": 0.04412842210158862,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2930950972609856,
+    "lo": 3.2448885565902787,
+    "hi": 3.339329913956235,
+    "se": 0.02426741804793357,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8108667087554933,
+    "lo": 3.709497669705305,
+    "hi": 3.905620515936106,
+    "se": 0.049982783070701434,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5113260877132416,
+    "lo": 0.4723021814734051,
+    "hi": 0.5423829515919804,
+    "se": 0.017667618177450658,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.0034327220916748045,
+    "lo": -0.040888300371311956,
+    "hi": 0.045499143827446666,
+    "se": 0.021632774720145107
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.012610044479370117,
+    "lo": -0.06896941760534882,
+    "hi": 0.10631850309049089,
+    "se": 0.044504952020120433
+   },
+   "hnr": {
+    "est": 13.241099062826718,
+    "lo": 12.20714611475083,
+    "hi": 14.155857467571503,
+    "se": 0.49944769162134484,
+    "n": 100
+   },
+   "level_db": {
+    "est": -3.1912870609950788,
+    "lo": -4.1947725926592,
+    "hi": -2.2524600962045693,
+    "se": 0.48997736845146267,
+    "n": 100
+   }
+  },
+  "m200_v1_t06": {
+   "wer": {
+    "est": 1.7543859649122806,
+    "lo": 0.0,
+    "hi": 4.373177842565598,
+    "se": 1.1170575576983102,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9094280958175659,
+    "lo": 0.8769219548525261,
+    "hi": 0.9356078773764108,
+    "se": 0.014953630104945537,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.938090169429779,
+    "lo": 3.8272934635772424,
+    "hi": 4.033649045190596,
+    "se": 0.05241724781865372,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2651782455474123,
+    "lo": 3.219984927566323,
+    "hi": 3.3122486247715717,
+    "se": 0.023538826668925983,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.785720317363739,
+    "lo": 3.693802449557246,
+    "hi": 3.875877962314521,
+    "se": 0.04640218485136884,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5151481814682484,
+    "lo": 0.47430188102413107,
+    "hi": 0.5489786948973336,
+    "se": 0.018839960781778697,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.004982137680053711,
+    "lo": -0.0444637288310513,
+    "hi": 0.04551509301013806,
+    "se": 0.02288970466176184
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.0112395179271698,
+    "lo": -0.06978302609530233,
+    "hi": 0.1044469559138201,
+    "se": 0.04411374483566781
+   },
+   "hnr": {
+    "est": 13.03254942206162,
+    "lo": 11.995163949283631,
+    "hi": 13.973446035970959,
+    "se": 0.5102845510375235,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.830734016948338,
+    "lo": -1.769851679707772,
+    "hi": 0.06340636043032366,
+    "se": 0.4650712461306892,
+    "n": 100
+   }
+  },
+  "m200_v1_t08": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 5.2631578947368425,
+    "se": 1.381620636856264,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9103140968084336,
+    "lo": 0.877607998484091,
+    "hi": 0.9349555938847529,
+    "se": 0.014611112921788743,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.834758403301239,
+    "lo": 3.717637184764562,
+    "hi": 3.9349507690164356,
+    "se": 0.05533907065348387,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2263096117074612,
+    "lo": 3.1790430714732936,
+    "hi": 3.2780927908983757,
+    "se": 0.025374375454324825,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.7698704743385316,
+    "lo": 3.6789680889794103,
+    "hi": 3.8588525300022622,
+    "se": 0.04649417261041144,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.5125085140764714,
+    "lo": 0.47073662193389504,
+    "hi": 0.5497053410961066,
+    "se": 0.01992369549091859,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.002169985771179199,
+    "lo": -0.04023495039963103,
+    "hi": 0.042308612676227764,
+    "se": 0.020788870762003482
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.017481088638305664,
+    "lo": -0.06411158461365607,
+    "hi": 0.10631904399774048,
+    "se": 0.04338583233719753
+   },
+   "hnr": {
+    "est": 12.498182016895123,
+    "lo": 11.40600123627335,
+    "hi": 13.464082194484387,
+    "se": 0.5288375153391616,
+    "n": 100
+   },
+   "level_db": {
+    "est": 1.3905131380479543,
+    "lo": 0.4961763354158303,
+    "hi": 2.26343654263416,
+    "se": 0.44728887306284904,
+    "n": 100
+   }
+  },
+  "m200_v1_n1": {
+   "wer": {
+    "est": 2.9239766081871346,
+    "lo": 0.0,
+    "hi": 6.666666666666667,
+    "se": 1.7789549423380089,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8858605551719666,
+    "lo": 0.8524656779378995,
+    "hi": 0.917371259860454,
+    "se": 0.01658185754077191,
+    "n": 100
+   },
+   "utmos": {
+    "est": 2.38002601981163,
+    "lo": 2.206946434573398,
+    "hi": 2.538175734474034,
+    "se": 0.08388935452951715,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.8072707744929795,
+    "lo": 2.6877859518819407,
+    "hi": 2.9322860282990284,
+    "se": 0.061170968840100585,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.101155037879944,
+    "lo": 2.985012600024506,
+    "hi": 3.220808270884057,
+    "se": 0.05927579787617034,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.3335233964025974,
+    "lo": 0.2848212381842051,
+    "hi": 0.3764311545984225,
+    "se": 0.023324533893455093,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.012996104955673217,
+    "lo": -0.06908474985622998,
+    "hi": 0.04390601573884483,
+    "se": 0.027922060398761522
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.041525267362594605,
+    "lo": -0.053614223826190695,
+    "hi": 0.1398435147013515,
+    "se": 0.048697982999193354
+   },
+   "hnr": {
+    "est": 9.00384055597735,
+    "lo": 7.730123002106456,
+    "hi": 10.0653349056014,
+    "se": 0.6065660419000098,
+    "n": 100
+   },
+   "level_db": {
+    "est": 1.9487659493319112,
+    "lo": 1.1706238325216927,
+    "hi": 2.7519087330111627,
+    "se": 0.39229130282236785,
+    "n": 100
+   }
+  },
+  "m200_v1_n2": {
+   "wer": {
+    "est": 2.9239766081871346,
+    "lo": 0.0,
+    "hi": 7.142857142857143,
+    "se": 1.8589252066076694,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8994174873828888,
+    "lo": 0.8672452760394662,
+    "hi": 0.9291024372843547,
+    "se": 0.015685680032374732,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.574627366065979,
+    "lo": 3.4689268198764287,
+    "hi": 3.677942490159576,
+    "se": 0.05183489777652514,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2626602972088024,
+    "lo": 3.2109897687671816,
+    "hi": 3.310467131295102,
+    "se": 0.02476887698413164,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.7236013221740722,
+    "lo": 3.6401912861550696,
+    "hi": 3.8010515110111682,
+    "se": 0.040821561738546036,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.45368481770157815,
+    "lo": 0.420449408445537,
+    "hi": 0.4861452866330966,
+    "se": 0.01660646934716487,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.0038640034198760987,
+    "lo": -0.04427327213854325,
+    "hi": 0.05621796151002247,
+    "se": 0.02551146120190226
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.020081974267959594,
+    "lo": -0.0758019550836512,
+    "hi": 0.11977861846382375,
+    "se": 0.049823002966387586
+   },
+   "hnr": {
+    "est": 10.107434118087921,
+    "lo": 9.242577579517588,
+    "hi": 10.904526868388382,
+    "se": 0.42644083813092754,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.9298998085309433,
+    "lo": -2.8766423249684916,
+    "hi": -1.0091480947805527,
+    "se": 0.4685042961188465,
+    "n": 100
+   }
+  },
+  "m200_v1_n4": {
+   "wer": {
+    "est": 2.3391812865497075,
+    "lo": 0.0,
+    "hi": 5.605527197893543,
+    "se": 1.4705893831358003,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9029713088274002,
+    "lo": 0.8711233043801729,
+    "hi": 0.9316998379671166,
+    "se": 0.015576464730350688,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6868607997894287,
+    "lo": 3.562592460789122,
+    "hi": 3.7979436572395895,
+    "se": 0.05949057945647776,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.3054706130553724,
+    "lo": 3.257058051403961,
+    "hi": 3.3490922161632546,
+    "se": 0.02372945079592219,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.806417102813721,
+    "lo": 3.7197959793163644,
+    "hi": 3.8878605611461623,
+    "se": 0.04321174305014535,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4693654382228851,
+    "lo": 0.43540527305888016,
+    "hi": 0.5011769363054862,
+    "se": 0.016412642082353743,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.008396044969558716,
+    "lo": -0.05416173851466115,
+    "hi": 0.04689048697035032,
+    "se": 0.02513460156535885
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01557249903678894,
+    "lo": -0.07014521557837725,
+    "hi": 0.11673723232439331,
+    "se": 0.04728822574801701
+   },
+   "hnr": {
+    "est": 10.595914905094812,
+    "lo": 9.72562794599841,
+    "hi": 11.33673970046002,
+    "se": 0.40824228725774175,
+    "n": 100
+   },
+   "level_db": {
+    "est": -6.3161683124811425,
+    "lo": -7.322370396849342,
+    "hi": -5.3470633373006535,
+    "se": 0.49272427686689513,
+    "n": 100
+   }
+  },
+  "m200_v1_n8": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 5.371931663994079,
+    "se": 1.411150120971794,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9064171552658081,
+    "lo": 0.8754264927209474,
+    "hi": 0.9335410299167988,
+    "se": 0.014853448880682595,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.7699727964401246,
+    "lo": 3.645376438929572,
+    "hi": 3.8777084673264133,
+    "se": 0.05866131198878712,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.3202618585359627,
+    "lo": 3.266298439864123,
+    "hi": 3.3708899028263484,
+    "se": 0.026684985235559577,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.829199185371399,
+    "lo": 3.7299710626001525,
+    "hi": 3.9205749121877527,
+    "se": 0.04855829310681162,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.48035071298480037,
+    "lo": 0.44544835482130735,
+    "hi": 0.5102536418104997,
+    "se": 0.016420006990660686,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.005607424974441528,
+    "lo": -0.04968701459357304,
+    "hi": 0.04663616349591927,
+    "se": 0.024169637671626127
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.022395914793014525,
+    "lo": -0.05995210800199739,
+    "hi": 0.11947782944887876,
+    "se": 0.0455115778574896
+   },
+   "hnr": {
+    "est": 11.64177876561535,
+    "lo": 10.717774830708544,
+    "hi": 12.418294838283177,
+    "se": 0.42967309247412705,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.326584492745251,
+    "lo": -8.40694315630797,
+    "hi": -6.303186762769551,
+    "se": 0.5290444418218699,
+    "n": 100
+   }
+  },
+  "m200_v1_n32": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 5.371931663994079,
+    "se": 1.411150120971794,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9095335483551026,
+    "lo": 0.8779585236518558,
+    "hi": 0.9362327693865526,
+    "se": 0.01493475024356479,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.9263394141197203,
+    "lo": 3.8059445176254263,
+    "hi": 4.0325230909504075,
+    "se": 0.058489514869825524,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.326744165337049,
+    "lo": 3.277931513366691,
+    "hi": 3.373497587330136,
+    "se": 0.024234995410784627,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.8316734266281127,
+    "lo": 3.7280221747401545,
+    "hi": 3.931457609700602,
+    "se": 0.05167216302038137,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4926327268779278,
+    "lo": 0.4567258916628946,
+    "hi": 0.5227858472593847,
+    "se": 0.016493168897518652,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.004032217264175415,
+    "lo": -0.04722680115080499,
+    "hi": 0.048695232833807264,
+    "se": 0.023966476860328708
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01892185091972351,
+    "lo": -0.06205756567418575,
+    "hi": 0.1177907207432915,
+    "se": 0.04553020133519096
+   },
+   "hnr": {
+    "est": 12.661614890846723,
+    "lo": 11.724326805886479,
+    "hi": 13.444113647433516,
+    "se": 0.4375533098231089,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.051254149191338,
+    "lo": -8.220341726584092,
+    "hi": -5.965907306672757,
+    "se": 0.5648505216252258,
+    "n": 100
+   }
+  },
+  "m200_v1_nospk": {
+   "wer": {
+    "est": 1.4619883040935673,
+    "lo": 0.0,
+    "hi": 3.941048742546018,
+    "se": 1.0736140792313396,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9003232032060623,
+    "lo": 0.8705821021210727,
+    "hi": 0.9273918642250241,
+    "se": 0.014649565369636443,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.89730660200119,
+    "lo": 3.773441184893315,
+    "hi": 4.004596070503267,
+    "se": 0.05914553677791478,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.328766113871087,
+    "lo": 3.268613063131789,
+    "hi": 3.3813349807557245,
+    "se": 0.028780623023822696,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.835287892818451,
+    "lo": 3.7379706242094146,
+    "hi": 3.9312839746124206,
+    "se": 0.04945541078917858,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.44489820912480355,
+    "lo": 0.41202642457696786,
+    "hi": 0.4742236315184051,
+    "se": 0.015720217838477994,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": 0.007484577894210816,
+    "lo": -0.030305233091115952,
+    "hi": 0.057204705398333694,
+    "se": 0.021996633017444586
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.012626792192459107,
+    "lo": -0.07006162818935183,
+    "hi": 0.11217192318565739,
+    "se": 0.04571464530918027
+   },
+   "hnr": {
+    "est": 12.358600214301141,
+    "lo": 11.380615315795371,
+    "hi": 13.202080907570886,
+    "se": 0.46516235406071216,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.978805104017848,
+    "lo": -9.11203818129445,
+    "hi": -6.9585582270269635,
+    "se": 0.5396081993852024,
+    "n": 100
+   }
+  },
+  "p60_pl_mean2": {
+   "wer": {
+    "est": 4.093567251461988,
+    "lo": 0.3154326131381069,
+    "hi": 10.444657375145177,
+    "se": 2.5913871951773797,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8500450825691224,
+    "lo": 0.8178092613726345,
+    "hi": 0.8755986919074462,
+    "se": 0.014636602996050295,
+    "n": 100
+   },
+   "utmos": {
+    "est": 2.7522486639022827,
+    "lo": 2.659303154185173,
+    "hi": 2.8426048518872107,
+    "se": 0.04643937429911704,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.746877586847863,
+    "lo": 2.67277230475375,
+    "hi": 2.823651799956247,
+    "se": 0.03849563789489725,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.4865883088111875,
+    "lo": 3.3994139912114902,
+    "hi": 3.565291272361217,
+    "se": 0.04247725085240287,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.3728377661854029,
+    "lo": 0.3390168222725025,
+    "hi": 0.40958253375656944,
+    "se": 0.017986912455272577,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.002257089614868164,
+    "lo": -0.05530939316924881,
+    "hi": 0.06342855805233746,
+    "se": 0.031149748933306243
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.006601488590240479,
+    "lo": -0.06558429996547258,
+    "hi": 0.0900299476326576,
+    "se": 0.039658659971297555
+   },
+   "hnr": {
+    "est": 4.651384543891952,
+    "lo": 3.786249985832638,
+    "hi": 5.55322137728019,
+    "se": 0.4521408865662866,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.556339285292894,
+    "lo": 1.6409556550375055,
+    "hi": 3.3415315446663687,
+    "se": 0.42942082042514534,
+    "n": 100
+   }
+  },
+  "p60_pl_mean4": {
+   "wer": {
+    "est": 4.678362573099415,
+    "lo": 0.0,
+    "hi": 11.846965335830655,
+    "se": 3.0177085099428824,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8534346431493759,
+    "lo": 0.824151924558833,
+    "hi": 0.8791771391153336,
+    "se": 0.014094079395497682,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.021034755706787,
+    "lo": 2.9096743518485297,
+    "hi": 3.1274032953691173,
+    "se": 0.0550811491057944,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.9505384083921693,
+    "lo": 2.8752703099100927,
+    "hi": 3.0110881413770616,
+    "se": 0.0343768554297781,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.588801507949829,
+    "lo": 3.493989383226596,
+    "hi": 3.6748765963449053,
+    "se": 0.04596172201742295,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.36889833465218547,
+    "lo": 0.33238201190526234,
+    "hi": 0.404671780252306,
+    "se": 0.018266742497825575,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.020328874588012694,
+    "lo": -0.07995020865422228,
+    "hi": 0.053475035727024,
+    "se": 0.03418233510645764
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.011430456638336181,
+    "lo": -0.08931952202665634,
+    "hi": 0.09298013520162127,
+    "se": 0.045712872066600206
+   },
+   "hnr": {
+    "est": 5.154076344913484,
+    "lo": 4.11259341279959,
+    "hi": 6.238411557316925,
+    "se": 0.547552978713921,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.1901186488181796,
+    "lo": 1.3314100910492823,
+    "hi": 2.9021802444036213,
+    "se": 0.40062553106796495,
+    "n": 100
+   }
+  },
+  "p60_pl_mean8": {
+   "wer": {
+    "est": 4.093567251461988,
+    "lo": 0.3937007874015748,
+    "hi": 9.171899529042381,
+    "se": 2.272801839930037,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8550446712970734,
+    "lo": 0.8238256468437613,
+    "hi": 0.8820083328656311,
+    "se": 0.014773729803040423,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.1391494464874268,
+    "lo": 2.995344157039743,
+    "hi": 3.274053602877163,
+    "se": 0.07038916938943292,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.0627168595633676,
+    "lo": 2.9812198573885014,
+    "hi": 3.133749826999273,
+    "se": 0.039395956086178165,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.64696720123291,
+    "lo": 3.5606629395711993,
+    "hi": 3.7265784238486788,
+    "se": 0.04271031260516725,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.3786816401779652,
+    "lo": 0.3437006093672204,
+    "hi": 0.4141752877278806,
+    "se": 0.017873187878781262,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.017033102512359618,
+    "lo": -0.0794914693161044,
+    "hi": 0.056330409852727754,
+    "se": 0.034356481833333445
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": -0.012103590369224548,
+    "lo": -0.09496562975562281,
+    "hi": 0.09084927063043177,
+    "se": 0.04680208122539987
+   },
+   "hnr": {
+    "est": 6.01206590687929,
+    "lo": 4.7947242959829,
+    "hi": 7.14905602439048,
+    "se": 0.6038948607520851,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.1072006920562583,
+    "lo": 1.2854823455715045,
+    "hi": 2.7951017634500586,
+    "se": 0.3839807978038237,
+    "n": 100
+   }
+  },
+  "m200_v1_mean2": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 6.686954291135074,
+    "se": 1.8258631666685083,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9073296582698822,
+    "lo": 0.8772567305311522,
+    "hi": 0.9308892917766625,
+    "se": 0.013842416732810293,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.514035744667053,
+    "lo": 3.3909370726051935,
+    "hi": 3.6220144039739104,
+    "se": 0.058024731772392514,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.1950549258804113,
+    "lo": 3.136463204139354,
+    "hi": 3.2503313025790197,
+    "se": 0.028531510788293076,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.757015736103058,
+    "lo": 3.661041105148438,
+    "hi": 3.8426145711643303,
+    "se": 0.046413565113195596,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4789536589384079,
+    "lo": 0.445791767510753,
+    "hi": 0.5116884489025098,
+    "se": 0.01674944333957569,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.007853962182998657,
+    "lo": -0.051090081939818684,
+    "hi": 0.04607077375226516,
+    "se": 0.024349721050795633
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.01526476263999939,
+    "lo": -0.0662104918198152,
+    "hi": 0.09799431216627083,
+    "se": 0.04170403293845962
+   },
+   "hnr": {
+    "est": 9.883443147714159,
+    "lo": 9.002549085689756,
+    "hi": 10.67145047926267,
+    "se": 0.4307796953569525,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.6352366608614717,
+    "lo": 1.7348400484637867,
+    "hi": 3.484400610829969,
+    "se": 0.4415983686281222,
+    "n": 100
+   }
+  },
+  "m200_v1_mean4": {
+   "wer": {
+    "est": 2.6315789473684212,
+    "lo": 0.0,
+    "hi": 7.803694002890171,
+    "se": 2.0548036417050586,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.9012540888786316,
+    "lo": 0.8679921971362513,
+    "hi": 0.9285040228451901,
+    "se": 0.015527549559142675,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6234304690361023,
+    "lo": 3.5256312028328947,
+    "hi": 3.71454204783654,
+    "se": 0.04808490123821634,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2500163301411336,
+    "lo": 3.1964171108456942,
+    "hi": 3.301121893714678,
+    "se": 0.026026556858827533,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.7439303970336915,
+    "lo": 3.658553451932678,
+    "hi": 3.8192430845571326,
+    "se": 0.04107661086618041,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.4610953603684902,
+    "lo": 0.4293858331532768,
+    "hi": 0.49425160109643596,
+    "se": 0.0163659452054847,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.019554671049118042,
+    "lo": -0.057770416190496825,
+    "hi": 0.02611747307884961,
+    "se": 0.021002077372775662
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 1.8987655639648438e-05,
+    "lo": -0.08989833119946221,
+    "hi": 0.08670346979495307,
+    "se": 0.04534744407902515
+   },
+   "hnr": {
+    "est": 9.726011522696561,
+    "lo": 8.777871297546355,
+    "hi": 10.59528962030177,
+    "se": 0.47069983427153606,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.303857841182851,
+    "lo": 1.3934501646429371,
+    "hi": 3.177693209332259,
+    "se": 0.4498340442590262,
+    "n": 100
+   }
+  },
+  "m200_v1_mean8": {
+   "wer": {
+    "est": 2.046783625730994,
+    "lo": 0.0,
+    "hi": 5.85127160904255,
+    "se": 1.5926262397707882,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.8944045716524124,
+    "lo": 0.8635084288401736,
+    "hi": 0.921708949766625,
+    "se": 0.014920681622980827,
+    "n": 100
+   },
+   "utmos": {
+    "est": 3.6281414556503297,
+    "lo": 3.548304895022008,
+    "hi": 3.7087599190381857,
+    "se": 0.039925072136037604,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 3.2702562438366676,
+    "lo": 3.226074039871806,
+    "hi": 3.3138058096609546,
+    "se": 0.022290940471268686,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 3.726836724281311,
+    "lo": 3.642718990245283,
+    "hi": 3.80245212657998,
+    "se": 0.040830636481193394,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.45375687554478644,
+    "lo": 0.420124868693998,
+    "hi": 0.48572937010776723,
+    "se": 0.0165548838231997,
+    "n": 100
+   },
+   "nl_same": {
+    "n": 25,
+    "est": -0.01884147047996521,
+    "lo": -0.059297150312325894,
+    "hi": 0.03604390508142007,
+    "se": 0.024106134079024826
+   },
+   "nl_cross": {
+    "n": 25,
+    "est": 0.0014525389671325684,
+    "lo": -0.09363453459704206,
+    "hi": 0.09349722576237493,
+    "se": 0.0469021934995256
+   },
+   "hnr": {
+    "est": 9.634959723078541,
+    "lo": 8.739237615533524,
+    "hi": 10.46477361403376,
+    "se": 0.4489834322135846,
+    "n": 100
+   },
+   "level_db": {
+    "est": 2.1463608891378594,
+    "lo": 1.2389906319912505,
+    "hi": 3.014274452202872,
+    "se": 0.4448861923108255,
+    "n": 100
+   }
+  }
+ },
+ "differences": {
+  "temp.p60_v1": {
+   "wer": {
+    "est": 1.1695906432748537,
+    "lo": -4.225581502041565,
+    "hi": 7.507728316551843,
+    "se": 2.874576063692406,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.006922576427459717,
+    "lo": -0.01759942291103102,
+    "hi": 0.0361141599194948,
+    "se": 0.013566814028167343,
+    "n": 100
+   },
+   "utmos": {
+    "est": 1.0593164110183715,
+    "lo": 0.9512553962086292,
+    "hi": 1.172517149366533,
+    "se": 0.05672477324581319,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.6139604743720717,
+    "lo": 0.5270334170761214,
+    "hi": 0.7085898859837069,
+    "se": 0.045829290616991404,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.33462345600128174,
+    "lo": 0.24899822955243073,
+    "hi": 0.4225393658187113,
+    "se": 0.04360743184101274,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.02339708372950554,
+    "lo": -0.009221818759106099,
+    "hi": 0.05687064718610295,
+    "se": 0.0166416676608141,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.02813034415245056,
+    "lo": -0.06239266384612111,
+    "hi": 0.015547398552298496,
+    "se": 0.019853168966378645,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.026537933349609376,
+    "lo": -0.05840518032865865,
+    "hi": 0.008535629633947136,
+    "se": 0.016567526131244792,
+    "n": 25
+   },
+   "hnr": {
+    "est": 5.333639915834882,
+    "lo": 4.5885586399642255,
+    "hi": 5.987642780536988,
+    "se": 0.36151294216226887,
+    "n": 100
+   },
+   "level_db": {
+    "est": -5.390446018602696,
+    "lo": -5.907548617911241,
+    "hi": -4.8084962915249,
+    "se": 0.27908239265440155,
+    "n": 100
+   }
+  },
+  "temp.m20_v1": {
+   "wer": {
+    "est": -19.883040935672515,
+    "lo": -33.92889728884255,
+    "hi": -7.657542746828462,
+    "se": 6.592150834026984,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.10174772769212723,
+    "lo": 0.06388189796777395,
+    "hi": 0.14091658594847564,
+    "se": 0.01980588455603411,
+    "n": 100
+   },
+   "utmos": {
+    "est": 1.9764077401161193,
+    "lo": 1.8775950655498561,
+    "hi": 2.076504873596927,
+    "se": 0.04952437958688504,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 1.176339464257329,
+    "lo": 1.1050170393369225,
+    "hi": 1.2524949010615998,
+    "se": 0.03723732959523589,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.8100396418571472,
+    "lo": 0.7600295524316034,
+    "hi": 0.8642215336211821,
+    "se": 0.02594512917676529,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.12643200013786554,
+    "lo": 0.07727890630826505,
+    "hi": 0.1711753183056131,
+    "se": 0.023950681103459263,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.05413409829139709,
+    "lo": -0.013725924119353292,
+    "hi": 0.10855631587005429,
+    "se": 0.03232429778083632,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.008041834831237793,
+    "lo": -0.06549199728125876,
+    "hi": 0.08113366668423015,
+    "se": 0.036124577419940365,
+    "n": 25
+   },
+   "hnr": {
+    "est": 7.137736548515838,
+    "lo": 6.45455796358735,
+    "hi": 7.715984626414469,
+    "se": 0.3239066196633414,
+    "n": 100
+   },
+   "level_db": {
+    "est": -6.8107607533069565,
+    "lo": -7.2614120707245675,
+    "hi": -6.365979138617703,
+    "se": 0.22675627870528484,
+    "n": 100
+   }
+  },
+  "temp.m60_v1": {
+   "wer": {
+    "est": -1.7543859649122806,
+    "lo": -6.4198097179748554,
+    "hi": 0.9900990099009901,
+    "se": 1.9222340767738626,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0017438745498657227,
+    "lo": -0.01562507988787011,
+    "hi": 0.014272706573028638,
+    "se": 0.007618151830275509,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.42479528665542604,
+    "lo": 0.3010074476682935,
+    "hi": 0.5402327458268941,
+    "se": 0.05902747745259063,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.2706961681204848,
+    "lo": 0.2047208699506954,
+    "hi": 0.3336581661338913,
+    "se": 0.03230367118653995,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.11753378629684448,
+    "lo": 0.06536345737517008,
+    "hi": 0.17346970955321664,
+    "se": 0.02749521263148537,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.010330452471971513,
+    "lo": -0.03040690080969643,
+    "hi": 0.011956824745155036,
+    "se": 0.010767550016367488,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.020056992769241333,
+    "lo": -0.060756352779112364,
+    "hi": 0.016794867469714217,
+    "se": 0.019524216709240587,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.01776679515838623,
+    "lo": -0.05225699048103957,
+    "hi": 0.01177713455338225,
+    "se": 0.016348277143174036,
+    "n": 25
+   },
+   "hnr": {
+    "est": 1.4629722932928033,
+    "lo": 0.8975333651525689,
+    "hi": 2.120171399895055,
+    "se": 0.3154207438858291,
+    "n": 100
+   },
+   "level_db": {
+    "est": -7.964446249089605,
+    "lo": -8.408853210090783,
+    "hi": -7.474439985533454,
+    "se": 0.24042782957795658,
+    "n": 100
+   }
+  },
+  "temp.m100_v1": {
+   "wer": {
+    "est": 0.0,
+    "lo": -4.310429344151453,
+    "hi": 3.3243305632502276,
+    "se": 1.849390527571294,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0025435316562652586,
+    "lo": -0.013957351336997832,
+    "hi": 0.009541530885826833,
+    "se": 0.005987939637641114,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.3442984628677368,
+    "lo": 0.23350751463210945,
+    "hi": 0.44167255710329,
+    "se": 0.05295465058653145,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.19121216461818663,
+    "lo": 0.1472950869572852,
+    "hi": 0.2307856740562992,
+    "se": 0.020872037653988765,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.08980888843536378,
+    "lo": 0.04178810877480892,
+    "hi": 0.14445345092849476,
+    "se": 0.025807945088920297,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.014766214340925217,
+    "lo": -0.03626978061509357,
+    "hi": 0.007329952361120275,
+    "se": 0.011034813461182253,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.016021209955215453,
+    "lo": -0.050353981937680925,
+    "hi": 0.022032287452490074,
+    "se": 0.018335873526588043,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.015694435834884644,
+    "lo": -0.053254747126941324,
+    "hi": 0.02144439565816093,
+    "se": 0.018963464353973485,
+    "n": 25
+   },
+   "hnr": {
+    "est": 1.0139808348518817,
+    "lo": 0.4307491723814947,
+    "hi": 1.6334342955055345,
+    "se": 0.31285528578222077,
+    "n": 100
+   },
+   "level_db": {
+    "est": -9.441654534270672,
+    "lo": -9.97658088716367,
+    "hi": -8.920011927542784,
+    "se": 0.2668406536887043,
+    "n": 100
+   }
+  },
+  "temp.m150_v1": {
+   "wer": {
+    "est": 0.29239766081871343,
+    "lo": -2.341137123745819,
+    "hi": 2.9166942970822274,
+    "se": 1.2737478213823938,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.0008467090129852295,
+    "lo": -0.008710167961461202,
+    "hi": 0.010886106711058389,
+    "se": 0.004961301548694062,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.2976202464103699,
+    "lo": 0.21624417134770405,
+    "hi": 0.37415676014924626,
+    "se": 0.03998659293308818,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.17022109135885988,
+    "lo": 0.10785602410336083,
+    "hi": 0.22650404067446445,
+    "se": 0.029769395086033372,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.09890380859375,
+    "lo": 0.04359908509180642,
+    "hi": 0.1516159685719752,
+    "se": 0.026964255561789923,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.014605177640914917,
+    "lo": -0.04041331108259809,
+    "hi": 0.01153343787501884,
+    "se": 0.013201512742481297,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.012330055236816406,
+    "lo": -0.04937039334326982,
+    "hi": 0.024214848255117726,
+    "se": 0.018770402798829022,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0143663489818573,
+    "lo": -0.043492351156615074,
+    "hi": 0.016154452790816617,
+    "se": 0.014663022563282288,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.9183266363033405,
+    "lo": 0.3137125329277447,
+    "hi": 1.648785942687811,
+    "se": 0.34481955138440695,
+    "n": 100
+   },
+   "level_db": {
+    "est": -10.187962579224747,
+    "lo": -10.804389429970248,
+    "hi": -9.595841190588846,
+    "se": 0.3089867943270621,
+    "n": 100
+   }
+  },
+  "temp.m200_v1": {
+   "wer": {
+    "est": -0.29239766081871343,
+    "lo": -3.9627217294900223,
+    "hi": 3.020388448240794,
+    "se": 1.7198452188678583,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.001010640263557434,
+    "lo": -0.00917654873914316,
+    "hi": 0.012014075880112945,
+    "se": 0.005401518660760835,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.2561743426322937,
+    "lo": 0.15931726945008715,
+    "hi": 0.34585991953894235,
+    "se": 0.04719440837527203,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.15502081666141504,
+    "lo": 0.10295432859304243,
+    "hi": 0.20667097212000607,
+    "se": 0.026226725168196952,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.08486630916595458,
+    "lo": 0.03637956305528465,
+    "hi": 0.13184246469946465,
+    "se": 0.02420656364262955,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.019091382175683975,
+    "lo": -0.042969926564432194,
+    "hi": 0.004729038678158659,
+    "se": 0.012225503259723713,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.007674026489257813,
+    "lo": -0.04567639411856922,
+    "hi": 0.028145271266761546,
+    "se": 0.018727463002428366,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0002555227279663086,
+    "lo": -0.0236658068994681,
+    "hi": 0.03473755795704691,
+    "se": 0.014538244590250911,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.7342692245830911,
+    "lo": 0.20020597478290755,
+    "hi": 1.2850283037515355,
+    "se": 0.27954998207408777,
+    "n": 100
+   },
+   "level_db": {
+    "est": -10.69758459832075,
+    "lo": -11.387810597254457,
+    "hi": -10.075305109804663,
+    "se": 0.33656336854186175,
+    "n": 100
+   }
+  },
+  "temp.p60_pl": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": -3.225806451612903,
+    "hi": 7.44903392080002,
+    "se": 2.6813940415114788,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.015278468132019043,
+    "lo": -0.004905601310499633,
+    "hi": 0.040148784732298354,
+    "se": 0.011307094938512953,
+    "n": 100
+   },
+   "utmos": {
+    "est": 1.035445305109024,
+    "lo": 0.900091473801639,
+    "hi": 1.1566620871762623,
+    "se": 0.06516316574720403,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.6356722003207177,
+    "lo": 0.5284942874639748,
+    "hi": 0.7381794584212671,
+    "se": 0.05312049864162629,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.4209976100921631,
+    "lo": 0.34908877584067255,
+    "hi": 0.4894480421310282,
+    "se": 0.0359213289130543,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.02785540334880352,
+    "lo": -0.007318935245005549,
+    "hi": 0.0634391627967048,
+    "se": 0.0180441820329348,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.025825023651123047,
+    "lo": -0.05831138450238439,
+    "hi": 0.0025200469024253395,
+    "se": 0.015164315220071852,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.02835498332977295,
+    "lo": -0.0570930438414216,
+    "hi": 0.006253110512214543,
+    "se": 0.01631784379190818,
+    "n": 25
+   },
+   "hnr": {
+    "est": 4.9342122663329375,
+    "lo": 4.261256452416974,
+    "hi": 5.565314775913426,
+    "se": 0.33259506928661414,
+    "n": 100
+   },
+   "level_db": {
+    "est": -5.697136713142117,
+    "lo": -6.241162461142225,
+    "hi": -5.037158520619796,
+    "se": 0.30686294350237264,
+    "n": 100
+   }
+  },
+  "temp.m60_pl": {
+   "wer": {
+    "est": -0.5847953216374269,
+    "lo": -4.081893627016024,
+    "hi": 2.8755039057926153,
+    "se": 1.6928812267992828,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.00153525710105896,
+    "lo": -0.00979807911867912,
+    "hi": 0.01166464502064174,
+    "se": 0.005425215775881489,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.3567352032661438,
+    "lo": 0.2690539912135238,
+    "hi": 0.4469619929790496,
+    "se": 0.04561183386034098,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.23765942909946844,
+    "lo": 0.18126856211117415,
+    "hi": 0.292909547976259,
+    "se": 0.02838588768590776,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.13333855390548707,
+    "lo": 0.07749050818981112,
+    "hi": 0.19421953326463692,
+    "se": 0.02951829096099465,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.00010967999696731567,
+    "lo": -0.028434078248084093,
+    "hi": 0.02938449111136085,
+    "se": 0.014684302995232613,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.01517491340637207,
+    "lo": -0.044219456588715504,
+    "hi": 0.00996488646457069,
+    "se": 0.013473449665612272,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.028356255292892457,
+    "lo": -0.06020348685292097,
+    "hi": 0.00019051168646130239,
+    "se": 0.015245230436009385,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.8116647892672529,
+    "lo": 0.3524891120859136,
+    "hi": 1.3614805713180673,
+    "se": 0.2599892346432639,
+    "n": 100
+   },
+   "level_db": {
+    "est": -9.168869642250286,
+    "lo": -9.5632734046076,
+    "hi": -8.685315769269367,
+    "se": 0.22512404620343396,
+    "n": 100
+   }
+  },
+  "temp.m200_pl": {
+   "wer": {
+    "est": -0.29239766081871343,
+    "lo": -2.8639960063187697,
+    "hi": 1.9609450337512029,
+    "se": 1.2000284921490079,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.003640921115875244,
+    "lo": -0.00615722402860008,
+    "hi": 0.014440202619880436,
+    "se": 0.005207974065079764,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.09121874809265136,
+    "lo": -0.007162551641038676,
+    "hi": 0.1833054317538303,
+    "se": 0.047670480130045045,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.13216466755657807,
+    "lo": 0.08224270035725026,
+    "hi": 0.1789994490212108,
+    "se": 0.02442071573689516,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.10452347040176392,
+    "lo": 0.05393240955978514,
+    "hi": 0.1603946344197611,
+    "se": 0.026898092652136104,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.025814791768789293,
+    "lo": -0.05580694397726254,
+    "hi": 0.002929760026944492,
+    "se": 0.014942023142056409,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.010202457904815674,
+    "lo": -0.042277547679841515,
+    "hi": 0.017843885661719676,
+    "se": 0.015333644352828066,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.01116472363471985,
+    "lo": -0.034656362227771596,
+    "hi": 0.014165019490980207,
+    "se": 0.01241503341450301,
+    "n": 25
+   },
+   "hnr": {
+    "est": -0.3459911644349141,
+    "lo": -0.8135599292131407,
+    "hi": 0.19546303472610993,
+    "se": 0.26014619165828967,
+    "n": 100
+   },
+   "level_db": {
+    "est": -11.963974601240707,
+    "lo": -12.514418097115156,
+    "hi": -11.428013810422247,
+    "se": 0.2786819139013339,
+    "n": 100
+   }
+  },
+  "relax.p60_v1": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": -1.3333333333333335,
+    "hi": 5.486322303996106,
+    "se": 1.7474253983771748,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0017199134826660157,
+    "lo": -0.007578435858731857,
+    "hi": 0.0032458114624023394,
+    "se": 0.0027215436068017827,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.18478645324707033,
+    "lo": 0.14523568402794076,
+    "hi": 0.22086230319306055,
+    "se": 0.01893004644340785,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.0832413340104968,
+    "lo": 0.05698135803778447,
+    "hi": 0.11735728361534199,
+    "se": 0.01502498811502973,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.00268099308013916,
+    "lo": -0.020512061298865337,
+    "hi": 0.030871618557302596,
+    "se": 0.013124348017839061,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.009922192990779876,
+    "lo": -0.015835860412273754,
+    "hi": -0.0032127934861800374,
+    "se": 0.0032330902193336932,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.00467115044593811,
+    "lo": -0.01133784389963337,
+    "hi": 0.0037020184720555913,
+    "se": 0.0037968636135028732,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0008188349008560181,
+    "lo": -0.007683015053763109,
+    "hi": 0.006470083654970647,
+    "se": 0.0035901627863738116,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.9984419186961218,
+    "lo": 0.9198905331651963,
+    "hi": 1.0913379204444875,
+    "se": 0.042650910055639556,
+    "n": 100
+   },
+   "level_db": {
+    "est": 0.10874098744609824,
+    "lo": 0.05304173552194107,
+    "hi": 0.163767937529748,
+    "se": 0.02855317433861137,
+    "n": 100
+   }
+  },
+  "relax.m20_v1": {
+   "wer": {
+    "est": -1.1695906432748537,
+    "lo": -5.094038956064998,
+    "hi": 0.0,
+    "se": 1.4797109513190039,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0018905800580978393,
+    "lo": -0.008633555960317911,
+    "hi": 0.0031435262689158638,
+    "se": 0.0030073782391573474,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.15110615491867066,
+    "lo": 0.10753525878919597,
+    "hi": 0.19068212928126466,
+    "se": 0.021382769126905593,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.040781790183276705,
+    "lo": 0.018707925826375055,
+    "hi": 0.06281045473993961,
+    "se": 0.011187334268225624,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.02827244997024536,
+    "lo": -0.0007540722028344366,
+    "hi": 0.058482194517105617,
+    "se": 0.01509971938713271,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.007956426739692688,
+    "lo": -0.018523989261798962,
+    "hi": 0.001359382771123169,
+    "se": 0.005055673076347738,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.0033114314079284667,
+    "lo": -0.014605210771163304,
+    "hi": 0.004982406695683794,
+    "se": 0.004937748599186538,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0045180928707122805,
+    "lo": -0.012123993854969739,
+    "hi": 0.003506642505526529,
+    "se": 0.003998613306092515,
+    "n": 25
+   },
+   "hnr": {
+    "est": 1.1152958779436806,
+    "lo": 1.0058035501838951,
+    "hi": 1.2407041518646675,
+    "se": 0.059222401832590074,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.10513386251131297,
+    "lo": -0.13382963679784057,
+    "hi": -0.07559286469216368,
+    "se": 0.014675055733902811,
+    "n": 100
+   }
+  },
+  "relax.m60_v1": {
+   "wer": {
+    "est": -0.5847953216374269,
+    "lo": -3.1914893617021276,
+    "hi": 0.0,
+    "se": 0.9787275042430612,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.00027263402938842773,
+    "lo": -0.0022545128309911537,
+    "hi": 0.0020026973686939047,
+    "se": 0.0010675805211716966,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.06547696113586426,
+    "lo": 0.0344423897812851,
+    "hi": 0.09966927512468245,
+    "se": 0.016556837736921664,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.017974148752144162,
+    "lo": 0.00415426223046333,
+    "hi": 0.03222166631100478,
+    "se": 0.007051428096133388,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.011491632461547852,
+    "lo": -0.02524534296768997,
+    "hi": 0.0022963734014945837,
+    "se": 0.007037306740427065,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.008214231729507446,
+    "lo": -0.01379714859689856,
+    "hi": -0.002397207956720185,
+    "se": 0.0029308275528219397,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.001746290922164917,
+    "lo": -0.004972625390077249,
+    "hi": 0.007307305083731593,
+    "se": 0.0031382381162204064,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0034514009952545167,
+    "lo": -0.009211639781152048,
+    "hi": 0.0034596497938036886,
+    "se": 0.0032234005812140283,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.5648618749739759,
+    "lo": 0.5189807584592213,
+    "hi": 0.6151216668185003,
+    "se": 0.02445743002362619,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.058022419277749544,
+    "lo": -0.08222957424657659,
+    "hi": -0.034579200017595735,
+    "se": 0.012086462444287542,
+    "n": 100
+   }
+  },
+  "relax.m100_v1": {
+   "wer": {
+    "est": 0.5847953216374269,
+    "lo": 0.0,
+    "hi": 2.13913292589763,
+    "se": 0.6209678073728464,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.0008626031875610352,
+    "lo": -0.0013931865092390073,
+    "hi": 0.0033223267938677654,
+    "se": 0.0011895747633737512,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.021522932052612305,
+    "lo": 0.0009777930758692382,
+    "hi": 0.041535973497093676,
+    "se": 0.010301028904723132,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.004105337504637294,
+    "lo": -0.009748039957814744,
+    "hi": 0.019212326514990156,
+    "se": 0.007372515771916381,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.009449462890625,
+    "lo": -0.024844778886602952,
+    "hi": 0.0076782108030535885,
+    "se": 0.008145756772214678,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.007957102209329605,
+    "lo": -0.013975991388713872,
+    "hi": -0.003222595546927419,
+    "se": 0.002712553575922551,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -5.5251121520996096e-05,
+    "lo": -0.006973466756551161,
+    "hi": 0.00684913009405136,
+    "se": 0.0033824044966099262,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0007281255722045898,
+    "lo": -0.002430497962853004,
+    "hi": 0.004561305149672502,
+    "se": 0.001745936412781568,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.48333486400987874,
+    "lo": 0.42423758345864304,
+    "hi": 0.5430782171408238,
+    "se": 0.02952541063783965,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.08541447700708822,
+    "lo": -0.10705686900148605,
+    "hi": -0.06469427124255242,
+    "se": 0.010690719825218053,
+    "n": 100
+   }
+  },
+  "relax.m150_v1": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": 0.0,
+    "hi": 2.7399141953936446,
+    "se": 0.7884795677217262,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0006867951154708862,
+    "lo": -0.003069471606451019,
+    "hi": 0.001524943876452986,
+    "se": 0.0011604813178530927,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.000784296989440918,
+    "lo": -0.01928228152506233,
+    "hi": 0.023714881052096744,
+    "se": 0.011000439219748082,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.001661226663903177,
+    "lo": -0.013396402210704544,
+    "hi": 0.00898384254998886,
+    "se": 0.00568976528288037,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.016243627071380617,
+    "lo": -0.03244877868890762,
+    "hi": -0.0005757173371291566,
+    "se": 0.008002845610391012,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.006477451026439667,
+    "lo": -0.012154869950402838,
+    "hi": -0.0016112649492746184,
+    "se": 0.002670049524849416,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.0007286739349365235,
+    "lo": -0.005895574221556837,
+    "hi": 0.0033966536404390468,
+    "se": 0.0023794756891307787,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0005409824848175049,
+    "lo": -0.004347290689944668,
+    "hi": 0.005937652390352205,
+    "se": 0.002565748423475153,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.4654978096661155,
+    "lo": 0.41494787314491477,
+    "hi": 0.5176078541860135,
+    "se": 0.02610782735338267,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.08289331699893189,
+    "lo": -0.10491999413386383,
+    "hi": -0.06132757985168892,
+    "se": 0.011145510773386913,
+    "n": 100
+   }
+  },
+  "relax.m200_v1": {
+   "wer": {
+    "est": -0.29239766081871343,
+    "lo": -1.8958095866578684,
+    "hi": 0.0,
+    "se": 0.5625961724876068,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.00012738287448883057,
+    "lo": -0.0018749893325610998,
+    "hi": 0.00229599813408241,
+    "se": 0.0010520368117570612,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.0011299729347229003,
+    "lo": -0.02463019922375679,
+    "hi": 0.023216177424619996,
+    "se": 0.012258750779075464,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.007303088732479832,
+    "lo": -0.0177647472433324,
+    "hi": 0.0017406004402360914,
+    "se": 0.004984405951981495,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.020344138145446777,
+    "lo": -0.034854732348360215,
+    "hi": -0.005853028528953113,
+    "se": 0.0071782620044406175,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.007541726976633072,
+    "lo": -0.012198893594559125,
+    "hi": -0.002725508004253687,
+    "se": 0.0023970742523990577,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.00011061787605285644,
+    "lo": -0.004554229602217673,
+    "hi": 0.0055757303468205646,
+    "se": 0.002541566891381437,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0016026747226715087,
+    "lo": -0.003172935808848853,
+    "hi": 0.0068456977605819685,
+    "se": 0.0025471512359137643,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.4707210140804122,
+    "lo": 0.41478816957522846,
+    "hi": 0.532079399185445,
+    "se": 0.029531180693634577,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.08705637741325542,
+    "lo": -0.1050253230201739,
+    "hi": -0.06734825151260355,
+    "se": 0.009669841211695082,
+    "n": 100
+   }
+  },
+  "mean2.p60_pl": {
+   "wer": {
+    "est": -0.29239766081871343,
+    "lo": -5.370901248234531,
+    "hi": 4.7431768149297024,
+    "se": 2.445253855602669,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.013281713724136352,
+    "lo": -0.00811063623814671,
+    "hi": 0.03413773779402074,
+    "se": 0.010602695406806254,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.26693194508552553,
+    "lo": 0.1792709677955512,
+    "hi": 0.3541840928367206,
+    "se": 0.04469906606941674,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.18933449385325452,
+    "lo": 0.1011522114800286,
+    "hi": 0.2762396643519632,
+    "se": 0.043985608492310445,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.17782453536987305,
+    "lo": 0.11142944543885842,
+    "hi": 0.24167859874335415,
+    "se": 0.03297365976904199,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.020906247794628144,
+    "lo": -0.0011000016992585933,
+    "hi": 0.0430225590407405,
+    "se": 0.011183442000863025,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.006995301246643066,
+    "lo": -0.038000408961222726,
+    "hi": 0.028674920488681113,
+    "se": 0.01662886056099147,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.007872639894485474,
+    "lo": -0.030701693837543786,
+    "hi": 0.012887279802009825,
+    "se": 0.011011624006323068,
+    "n": 25
+   },
+   "hnr": {
+    "est": -0.3323518275859765,
+    "lo": -0.6177233953428953,
+    "hi": -0.002695662770830555,
+    "se": 0.15525179750308227,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.6764878885523546,
+    "lo": -0.9713382901892303,
+    "hi": -0.38194865439568304,
+    "se": 0.1489419679831487,
+    "n": 100
+   }
+  },
+  "mean4.p60_pl": {
+   "wer": {
+    "est": 0.29239766081871343,
+    "lo": -3.294696611970252,
+    "hi": 4.779448382938832,
+    "se": 1.9994864901447462,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.016671274304389954,
+    "lo": -0.006133359205370714,
+    "hi": 0.04486361081225476,
+    "se": 0.012865833359284585,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.53571803689003,
+    "lo": 0.4122458246547051,
+    "hi": 0.6639507275605734,
+    "se": 0.06395206368393971,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.3929953153975585,
+    "lo": 0.28877217239771474,
+    "hi": 0.49600506906330966,
+    "se": 0.05199773815341571,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.2800377345085144,
+    "lo": 0.20441127563779973,
+    "hi": 0.3458611616548147,
+    "se": 0.03576733707606807,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.01696681626141071,
+    "lo": -0.007500772453485718,
+    "hi": 0.03872979115141426,
+    "se": 0.011530965636616113,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.025067086219787597,
+    "lo": -0.05601539235976007,
+    "hi": 0.008573682038556924,
+    "se": 0.016102244889276852,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.025904585123062134,
+    "lo": -0.0496714591625191,
+    "hi": 0.004063342697918412,
+    "se": 0.013750203014913658,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.17033997343555657,
+    "lo": -0.25559568047876524,
+    "hi": 0.6579982323920727,
+    "se": 0.23183389213463543,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.0427085250270687,
+    "lo": -1.3820734363648135,
+    "hi": -0.694878101832819,
+    "se": 0.17242610785870457,
+    "n": 100
+   }
+  },
+  "mean8.p60_pl": {
+   "wer": {
+    "est": -0.29239766081871343,
+    "lo": -5.085105872185144,
+    "hi": 3.8461538461538463,
+    "se": 2.172477827237729,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.0182813024520874,
+    "lo": -0.004124040992923051,
+    "hi": 0.045120333028228383,
+    "se": 0.012582121707932643,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.6538327276706696,
+    "lo": 0.49916979094563246,
+    "hi": 0.7923181571722895,
+    "se": 0.0743779920375678,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.5051737665687578,
+    "lo": 0.38378638031870643,
+    "hi": 0.617652277000854,
+    "se": 0.05961970894941596,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.33820342779159546,
+    "lo": 0.2636457330464451,
+    "hi": 0.4161545659165349,
+    "se": 0.03916850294102402,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.026750121787190436,
+    "lo": -0.0015329068680745201,
+    "hi": 0.05514401945428441,
+    "se": 0.014301762119347035,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.02177131414413452,
+    "lo": -0.05236988719998364,
+    "hi": 0.016270357900195626,
+    "se": 0.017232970594680225,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0265777188539505,
+    "lo": -0.05656650639804346,
+    "hi": 0.006249744861441486,
+    "se": 0.01581685204466965,
+    "n": 25
+   },
+   "hnr": {
+    "est": 1.0283295354013582,
+    "lo": 0.4758829737058706,
+    "hi": 1.603584931785475,
+    "se": 0.28818243398356347,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.1256264817889907,
+    "lo": -1.49652043600307,
+    "hi": -0.7465758095969003,
+    "se": 0.18770949077887067,
+    "n": 100
+   }
+  },
+  "mean8_t0.p60_pl": {
+   "wer": {
+    "est": -1.1695906432748537,
+    "lo": -7.012328840393668,
+    "hi": 3.1936127744510974,
+    "se": 2.5171905474982914,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.003002834320068359,
+    "lo": -0.012413845174412994,
+    "hi": 0.01907036711007227,
+    "se": 0.007924505343286146,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.38161257743835447,
+    "lo": -0.4775210542338235,
+    "hi": -0.2897322783942443,
+    "se": 0.047596744225927946,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.13049843375195988,
+    "lo": -0.17188416553348662,
+    "hi": -0.08371774546291183,
+    "se": 0.0221041408772135,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.08279418230056762,
+    "lo": -0.15688802422039094,
+    "hi": -0.007671770598688579,
+    "se": 0.03858341168585018,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.001105281561613083,
+    "lo": -0.021759357732599197,
+    "hi": 0.017804331775363506,
+    "se": 0.009866351165952712,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.004053709506988526,
+    "lo": -0.026002184441313147,
+    "hi": 0.03966242928396571,
+    "se": 0.01714901912589546,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0017772644758224487,
+    "lo": -0.019078525537461564,
+    "hi": 0.022499694735292456,
+    "se": 0.0102120729025368,
+    "n": 25
+   },
+   "hnr": {
+    "est": -3.905882730931578,
+    "lo": -4.472704870739471,
+    "hi": -3.3047334483498485,
+    "se": 0.2971915710388363,
+    "n": 100
+   },
+   "level_db": {
+    "est": 4.571510231353126,
+    "lo": 4.122368946083298,
+    "hi": 4.961226039777297,
+    "se": 0.21262391933988745,
+    "n": 100
+   }
+  },
+  "mean2.m200_v1": {
+   "wer": {
+    "est": 0.29239766081871343,
+    "lo": -2.500174094707521,
+    "hi": 2.9304924903946903,
+    "se": 1.3516406872673579,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0010940748453140258,
+    "lo": -0.011232148953411361,
+    "hi": 0.009824199794003589,
+    "se": 0.005260923502883856,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.11680477619171142,
+    "lo": -0.21100560359167456,
+    "hi": -0.0328785247132006,
+    "se": 0.044405664829430896,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.02335836216889636,
+    "lo": -0.011481292150326852,
+    "hi": 0.058187376804895705,
+    "se": 0.017784405441552287,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.011956286430358887,
+    "lo": -0.029457386001985608,
+    "hi": 0.05641138763493862,
+    "se": 0.02177203622815127,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.027988496124744414,
+    "lo": -0.04517179238670571,
+    "hi": -0.010338557489782747,
+    "se": 0.008829920887536619,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.012195452451705932,
+    "lo": -0.035414634191471596,
+    "hi": 0.0081756635595645,
+    "se": 0.010981300268690595,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0039023935794830324,
+    "lo": -0.01871684859905924,
+    "hi": 0.008584649961328863,
+    "se": 0.006950368235467631,
+    "n": 25
+   },
+   "hnr": {
+    "est": -1.6981474847719897,
+    "lo": -2.082274113293546,
+    "hi": -1.334555929662187,
+    "se": 0.1904588411706312,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.82125812063986,
+    "lo": -1.0742992582156727,
+    "hi": -0.5697542848351024,
+    "se": 0.12599964915662523,
+    "n": 100
+   }
+  },
+  "mean4.m200_v1": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": -2.1448520990229514,
+    "hi": 5.042016806722689,
+    "se": 1.7678262944106191,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.007169644236564636,
+    "lo": -0.02149466409459901,
+    "hi": 0.005891064475035874,
+    "se": 0.006947132619326291,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.007410051822662353,
+    "lo": -0.08288687374346163,
+    "hi": 0.06644961558282374,
+    "se": 0.037188142008074895,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.07831976642961837,
+    "lo": 0.03476084332850279,
+    "hi": 0.11787860842015593,
+    "se": 0.02080904705041217,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.0011290526390075684,
+    "lo": -0.05268686628876378,
+    "hi": 0.055586477828404736,
+    "se": 0.027367475596989058,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.045846794694662095,
+    "lo": -0.06917810357927827,
+    "hi": -0.021758643571089663,
+    "se": 0.011989348908093084,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.023896161317825317,
+    "lo": -0.04639317874204029,
+    "hi": -0.005525682357753197,
+    "se": 0.010131436237403795,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.019148168563842775,
+    "lo": -0.03928029579312905,
+    "hi": -0.0015818470964829134,
+    "se": 0.009770680085432647,
+    "n": 25
+   },
+   "hnr": {
+    "est": -1.8555791097895797,
+    "lo": -2.215316306142638,
+    "hi": -1.4548358808112176,
+    "se": 0.19285167201890205,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.152636940318482,
+    "lo": -1.4474241389634357,
+    "hi": -0.8533364578496213,
+    "se": 0.15124140518222648,
+    "n": 100
+   }
+  },
+  "mean8.m200_v1": {
+   "wer": {
+    "est": 0.29239766081871343,
+    "lo": -2.487613798228773,
+    "hi": 3.8903087758922976,
+    "se": 1.5312868695843624,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.014019161462783813,
+    "lo": -0.029523454689860416,
+    "hi": 0.0008915889770563293,
+    "se": 0.007629908148501534,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.0026990652084350588,
+    "lo": -0.10762662201978705,
+    "hi": 0.10159218602374363,
+    "se": 0.053343659530154165,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.09855968012515394,
+    "lo": 0.05891560630772729,
+    "hi": 0.13951500859176788,
+    "se": 0.020076335034319895,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.018222725391387938,
+    "lo": -0.0752344580201889,
+    "hi": 0.049191921684477065,
+    "se": 0.030901061271519245,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.05318527951836586,
+    "lo": -0.07688325479908628,
+    "hi": -0.029109953592374633,
+    "se": 0.01211170540513591,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.023182960748672484,
+    "lo": -0.04748794920742512,
+    "hi": 0.0017080990530195603,
+    "se": 0.012255022344305554,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.017714617252349855,
+    "lo": -0.0400968759920862,
+    "hi": 0.00105489770709364,
+    "se": 0.010255021339033006,
+    "n": 25
+   },
+   "hnr": {
+    "est": -1.9466309094076062,
+    "lo": -2.294758909123121,
+    "hi": -1.5576622847086807,
+    "se": 0.186848728250529,
+    "n": 100
+   },
+   "level_db": {
+    "est": -1.3101338923634713,
+    "lo": -1.6255187779657825,
+    "hi": -1.0040521717080437,
+    "se": 0.15414433822800777,
+    "n": 100
+   }
+  },
+  "mean8_t0.m200_v1": {
+   "wer": {
+    "est": 0.5847953216374269,
+    "lo": -1.7482517482517483,
+    "hi": 2.8455646211266377,
+    "se": 1.1254457894697212,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.015029801726341248,
+    "lo": -0.02705219624087705,
+    "hi": -0.0035672620325668627,
+    "se": 0.006014315293069552,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.25887340784072876,
+    "lo": -0.36399042944621957,
+    "hi": -0.14703613668485072,
+    "se": 0.05508093996806914,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.056461136536261086,
+    "lo": -0.09404738480918358,
+    "hi": -0.020420921960493645,
+    "se": 0.018472389308055295,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.10308903455734253,
+    "lo": -0.15890176200857012,
+    "hi": -0.04695477291371983,
+    "se": 0.028448024804810956,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.03409389734268189,
+    "lo": -0.052581180816780614,
+    "hi": -0.013449911077506843,
+    "se": 0.009634212729001985,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.015508934259414672,
+    "lo": -0.0447307227622895,
+    "hi": 0.009585848192755993,
+    "se": 0.01409950213648783,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.01797013998031616,
+    "lo": -0.06376227643961709,
+    "hi": 0.008646295380524612,
+    "se": 0.018517360487437268,
+    "n": 25
+   },
+   "hnr": {
+    "est": -2.6809001339906966,
+    "lo": -3.28076122345981,
+    "hi": -2.131750317322679,
+    "se": 0.29501648708326283,
+    "n": 100
+   },
+   "level_db": {
+    "est": 9.387450705957278,
+    "lo": 8.844072134617758,
+    "hi": 10.024267544704031,
+    "se": 0.301254854363246,
+    "n": 100
+   }
+  },
+  "t02.m200_v1": {
+   "wer": {
+    "est": 2.3391812865497075,
+    "lo": 0.0,
+    "hi": 9.115300016293158,
+    "se": 2.639316689675028,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0017373520135879517,
+    "lo": -0.0070209290605871225,
+    "hi": 0.0031859903691374408,
+    "se": 0.0026068558749113477,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.0913106608390808,
+    "lo": 0.02478641785921589,
+    "hi": 0.16874812216489582,
+    "se": 0.03629300102766312,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.018987254313692595,
+    "lo": -0.04010426368614476,
+    "hi": 0.0006882209439758219,
+    "se": 0.010311007597117793,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.013353891372680664,
+    "lo": -0.03593079922775466,
+    "hi": 0.00918932984103609,
+    "se": 0.011265308287972805,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.013609037548303605,
+    "lo": 0.0016128104160400077,
+    "hi": 0.024444595900825827,
+    "se": 0.005758021982649151,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.0043726801872253414,
+    "lo": -0.01433958056072394,
+    "hi": 0.005771765104598467,
+    "se": 0.005157166143232295,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0017231762409210204,
+    "lo": -0.012996589236889624,
+    "hi": 0.007486505819992585,
+    "se": 0.00500073350851662,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.6221287380700568,
+    "lo": 0.404210004950508,
+    "hi": 0.8415962941662616,
+    "se": 0.11085995769787022,
+    "n": 100
+   },
+   "level_db": {
+    "est": 1.661175744518308,
+    "lo": 1.4245459364831365,
+    "hi": 1.8878879612344177,
+    "se": 0.11692439897395071,
+    "n": 100
+   }
+  },
+  "t04.m200_v1": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": -1.0909090909090908,
+    "hi": 3.0398617137288517,
+    "se": 1.0496459159930427,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0004965251684188842,
+    "lo": -0.00693548995928437,
+    "hi": 0.006318585950918868,
+    "se": 0.0033726601591307945,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.08760061025619507,
+    "lo": 0.00370693956874311,
+    "hi": 0.18342842849297925,
+    "se": 0.04578086077527642,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.03362228311194422,
+    "lo": -0.06452527870551407,
+    "hi": -0.0006167000270384384,
+    "se": 0.016241257485574916,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.0190590500831604,
+    "lo": -0.05267089478951114,
+    "hi": 0.007761242679713922,
+    "se": 0.0151668513761072,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.02347531482577324,
+    "lo": 0.007914080975752056,
+    "hi": 0.03833835863559745,
+    "se": 0.007735529258619683,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.00010018587112426757,
+    "lo": -0.019634420818638528,
+    "hi": 0.018629796761605474,
+    "se": 0.009682017460905138,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.006812634468078613,
+    "lo": -0.02042777669894231,
+    "hi": 0.003161223502776653,
+    "se": 0.005788967454614823,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.9252392057574838,
+    "lo": 0.580117298196005,
+    "hi": 1.275991223999797,
+    "se": 0.17798157607372678,
+    "n": 100
+   },
+   "level_db": {
+    "est": 4.049802755824335,
+    "lo": 3.69229356875017,
+    "hi": 4.417295722054757,
+    "se": 0.18252173843839686,
+    "n": 100
+   }
+  },
+  "t06.m200_v1": {
+   "wer": {
+    "est": 0.29239766081871343,
+    "lo": -1.7031975779694757,
+    "hi": 2.631868768838391,
+    "se": 1.0565425936769182,
+    "n": 50
+   },
+   "sim": {
+    "est": -6.27756118774414e-06,
+    "lo": -0.00886233362445858,
+    "hi": 0.008970737801947487,
+    "se": 0.004516514686295833,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.0510753059387207,
+    "lo": -0.031130152224778412,
+    "hi": 0.13969651916084783,
+    "se": 0.042758510419475586,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.06153913482551726,
+    "lo": -0.09546331596320486,
+    "hi": -0.029673226020689558,
+    "se": 0.016812907855077955,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.04420544147491455,
+    "lo": -0.08653581051312768,
+    "hi": -0.00026643558756099035,
+    "se": 0.022036592927349805,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.02729740858078003,
+    "lo": 0.00908160303373877,
+    "hi": 0.046698361109942195,
+    "se": 0.009528613735099443,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.001649601459503174,
+    "lo": -0.02974362609287103,
+    "hi": 0.024821676385593926,
+    "se": 0.01378691822146604,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.008183161020278931,
+    "lo": -0.02911077369004488,
+    "hi": 0.0053448701606077275,
+    "se": 0.008770232605333895,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.7166895649923787,
+    "lo": 0.2650819340019089,
+    "hi": 1.1479151394320384,
+    "se": 0.22819954125383465,
+    "n": 100
+   },
+   "level_db": {
+    "est": 6.410355799871077,
+    "lo": 5.960039443738904,
+    "hi": 6.880833894058891,
+    "se": 0.23284781114486458,
+    "n": 100
+   }
+  },
+  "t08.m200_v1": {
+   "wer": {
+    "est": 0.5847953216374269,
+    "lo": -2.222222222222222,
+    "hi": 4.095738163997548,
+    "se": 1.5881232594350498,
+    "n": 50
+   },
+   "sim": {
+    "est": 0.0008797234296798706,
+    "lo": -0.008035992986879691,
+    "hi": 0.009936784230057333,
+    "se": 0.0046124231215430465,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.05225646018981934,
+    "lo": -0.13357708955483927,
+    "hi": 0.04639644021992462,
+    "se": 0.045204336005667596,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.10040776866546798,
+    "lo": -0.1392804118651882,
+    "hi": -0.06311612031918304,
+    "se": 0.019434753679071767,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.06005528450012207,
+    "lo": -0.10591615086620819,
+    "hi": -0.012365071461094659,
+    "se": 0.023606104938383964,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.02465774118900299,
+    "lo": 0.003369778921162045,
+    "hi": 0.04636621373765011,
+    "se": 0.010938243771752652,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.001162550449371338,
+    "lo": -0.029548730369036397,
+    "hi": 0.03478137685410807,
+    "se": 0.01630378660450389,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0019415903091430664,
+    "lo": -0.02824514606208713,
+    "hi": 0.015483323085520946,
+    "se": 0.010926344398466268,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.18232215982588276,
+    "lo": -0.3624551282248576,
+    "hi": 0.6919383994525664,
+    "se": 0.27293521214116034,
+    "n": 100
+   },
+   "level_db": {
+    "est": 8.631602954867368,
+    "lo": 8.084996500338171,
+    "hi": 9.214537876017667,
+    "se": 0.29010046654478294,
+    "n": 100
+   }
+  },
+  "n1.m200_v1": {
+   "wer": {
+    "est": 1.461988304093567,
+    "lo": -1.8101604278074868,
+    "hi": 4.518185808560876,
+    "se": 1.6080656493856884,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.023573818206787108,
+    "lo": -0.042827114521033,
+    "hi": -0.009459360967511718,
+    "se": 0.00842640994306738,
+    "n": 100
+   },
+   "utmos": {
+    "est": -1.506988843679428,
+    "lo": -1.6947457494534026,
+    "hi": -1.286342461327712,
+    "se": 0.1037818041679928,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.5194466058799493,
+    "lo": -0.636250915804641,
+    "hi": -0.39945412635324723,
+    "se": 0.06022975607472413,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.7287707209587098,
+    "lo": -0.8734492750401083,
+    "hi": -0.5687223748459731,
+    "se": 0.07811483902581204,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.1543273764848709,
+    "lo": -0.19930024893508647,
+    "hi": -0.1146470183379495,
+    "se": 0.021649246635128447,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.00966356873512268,
+    "lo": -0.03432960222874369,
+    "hi": 0.01777840940057498,
+    "se": 0.012859818007308177,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.022102588415145875,
+    "lo": -0.037007693293548756,
+    "hi": 0.06978270219983874,
+    "se": 0.02617294841239995,
+    "n": 25
+   },
+   "hnr": {
+    "est": -3.3120193010918872,
+    "lo": -4.535991800072033,
+    "hi": -2.0509769258387323,
+    "se": 0.6360808916562763,
+    "n": 100
+   },
+   "level_db": {
+    "est": 9.189855766151325,
+    "lo": 8.619016116369933,
+    "hi": 9.807284496345611,
+    "se": 0.3045233167997346,
+    "n": 100
+   }
+  },
+  "n2.m200_v1": {
+   "wer": {
+    "est": 1.461988304093567,
+    "lo": -1.1235955056179776,
+    "hi": 5.572755417956657,
+    "se": 1.7399814647109755,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.010016885995864868,
+    "lo": -0.01874601202584865,
+    "hi": -0.001564902999175705,
+    "se": 0.004336235254882218,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.3123874974250793,
+    "lo": -0.42310669845994703,
+    "hi": -0.20851516198146922,
+    "se": 0.05595562394567269,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.06405708316412634,
+    "lo": -0.09519894077859399,
+    "hi": -0.029617477396552735,
+    "se": 0.016254564885910924,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.1063244366645813,
+    "lo": -0.16022004891284233,
+    "hi": -0.05568392573470395,
+    "se": 0.026518550772932567,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.0341659551858902,
+    "lo": -0.05621846661542397,
+    "hi": -0.010948318187242413,
+    "se": 0.011455793803540186,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.0005314671993255616,
+    "lo": -0.02449779520766074,
+    "hi": 0.019767336898616372,
+    "se": 0.011548910279039735,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.0006592953205108642,
+    "lo": -0.03113512399715262,
+    "hi": 0.02550800883480788,
+    "se": 0.014261271603241874,
+    "n": 25
+   },
+   "hnr": {
+    "est": -2.2084257389813104,
+    "lo": -2.6312374883423066,
+    "hi": -1.7718487314154232,
+    "se": 0.22220482761800278,
+    "n": 100
+   },
+   "level_db": {
+    "est": 5.311190008288474,
+    "lo": 4.854450295699826,
+    "hi": 5.784677634849491,
+    "se": 0.239798051345264,
+    "n": 100
+   }
+  },
+  "n4.m200_v1": {
+   "wer": {
+    "est": 0.8771929824561403,
+    "lo": 0.0,
+    "hi": 2.7399141953936446,
+    "se": 0.7884795677217262,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.006463064551353454,
+    "lo": -0.012886569539948206,
+    "hi": -0.0014221005295030256,
+    "se": 0.002958994956788712,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.20015406370162964,
+    "lo": -0.26808146920269893,
+    "hi": -0.1329793392392722,
+    "se": 0.0341792754962843,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.021246767317555842,
+    "lo": -0.04700280581279351,
+    "hi": 0.0016635067204569258,
+    "se": 0.012457311389932425,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.02350865602493286,
+    "lo": -0.062267304483890736,
+    "hi": 0.012738161866445403,
+    "se": 0.018919990195303743,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.018485334664583207,
+    "lo": -0.031360662086536095,
+    "hi": -0.005812404971070516,
+    "se": 0.006508151191938448,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.005063508749008179,
+    "lo": -0.012154424726799295,
+    "hi": 0.0006307688355445851,
+    "se": 0.003252826406053637,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.00385017991065979,
+    "lo": -0.018755962007812092,
+    "hi": 0.008057937370033925,
+    "se": 0.006835845405061813,
+    "n": 25
+   },
+   "hnr": {
+    "est": -1.7199449519744199,
+    "lo": -1.972000262669077,
+    "hi": -1.471963057177549,
+    "se": 0.126526105082425,
+    "n": 100
+   },
+   "level_db": {
+    "est": 0.924921504338269,
+    "lo": 0.6007165110448982,
+    "hi": 1.2376356925833822,
+    "se": 0.16463610397685532,
+    "n": 100
+   }
+  },
+  "n8.m200_v1": {
+   "wer": {
+    "est": 0.5847953216374269,
+    "lo": 0.0,
+    "hi": 2.016129032258064,
+    "se": 0.5957640756867497,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.0030172181129455564,
+    "lo": -0.005982750893703529,
+    "hi": -0.0003249568165331449,
+    "se": 0.0014353877186991106,
+    "n": 100
+   },
+   "utmos": {
+    "est": -0.11704206705093384,
+    "lo": -0.16880385582149027,
+    "hi": -0.06473588641980528,
+    "se": 0.02622900613131522,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.006455521836966089,
+    "lo": -0.01923644498301513,
+    "hi": 0.004861495469752007,
+    "se": 0.006063020995194622,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": -0.0007265734672546386,
+    "lo": -0.018915391792855903,
+    "hi": 0.0164155168450071,
+    "se": 0.008978909026407567,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.007500059902667999,
+    "lo": -0.01482581934556852,
+    "hi": -0.0012246930349276083,
+    "se": 0.0034850664307877893,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.0022748887538909914,
+    "lo": -0.007248044439724513,
+    "hi": 0.002132735028862953,
+    "se": 0.002382514036200313,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": 0.002973235845565796,
+    "lo": -0.004606695031150106,
+    "hi": 0.010488891080021857,
+    "se": 0.003827019989305534,
+    "n": 25
+   },
+   "hnr": {
+    "est": -0.6740810914538906,
+    "lo": -0.8002183567799445,
+    "hi": -0.5628533100559436,
+    "se": 0.06002278469799599,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.08549467592583276,
+    "lo": -0.22055767000665633,
+    "hi": 0.04805586151211394,
+    "se": 0.0687925283849761,
+    "n": 100
+   }
+  },
+  "n32.m200_v1": {
+   "wer": {
+    "est": 0.5847953216374269,
+    "lo": 0.0,
+    "hi": 2.016129032258064,
+    "se": 0.5957640756867497,
+    "n": 50
+   },
+   "sim": {
+    "est": 9.917497634887696e-05,
+    "lo": -0.002251338437232516,
+    "hi": 0.0027868676937066812,
+    "se": 0.001280578444195517,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.03932455062866211,
+    "lo": 0.011098094652680789,
+    "hi": 0.06897734021123042,
+    "se": 0.014315849789176511,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 2.6784964120429854e-05,
+    "lo": -0.00912463508739627,
+    "hi": 0.009723247148403483,
+    "se": 0.004780591737322933,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.0017476677894592285,
+    "lo": -0.008790623152465152,
+    "hi": 0.012769048590593636,
+    "se": 0.005521696151519703,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": 0.004781953990459442,
+    "lo": -0.00022058029442622847,
+    "hi": 0.009671748778389966,
+    "se": 0.0024804737701288925,
+    "n": 100
+   },
+   "nl_same": {
+    "est": -0.000699681043624878,
+    "lo": -0.005829328588313526,
+    "hi": 0.00373741066792891,
+    "se": 0.0024315161120925036,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.0005008280277252197,
+    "lo": -0.0063254442376395065,
+    "hi": 0.003245929681829043,
+    "se": 0.0024173044285956346,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.34575503377748595,
+    "lo": 0.27864119785046093,
+    "hi": 0.41096712250498657,
+    "se": 0.03355796686580051,
+    "n": 100
+   },
+   "level_db": {
+    "est": 0.1898356676280816,
+    "lo": 0.13011810289085549,
+    "hi": 0.24847976914304004,
+    "se": 0.02998895025676255,
+    "n": 100
+   }
+  },
+  "nospk.m200_v1": {
+   "wer": {
+    "est": 0.0,
+    "lo": -1.7391304347826084,
+    "hi": 1.4354066985645932,
+    "se": 0.7507446127318264,
+    "n": 50
+   },
+   "sim": {
+    "est": -0.009111170172691346,
+    "lo": -0.01618423363978758,
+    "hi": -0.0029011130035913736,
+    "se": 0.003395959052667918,
+    "n": 100
+   },
+   "utmos": {
+    "est": 0.010291738510131836,
+    "lo": -0.0632477497895434,
+    "hi": 0.08500322292235231,
+    "se": 0.03767934267891606,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.002048733498158275,
+    "lo": -0.025887828118978867,
+    "hi": 0.02685621070743465,
+    "se": 0.013448919829970141,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.005362133979797363,
+    "lo": -0.015766111388118988,
+    "hi": 0.030385351680033076,
+    "se": 0.011466696568299607,
+    "n": 100
+   },
+   "ecapa_sim": {
+    "est": -0.04295256376266479,
+    "lo": -0.058548282797297846,
+    "hi": -0.027382288234574455,
+    "se": 0.00782443024182041,
+    "n": 100
+   },
+   "nl_same": {
+    "est": 0.010817114114761352,
+    "lo": 0.00020635435686391956,
+    "hi": 0.024511106643411846,
+    "se": 0.006134815533874196,
+    "n": 25
+   },
+   "nl_cross": {
+    "est": -0.006795886754989624,
+    "lo": -0.024673158226534722,
+    "hi": 0.0058792601339519015,
+    "se": 0.007630327183842685,
+    "n": 25
+   },
+   "hnr": {
+    "est": 0.04274035723190307,
+    "lo": -0.25358105807417425,
+    "hi": 0.279497734693502,
+    "se": 0.13561039694383337,
+    "n": 100
+   },
+   "level_db": {
+    "est": -0.7377152871984319,
+    "lo": -1.0630805192738024,
+    "hi": -0.4903915147262632,
+    "se": 0.14819257134025318,
+    "n": 100
+   }
+  }
+ },
+ "gaps": {
+  "temp.network_v1": {
+   "utmos": {
+    "est": 0.8031420683860779,
+    "lo": 0.6562937923962044,
+    "hi": 0.9571440465609371,
+    "se": 0.07639974048158908,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.45893965771065653,
+    "lo": 0.3631537309937368,
+    "hi": 0.5598757763661862,
+    "se": 0.049607874426691345,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.24975714683532715,
+    "lo": 0.16112744041658067,
+    "hi": 0.3422121717079341,
+    "se": 0.045633584053137825,
+    "n": 100
+   }
+  },
+  "temp.network60_v1": {
+   "utmos": {
+    "est": 0.6345211243629456,
+    "lo": 0.4772062751742105,
+    "hi": 0.8152029969553621,
+    "se": 0.08633246287266523,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.34326430625158666,
+    "lo": 0.2415829866688669,
+    "hi": 0.45825477906021717,
+    "se": 0.055117760841996856,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.21708966970443724,
+    "lo": 0.1241717423692823,
+    "hi": 0.318310205248686,
+    "se": 0.04889700512933448,
+    "n": 100
+   }
+  },
+  "temp.steps20": {
+   "utmos": {
+    "est": 1.7202333974838258,
+    "lo": 1.5954800761891261,
+    "hi": 1.8587994741253024,
+    "se": 0.0663233089865582,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 1.0213186475959137,
+    "lo": 0.9259077181794632,
+    "hi": 1.1287458012862854,
+    "se": 0.051035181154248925,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.7251733326911927,
+    "lo": 0.6574328125611281,
+    "hi": 0.7986723067242166,
+    "se": 0.03596683993313482,
+    "n": 100
+   }
+  },
+  "temp.steps60": {
+   "utmos": {
+    "est": 0.16862094402313232,
+    "lo": 0.014402569201257494,
+    "hi": 0.3303643531032971,
+    "se": 0.07860633082069027,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.11567535145906983,
+    "lo": 0.06255564452316267,
+    "hi": 0.16560143442008837,
+    "se": 0.02606108851160608,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.03266747713088989,
+    "lo": -0.0137429692390922,
+    "hi": 0.07396559381178697,
+    "se": 0.02176588819283693,
+    "n": 100
+   }
+  },
+  "temp.steps100": {
+   "utmos": {
+    "est": 0.08812412023544311,
+    "lo": -0.02601775579756091,
+    "hi": 0.1942987118637751,
+    "se": 0.055737583114472904,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.03619134795677159,
+    "lo": -0.010779721559023627,
+    "hi": 0.08089877302571413,
+    "se": 0.023078066388462538,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.00494257926940918,
+    "lo": -0.03542256004445054,
+    "hi": 0.04363215511816514,
+    "se": 0.019832281998013276,
+    "n": 100
+   }
+  },
+  "temp.steps150": {
+   "utmos": {
+    "est": 0.04144590377807617,
+    "lo": -0.050522324012107205,
+    "hi": 0.13370295905149898,
+    "se": 0.045900774289529184,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.015200274697444787,
+    "lo": -0.029292980324490975,
+    "hi": 0.05405100667951877,
+    "se": 0.020800981732814684,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.01403749942779541,
+    "lo": -0.02339194567648919,
+    "hi": 0.04604108430679489,
+    "se": 0.01744497887063348,
+    "n": 100
+   }
+  },
+  "relax.network_v1": {
+   "utmos": {
+    "est": 0.18591642618179322,
+    "lo": 0.1462596377051716,
+    "hi": 0.21966490231016103,
+    "se": 0.018446612791112996,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.09054442274297667,
+    "lo": 0.06402715983596026,
+    "hi": 0.12294880902754404,
+    "se": 0.014803627013568925,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.023025131225585936,
+    "lo": -0.0015941273075303218,
+    "hi": 0.05186627083955823,
+    "se": 0.013652422177632993,
+    "n": 100
+   }
+  },
+  "relax.network60_v1": {
+   "utmos": {
+    "est": 0.11930949211120606,
+    "lo": 0.07210349417116647,
+    "hi": 0.16371008374474266,
+    "se": 0.02283634197011997,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.06526718525835268,
+    "lo": 0.04059155267799985,
+    "hi": 0.09534422512346517,
+    "se": 0.013666778365472662,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.014172625541687012,
+    "lo": -0.011103162680523623,
+    "hi": 0.042348270765244514,
+    "se": 0.013762110057435304,
+    "n": 100
+   }
+  },
+  "relax.steps20": {
+   "utmos": {
+    "est": 0.15223612785339355,
+    "lo": 0.102509223017372,
+    "hi": 0.197844830763492,
+    "se": 0.024360079802139518,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.04808487891575653,
+    "lo": 0.025749768386655048,
+    "hi": 0.0731601299741649,
+    "se": 0.01219891425324813,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.04861658811569214,
+    "lo": 0.016902071982053214,
+    "hi": 0.0808362621230672,
+    "se": 0.01623030161447061,
+    "n": 100
+   }
+  },
+  "relax.steps60": {
+   "utmos": {
+    "est": 0.06660693407058715,
+    "lo": 0.033421654983894114,
+    "hi": 0.10035250811900906,
+    "se": 0.01677513165045876,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.025277237484623995,
+    "lo": 0.010775842634901793,
+    "hi": 0.03985789653852532,
+    "se": 0.0072555985140812474,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.008852505683898925,
+    "lo": -0.008901687846512229,
+    "hi": 0.02624326820077458,
+    "se": 0.008812401451660151,
+    "n": 100
+   }
+  },
+  "relax.steps100": {
+   "utmos": {
+    "est": 0.022652904987335205,
+    "lo": -0.014130848539791463,
+    "hi": 0.059187319044532304,
+    "se": 0.01882485797359751,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.011408426237117126,
+    "lo": -0.0018303441469136512,
+    "hi": 0.02473421866789748,
+    "se": 0.006697097577355816,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.010894675254821778,
+    "lo": -0.00923280586833067,
+    "hi": 0.032146649090119155,
+    "se": 0.010384104189362036,
+    "n": 100
+   }
+  },
+  "relax.steps150": {
+   "utmos": {
+    "est": 0.0019142699241638183,
+    "lo": -0.021164674775666213,
+    "hi": 0.025115408005722054,
+    "se": 0.011674710071917272,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.005641862068576655,
+    "lo": -0.00592247687228304,
+    "hi": 0.01747954746955356,
+    "se": 0.005849344110848824,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.004100511074066162,
+    "lo": -0.014951514328859567,
+    "hi": 0.022680159261532943,
+    "se": 0.009577314848703559,
+    "n": 100
+   }
+  },
+  "temp.network_pl": {
+   "utmos": {
+    "est": 0.9442265570163727,
+    "lo": 0.7754681147501021,
+    "hi": 1.1072951783878553,
+    "se": 0.08402080402956716,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.5035075327641394,
+    "lo": 0.4013751904870962,
+    "hi": 0.6048739533602646,
+    "se": 0.05253951224826497,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.31647413969039917,
+    "lo": 0.23563515891790773,
+    "hi": 0.3830208580642073,
+    "se": 0.03744403938849606,
+    "n": 100
+   }
+  },
+  "temp.network60_pl": {
+   "utmos": {
+    "est": 0.6787101018428803,
+    "lo": 0.5175484905486505,
+    "hi": 0.8377852206441838,
+    "se": 0.0817756836465527,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.3980127712212492,
+    "lo": 0.2809497873452408,
+    "hi": 0.5211525496156467,
+    "se": 0.06098704267575487,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.28765905618667603,
+    "lo": 0.21465715044736863,
+    "hi": 0.35511270000384404,
+    "se": 0.03529233400281998,
+    "n": 100
+   }
+  },
+  "temp.settings_p60": {
+   "utmos": {
+    "est": -0.023871105909347535,
+    "lo": -0.13620616339824418,
+    "hi": 0.0685450751789742,
+    "se": 0.051659046728999694,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.021711725948646118,
+    "lo": -0.049245165039538935,
+    "hi": 0.08985016644224385,
+    "se": 0.03508659320769122,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.08637415409088135,
+    "lo": 0.014135781271117077,
+    "hi": 0.1493223645513974,
+    "se": 0.03402786100832323,
+    "n": 100
+   }
+  },
+  "temp.settings_m200": {
+   "utmos": {
+    "est": -0.16495559453964234,
+    "lo": -0.2783647727025619,
+    "hi": -0.0606206791159357,
+    "se": 0.0554334103377047,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": -0.02285614910483698,
+    "lo": -0.06007718525563151,
+    "hi": 0.0126531871132462,
+    "se": 0.018417944399194336,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.019657161235809326,
+    "lo": -0.024343993656379084,
+    "hi": 0.07073714409194265,
+    "se": 0.023676486579470062,
+    "n": 100
+   }
+  },
+  "temp.both": {
+   "utmos": {
+    "est": 0.7792709624767303,
+    "lo": 0.647077780997658,
+    "hi": 0.9272787244752296,
+    "se": 0.0720282753060512,
+    "n": 100
+   },
+   "dnsmos_ovrl": {
+    "est": 0.4806513836593026,
+    "lo": 0.3777447535601962,
+    "hi": 0.5839758722835537,
+    "se": 0.05269165366091442,
+    "n": 100
+   },
+   "dnsmos_p808": {
+    "est": 0.3361313009262085,
+    "lo": 0.26626921069925785,
+    "hi": 0.3975208094485459,
+    "se": 0.03383794333894881,
+    "n": 100
+   }
+  }
+ },
+ "latent": {
+  "p60_pl": {
+   "var_t1": {
+    "est": 0.24653428267323313,
+    "lo": 0.2407123623522641,
+    "hi": 0.2519749484111344,
+    "se": 0.0028365135884334106,
+    "n": 100
+   },
+   "var_t0": {
+    "est": 0.0003049495018486854,
+    "lo": 0.00025957224528796985,
+    "hi": 0.00034856774227586587,
+    "se": 2.2703205739586493e-05,
+    "n": 100
+   },
+   "dist2": {
+    "est": 0.04437671400180141,
+    "lo": 0.03715421167528351,
+    "hi": 0.05405589188242538,
+    "se": 0.004321709584109284,
+    "n": 100
+   },
+   "time_src": {
+    "est": 0.8402539933925744,
+    "lo": 0.8129108238483632,
+    "hi": 0.866005815496666,
+    "se": 0.013577290423689414,
+    "n": 100
+   },
+   "time_t1": {
+    "est": 0.9200596355067954,
+    "lo": 0.8947105913650313,
+    "hi": 0.9445512619563943,
+    "se": 0.012823989597856108,
+    "n": 100
+   },
+   "time_mean": {
+    "est": 0.7108603965755885,
+    "lo": 0.6847433990544003,
+    "hi": 0.7365779712349689,
+    "se": 0.013281969514086533,
+    "n": 100
+   },
+   "time_t0": {
+    "est": 0.7358834742927728,
+    "lo": 0.7101363462114013,
+    "hi": 0.7619932937450407,
+    "se": 0.013420858806978115,
+    "n": 100
+   },
+   "smooth_src": {
+    "est": 0.5142577902068637,
+    "lo": 0.4930486118318288,
+    "hi": 0.5351273123521986,
+    "se": 0.010663177571834732,
+    "n": 100
+   },
+   "smooth_t1": {
+    "est": 0.581091615844793,
+    "lo": 0.5655555330751335,
+    "hi": 0.5967747709753459,
+    "se": 0.007834366668246107,
+    "n": 100
+   },
+   "smooth_mean": {
+    "est": 0.47813593988913694,
+    "lo": 0.4603426901486273,
+    "hi": 0.4959808388123246,
+    "se": 0.008985682774085808,
+    "n": 100
+   },
+   "smooth_t0": {
+    "est": 0.46401619455702026,
+    "lo": 0.4471631500866367,
+    "hi": 0.4819261698274283,
+    "se": 0.008810775283523952,
+    "n": 100
+   }
+  },
+  "m200_v1": {
+   "var_t1": {
+    "est": 0.13902268935569218,
+    "lo": 0.13076936474921072,
+    "hi": 0.1478869875440204,
+    "se": 0.004344070424248891,
+    "n": 100
+   },
+   "var_t0": {
+    "est": 0.0012910222517066952,
+    "lo": 0.0009309233388523628,
+    "hi": 0.0018327438658324775,
+    "se": 0.00023401858065728886,
+    "n": 100
+   },
+   "dist2": {
+    "est": 0.04160880916235561,
+    "lo": 0.039024033800149925,
+    "hi": 0.04417196060083873,
+    "se": 0.001305505758391591,
+    "n": 100
+   },
+   "time_src": {
+    "est": 0.8428485366746087,
+    "lo": 0.8153288510997228,
+    "hi": 0.868753547580779,
+    "se": 0.01364217901788783,
+    "n": 100
+   },
+   "time_t1": {
+    "est": 0.8945518424589584,
+    "lo": 0.8649890282561447,
+    "hi": 0.9220744434659608,
+    "se": 0.014593954354752695,
+    "n": 100
+   },
+   "time_mean": {
+    "est": 0.7767721392781849,
+    "lo": 0.748570910544651,
+    "hi": 0.8045661491080339,
+    "se": 0.014352228727213482,
+    "n": 100
+   },
+   "time_t0": {
+    "est": 0.7433790137589064,
+    "lo": 0.7172941508038345,
+    "hi": 0.7683704837229155,
+    "se": 0.013073668730342207,
+    "n": 100
+   },
+   "smooth_src": {
+    "est": 0.5142577902065368,
+    "lo": 0.4930486118313568,
+    "hi": 0.5351273123519017,
+    "se": 0.010663177571939582,
+    "n": 100
+   },
+   "smooth_t1": {
+    "est": 0.5339041076011708,
+    "lo": 0.5148916034715416,
+    "hi": 0.5526824285993986,
+    "se": 0.009512724792178604,
+    "n": 100
+   },
+   "smooth_mean": {
+    "est": 0.4744673114949298,
+    "lo": 0.4546491319466562,
+    "hi": 0.4940199837900167,
+    "se": 0.010026624373132596,
+    "n": 100
+   },
+   "smooth_t0": {
+    "est": 0.45926013270805804,
+    "lo": 0.4406497867491696,
+    "hi": 0.47790738379851216,
+    "se": 0.009482243821004177,
+    "n": 100
+   }
+  }
+ },
+ "latent_sd": {
+  "p60_pl": {
+   "sd_t1": 0.4965221874934021,
+   "sd_t0": 0.017462803378858888,
+   "distance": 0.21065781258192492
+  },
+  "m200_v1": {
+   "sd_t1": 0.3728574652004331,
+   "sd_t0": 0.03593079809448567,
+   "distance": 0.20398237463652494
+  }
+ },
+ "test_sets": {
+  "temp": {
+   "vctk2k": {
+    "utmos": {
+     "est": 0.1478643728494644,
+     "lo": 0.08103660800457002,
+     "hi": 0.2106867976039648
+    },
+    "dnsmos_ovrl": {
+     "est": 0.14388808612314655,
+     "lo": 0.12822905056288667,
+     "hi": 0.1603207510320468
+    }
+   },
+   "ltc2k": {
+    "utmos": {
+     "est": 0.32814246005482145,
+     "lo": 0.2914973394238813,
+     "hi": 0.3645375710438447
+    },
+    "dnsmos_ovrl": {
+     "est": 0.14683940797976996,
+     "lo": 0.12922380619823404,
+     "hi": 0.16478974115234699
+    }
+   }
+  },
+  "relax": {
+   "vctk2k": {
+    "utmos": {
+     "est": 0.000445928156375885,
+     "lo": -0.010902784419059753,
+     "hi": 0.012234748262166976
+    },
+    "dnsmos_ovrl": {
+     "est": -0.00756355486625842,
+     "lo": -0.01141243121719464,
+     "hi": -0.003795531122897391
+    }
+   },
+   "ltc2k": {
+    "utmos": {
+     "est": 0.00360656115743849,
+     "lo": -0.0049677880863084915,
+     "hi": 0.012842834134497093
+    },
+    "dnsmos_ovrl": {
+     "est": -0.005404001467607848,
+     "lo": -0.008723348642689775,
+     "hi": -0.0020679196779136177
+    }
+   }
+  }
+ },
+ "inputs": {
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/xmvc5.sha256": "d9d7ec6158ed946807981314b205b9c469e403aee2943bf4758dcda78fbb64b4",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/done": "5722c5700d5adcb57ba9e3277182b64146ffb923ade8b7d64df461cec2e14593",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/pairs_s100.jsonl": "4cf260883b187bfe20b61c9caa009a3c307ebfb6e88a4158927a9e664552f0c2",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_v1_t0.json": "41bbf4a8305c00ab2f2fdb051cb1b2961a269fe2dbf994d22cee250afbb6e96e",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_v1_t1.json": "c41f84b13342d30a22b9a34bdbd26684fe6a504fb1056ea61841400f4a6b7d3b",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_v1_t0_norelax.json": "faf892c486d23ba3a6f3e071a9638c75c5b3f3d96247845d193d8e15d65fc3b5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m20_v1_t0.json": "61091fc5e65fa7fe8b947578fda5300610640232b9a0304df4e7ff743eb8bd95",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m20_v1_t1.json": "a58fd188c3d67819ef60bfb0d91b1565cbef956c36f9dc3b79a33a2e9230007c",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m20_v1_t0_norelax.json": "e3c3f74a8a7c7cf81e0ca5b768cc654251e1b30f83115081426f835f8ec93839",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m60_v1_t0.json": "2b9edac97f945dcdbdec6ca5bdeca5fa0740298657e5f69a8fc33337dd437f68",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m60_v1_t1.json": "dd5875ac8b4f83cffd8616267907c039a75844cb97fa49937fdda1e8be21f8c6",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m60_v1_t0_norelax.json": "deb90c239544a3f0f28eb96476bc1025780a743e07f48f18c9b8b561d0297de0",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m100_v1_t0.json": "f6c373f2c9a88eb5eb85b61e52a7ffdb3555703f62e7a75e279c6a7eb8e290e5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m100_v1_t1.json": "40adc3c6a8ec49e2bc49bf1cbe84d018e82b0b3179c214e6f74b6d1f919d9580",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m100_v1_t0_norelax.json": "e74a3996bc96f79775fa6d21bcdf0bc36cf062c9e8565bd0013fc86e0fa080a5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m150_v1_t0.json": "14e96aec916191a0dee0e2a5f243891e49ec5ce69624a6ef658cd17f8cb9b602",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m150_v1_t1.json": "3901305a41631627137ef3fd77cc5b646ac0b0fd70d3508ee137bb6c7ad07645",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m150_v1_t0_norelax.json": "37ee42b172fba93663cc7a867098c57f236507de939e032e91c91caa8f592b56",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t0.json": "00184073f7c3caae6551e76f38f2e4d508bbdc844488fd9cb63968b04db0fbbd",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t1.json": "d9304a981c6796eefd4a39b33f94c21ca386733fd59ed4317517d6bf496d7dbf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t0_norelax.json": "96907b26d50d10284243e60133b0d80853391cabe94f5de8ae3f1dc38d1a894e",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_pl_t0.json": "773883035312f4859d29edd091996e7d089da94bce95e33bf8e1b20536c5a082",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_pl_t1.json": "1d4ab6ae672ad639cd8aeb1d097924b4206cf9d23a5929280b98596805a78cf5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m60_pl_t0.json": "72eeec0c01ff5e86d29f011d4c532134d2d87dceb486b86257cad3b384399896",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m60_pl_t1.json": "545cf5c457b2e682be57451d8d8d6f45ded11228cc5823864d05cba916bdd193",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_pl_t0.json": "79ae32d13623b487bfc22513025d0ebc94e861ef285d7dc4c684a44fdde56091",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_pl_t1.json": "1f7fdc6975a1a6ebe4dd6e3fde3159f09214b993af488fe5c8f7da7898b56f76",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t02.json": "7ec761de12a50fee324e7561433f436637aa588b7f58bc8dc89dc2c5d72efd82",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t04.json": "3a590af440c4753dceef840c47da88227f51e600f9fcbc746e5093bf967496c2",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t06.json": "4909960f690b1efa3c0b0e347a398bde21ebc68b666616000f4db187f1011156",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_t08.json": "aaeed0a3bdfe116d5fab82724ebb2b28016360a8a731ff17aba8e24f84318d64",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_n1.json": "194e5f7bfea2577f1efa4b3ccf47123eb3424e145450545c6f1c57e0172f34a8",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_n2.json": "4ac4bf75ab65486c47ab6be3a6029f4a236a66d7b092eaa4c726abe38a893b81",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_n4.json": "2016672dfe0cd7796555e8e6d628bf6e8460ca6be8742fc5e459bc1f3d22e9db",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_n8.json": "2a17d5946d0a7f6b8ffa3f6319f60c1b4bc27b562c90d9a145db39b36b804654",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_n32.json": "1398cf81885fab1c847c9328f0c142eef81071489e224dfc87af4beab0803c4a",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_nospk.json": "00184073f7c3caae6551e76f38f2e4d508bbdc844488fd9cb63968b04db0fbbd",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_pl_mean2.json": "1d4ab6ae672ad639cd8aeb1d097924b4206cf9d23a5929280b98596805a78cf5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_pl_mean4.json": "1d4ab6ae672ad639cd8aeb1d097924b4206cf9d23a5929280b98596805a78cf5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/p60_pl_mean8.json": "1d4ab6ae672ad639cd8aeb1d097924b4206cf9d23a5929280b98596805a78cf5",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_mean2.json": "d9304a981c6796eefd4a39b33f94c21ca386733fd59ed4317517d6bf496d7dbf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_mean4.json": "d9304a981c6796eefd4a39b33f94c21ca386733fd59ed4317517d6bf496d7dbf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/cfg/m200_v1_mean8.json": "d9304a981c6796eefd4a39b33f94c21ca386733fd59ed4317517d6bf496d7dbf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/metrics/dev_30.jsonl": "6df181540e73816835342c90fdfe290018de3a3172d7f82de3f9c9cd07fbad1a",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/metrics/dev_30_src.jsonl": "4af6aef188df445990c40f4092ef357901a0df59f77d2a4ca67d3a8ab8efd4ad",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/ecapa/dev_30.jsonl": "6dbdd535e776daec7e3867859e8bcb74466fe8f9d258eb53d67c1d9075e72075",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/guard/dev_30.jsonl": "036e5262d2a814d5bf585d7f0ac364b1bbf1199acbcc1abd55dc24a9a9e505f6",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_v1_t0.jsonl": "7a00748fafd35ae40fc8c04bd3d59f6754c429ab8c3e9c2c1f3fc5aed115af2e",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_v1_t1.jsonl": "ed11230911d3ddfd509b8e7fc27536b92a1856b73c8382fe5173380afa2f2eaa",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_v1_t0_norelax.jsonl": "8a6cfa5936227d5dc707ec73ac46aa3b3b29ad80211aebc93c466b129fa11b09",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m20_v1_t0.jsonl": "d622e9fab4bd8bd09ce8e9f5f93f7b8a7db4f107ba2c1127e33d44a548de4fe1",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m20_v1_t1.jsonl": "134423516a2914990044a5bf9424f0315a2eef7dc251ebcc7e681872f5e6d6cf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m20_v1_t0_norelax.jsonl": "f806f9a6c9239aad512a7809b8574dd90920e2beeaf74a8435084e714f9c4131",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m60_v1_t0.jsonl": "015c9a1e33336410b37a87a1e77e543384d1b50181ccddf173d091fecc4eb816",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m60_v1_t1.jsonl": "e068d85a2ff1af2e6095dcddba8b33ef407aae9ed279ef3098e6b1858dfcc39f",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m60_v1_t0_norelax.jsonl": "a31471622b42650e193e1c2c3129f14a06535e56bb17bc6442b329f8c2cd3ecc",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m100_v1_t0.jsonl": "fd31ff805c3b3ce5a9201fe98d4b0624c63326912b59ac267e9fa19c9b4afb00",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m100_v1_t1.jsonl": "b89eedfd13283a4e94d85802c727a94b713563f104214d5b789b97989e0f63f3",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m100_v1_t0_norelax.jsonl": "f5211cb40f4032e733dae352aebe66d3a50b216ff7efb16286ad133e0eb56316",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m150_v1_t0.jsonl": "4ab1a580a94599628de1d9a341a175f6113999846800dec8d597394caaa6e2e7",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m150_v1_t1.jsonl": "40246f8b156aa8bb28afa382d64b4fa02360a4c679a26b271c4c31159532bd8e",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m150_v1_t0_norelax.jsonl": "e0d862cfc7e7c65c2d7ae5d9a43af4db2ad3bf1434e8911d08be596a93d23742",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t0.jsonl": "112f7cdcc15acefd35bd58ecd8a287d3be93598642b49b08784a3847966372de",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t1.jsonl": "62e4e03604f7014b651cca13c56503453e27a92c7fff16ab82b477fed5326829",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t0_norelax.jsonl": "98992e29eb70c032c21ae1ecb0487cfd8e1fbad484251dc8212a3c10280ffe83",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_pl_t0.jsonl": "7700d830555f77f8b59b23979b8aad4fd66effdc6edb801e7405e537147d88e7",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_pl_t1.jsonl": "c0742324a254d563ccdca5e6c0c511651336d6aaeb69a5fdb6735bb9748e2a0b",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m60_pl_t0.jsonl": "f294910a061419a4dd4140a67d867147ec50646d368996fc6c1c9354cb0ff43b",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m60_pl_t1.jsonl": "c78f22c60f9c66f371d36d33594f444804f1b427dcf3a95505d8783f0ac1deb6",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_pl_t0.jsonl": "a744e2dbf7e062da969961b51563737d337e0abc16223eecfdefd5a2cedadcb4",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_pl_t1.jsonl": "286b07b0fa217b5f02ca520538828ab70835b2a60cb2565aa0f786181c745515",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t02.jsonl": "527d7b9cf62ab0f41f92cb059fe2db805c4378c58c1f9cf965c3bf1119440212",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t04.jsonl": "9224aeaa4cd4bfc0f631717cc9a529527d597d315f72ebf16f14d4f4c22e8bbd",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t06.jsonl": "741e4a95afee7cd732d57c9cb5552eb8b68a8746ad3d92aad936a87e4c4194c9",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_t08.jsonl": "fc411a91b50535a5d0b1e381f026f00bd6b5621a38e0a6d7cd478c3822735abf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_n1.jsonl": "4799f278ed81a74cf4386780e55781c8d5407984bcaef9ca12642cb3191d5fc8",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_n2.jsonl": "bde3f843ce7083b210d16cb981921ad8f655390a28aebc7d9b8420adff7afe04",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_n4.jsonl": "41a15b1f9c7b221c0296d6f4114d9d8d9fc2f8643be4d148f6b6b1a45bc842de",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_n8.jsonl": "6b0f2694dd9496f1ac9ca72c835cc8c37fda7dbcdadbd909caf8f97c8d29727c",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_n32.jsonl": "6fa0a68986f99efd5e32f22f123abfbb71de0a9940b62c884782b3eced014d3f",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_nospk.jsonl": "796b1de2897d76fee4c8243c74f4c010dfcd05ed29e3f36a2f5f4897a122f3aa",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_pl_mean2.jsonl": "3f37a84d40e67c933f7571a706713e38f9d4475ae9bc5469708f09efe9c03ed8",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_pl_mean4.jsonl": "665c32779d4f42636b430c01281f3af8441be5d868a2fc4e046d126a501b6e52",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_p60_pl_mean8.jsonl": "75000ea85fe9bd61602c0ed3f1fd28b41c660228e3cfa8fba649992671aaf13b",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_mean2.jsonl": "b310d53ecb1787869742593b271d7872c46bf5813d1a49e366fd63e757d0e980",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_mean4.jsonl": "b137c4bd29deb15d441043b9d46a56b1b6d489ee71514863b9672b837a8f7b85",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/dnsmos/dev_30_m200_v1_mean8.jsonl": "9dc66a0536dcce4c5032372ff59f35db2117e9cb2ca1e0b9d56332305582e6bf",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/samples/p60_pl.json": "93a9a7cd5644c32a6aabd61e6f7bb71affda145226b63e06d39ae7de59d70575",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/samples/m200_v1.json": "9393f4eaa382cd9ad5f05bbdc0955fb91864244bd3d9ae7fd08846ddad1c3cf7",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/same.jsonl": "72145a14cd4fd469e469eec8fccf42ec0e274feeb1fab1f2fc7032ebfdaa5e85",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/samples/p60_pl.same.jsonl": "72f46a14a239370f51be6bddad0e7e6297f83339fb0be7d8cc8649ad37cbb518",
+  "/Users/harry/duplex/paper/mimi_vc/results/xmvc5/samples/m200_v1.same.jsonl": "c03addcb428d6f1a5f7829f21c8c3653a39a4e360d311354fc123d5d7b136d4f",
+  "/Users/harry/duplex/paper/mimi_vc/results/r1_meta/pairs/dev.jsonl": "abedac9696ec5c486d2b79f2256c955ec566f669df81524bc605fa25188133b9",
+  "/Users/harry/duplex/paper/mimi_vc/results/r2/controls_metrics_src.jsonl": "4f11b82e480630697b683ee38c5e76bf30e9a9a231587a9e2d08c78f95262289",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/r2_1/r2_1_c1_w1/metrics/dev_30.jsonl": "1ec7151df10ee6483e027ba09d23cf96d3b907dea0e67168ae28ffc93b3318eb",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/r2_1/r2_1_c1_w1/metrics/dev_30_src.jsonl": "a56f1f1783b93d872c13f48a835f5f479b5cc00256eca227bae43546b728aff3",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/e4/r1k100_w1_ns1.0/metrics/dev_30.jsonl": "1b7ff0689021a9d245804f55579dd48f789bfc782b162f2613fd3a65a89ecddd",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/e4/r1k100_w1_ns1.0/metrics/dev_30_src.jsonl": "5d07476e2d3fd3e94939e494662d9220ed550a4bc340c4cb004a2623a2d700f3",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/e5/r1k150_w1_ns1.0/metrics/dev_30.jsonl": "9219394d5811deacc18647301c27d03018b7690d293c178490a5f7608eaf994e",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/e5/r1k150_w1_ns1.0/metrics/dev_30_src.jsonl": "68b81a2740d185d3f7fb277d324101a2d5b8de163371722b138674d66aedbc4d",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/p6sweep/V_base/metrics/dev_30.jsonl": "271cd52c6acbcf8bb715931152d1d32df7745fd3bb563089329e63840a41b563",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/p6sweep/V_base/metrics/dev_30_src.jsonl": "097b4bd2984d1f0938ed8e7998159341f2a40992ac6fa826e68a7642cc81c220",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/p8/T0_w0.7/metrics/dev_30.jsonl": "c7ba4afa0b714e6e45f2796d4edd8d66589a1c03d8c04f42404fc480f6ed88a6",
+  "/Users/harry/duplex/paper/mimi_vc/results/dev_eval/p8/T0_w0.7/metrics/dev_30_src.jsonl": "54cc92c0b82008f044a70bfdf1d42dccc1a6fbd7bb875aa7bcdd442ff33fb194",
+  "/Users/harry/duplex/mvc/EXPLORATORY_XMVC2_v1.json": "0540f85fcd34fbb64fefcfc69d4f385fb5bbd1700e40be4c6b2d6d391bcf4d8f"
+ }
+}

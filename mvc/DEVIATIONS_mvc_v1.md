@@ -311,6 +311,19 @@ A statistical review of the paper draft, with its own recomputation, asked for n
 - **Also there:** the differences of the other descriptive metrics of §5.7 (mvc_v1 has the higher mel-cepstral distortion against each baseline), the NL without pairing of every system at each length (T1 gives it for mvc_v1 with 30 s only), the standard error of NL when sentences are drawn too, the agreement of the speaker models without FAISS, and the pairs on which the cap of the WER acts.
 - Files: `mvc/analysis/review_checks.py` (e9e2746c7bf6a6f6870a98dc73f250e993665a0cd7319a34c84e0738ba2ea393), `mvc/tests/test_review_checks.py` (0c6a44485dd47c5239a2de5b26963b5814f39f8640d11e174d5d8a7633d17a43), `mvc/REVIEW_CHECKS_mvc_v1.json` (6d3a41207bf07d61c3f9ea3df73c3d9ad378d7a53bd58e95b2a5f645bda20a38).
 
+## Checks made after the second review of the paper (20 Dec 2026, after T1; no decision changed)
+
+A second statistical review of the paper draft (20 Dec 2026) found that the exploratory runs on the test sets give NL with pairing only. The plan asks for the value of `summarize.py` and for the ECAPA NL wherever NL appears (§3.3, §9). The same review asked for paired differences in place of the levels from two runs by which the paper compares the copies of the source. Logged here before any of these numbers is computed by the project's code. `mvc/analysis/review_checks_2.py` computes them from the rows that X-mvc-1, X-mvc-2, X-mvc-4, X-mvc-7 and T1 read (same sha256), with the frozen `stats.py` and the functions of `analyze_mvc.py` and `analyze_tests.py`, as `review_checks.py` did for T1:
+
+- on VCTK-2k, per stratum, the NL without pairing and the NL by ECAPA of `mvc_v1_temp1` and `mvc_v1_norelax` (X-mvc-2) and of `mvc_r1s1` (X-mvc-4), and the NL by ECAPA of `mvc_r1x300` (X-mvc-1; its NL without pairing is in `REVIEW_CHECKS_mvc_v1.json`);
+- on both sets, the paired difference in UTMOS between the copies of the source: X-mvc-7's copy through the tokens of 32 codebooks in fp32 (`source_copy_e32`) minus the journal's copy through 32 codes in fp16 (`mimi_copy_src`), and T1's latent copy (`mvc_copy_latent`) minus `source_copy_e32`. All three read the same source recordings.
+
+The program stops unless the paired NL of each run repeats its `EXPLORATORY_XMVC*_v1.json`, the ECAPA NL and the NL without pairing of mvc_v1 repeat `TEST_RESULTS_mvc_v1.json`, and the levels of the three copies repeat T1 and X-mvc-7.
+
+- **What was known.** All results of T1 and of X-mvc-1 to X-mvc-5 and X-mvc-7, and the reviewer's own values of these quantities, computed from the public deposit.
+- **Left out.** X-mvc-3 (every clip at the same loudness) and X-mvc-5 (Dev-S100) keep NL with pairing only, as their analyses defined it before any output. X-mvc-3 scored WavLM-SV and UTMOS again but not ECAPA, and the values without pairing at the systems' own loudness are those of T1. X-mvc-5's 40 runs compare settings on Dev-S100. The paper says where it gives NL with pairing only.
+- **Status.** Descriptive; decided with all results known; no decision, flag or claim of §7 changes, and nothing is chosen from it.
+
 ## Errata of the frozen texts (15 and 16 Dec 2026; no rule affected)
 
 Found while the inputs of the paper were checked against the code and the job logs. The author agreed on 15 Dec 2026 at 12:14 to log items 1 and 2 here; items 3 and 4 are of the same kind. The frozen files are not edited. No rule, decision or number of R2, T1 or X-mvc-1 changes.

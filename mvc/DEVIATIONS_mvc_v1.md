@@ -323,6 +323,12 @@ The program stops unless the paired NL of each run repeats its `EXPLORATORY_XMVC
 - **What was known.** All results of T1 and of X-mvc-1 to X-mvc-5 and X-mvc-7, and the reviewer's own values of these quantities, computed from the public deposit.
 - **Left out.** X-mvc-3 (every clip at the same loudness) and X-mvc-5 (Dev-S100) keep NL with pairing only, as their analyses defined it before any output. X-mvc-3 scored WavLM-SV and UTMOS again but not ECAPA, and the values without pairing at the systems' own loudness are those of T1. X-mvc-5's 40 runs compare settings on Dev-S100. The paper says where it gives NL with pairing only.
 - **Status.** Descriptive; decided with all results known; no decision, flag or claim of §7 changes, and nothing is chosen from it.
+- **What it shows (descriptive).** Every check repeated the published numbers (T1, the three runs, `REVIEW_CHECKS_mvc_v1.json`, X-mvc-7).
+  - By ECAPA, the cross-gender NL lies above zero for every network and setting: mvc_r1x300 +0.036 [0.011, 0.059], mvc_v1_temp1 +0.033 [0.012, 0.054], mvc_v1_norelax +0.029 [0.005, 0.052] and mvc_r1s1 +0.032 [0.007, 0.055], against +0.029 [0.004, 0.053] for mvc_v1 (T1). In same-gender pairs every interval includes zero.
+  - Without pairing every interval includes zero; in cross-gender pairs the estimates lie between +0.016 and +0.027.
+  - With pairing, the cross-gender NL of mvc_v1_temp1 is +0.032 [0.002, 0.062], above zero as those of mvc_r1x300 and mvc_r1s1; the X-mvc-2 log above says "no clear change of NL", which holds for its difference from mvc_v1.
+  - The copies: source_copy_e32 minus mimi_copy_src is +0.130 [0.112, 0.147] on VCTK-2k and +0.003 [0.000, 0.006] on LTC-2k; mvc_copy_latent minus source_copy_e32 is +0.007 [0.001, 0.013] and −0.000 [−0.010, 0.008]. On VCTK-2k nearly all of the higher UTMOS of the latent copy against the journal's copy thus lies between the two copies through 32 codebooks. These differ in numerical precision (fp32 and fp16 of the same transformers MimiModel) and in the program that read, encoded and wrote them, so the check does not show that precision alone causes it.
+- Files: `mvc/analysis/review_checks_2.py` (abb7a17d3a55ff06569d764fe770b6a273af8f852a222819efa63952717ca3af), `mvc/tests/test_review_checks_2.py` (e20bccbbb92c2ef684d8e94d3bf196d2bf12c6a8d7b53ca251b43a3ee34c1965), `mvc/REVIEW_CHECKS_2_mvc_v1.json` (51ecb3cbd35905ee3a8267efb3b9dd8dcb51f3dce4ceb8bb5724ac64837fee6c).
 
 ## Errata of the frozen texts (15 and 16 Dec 2026; no rule affected)
 
